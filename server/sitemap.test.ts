@@ -352,3 +352,18 @@ describe("sitemap", () => {
     );
   });
 });
+
+describe("reviewed article sitemap date", () => {
+  it("uses the reviewed date even when an older CMS article is present", () => {
+    const xml = generateSitemap(
+      [],
+      [{ slug: "kosher-dining-guide", publishedAt: "2024-12-07" }],
+      [],
+      "https://www.wiro4x4indochina.com"
+    );
+    const entry = xml.match(
+      /<url>\s*<loc>https:\/\/www\.wiro4x4indochina\.com\/blog\/kosher-dining-guide<\/loc>([\s\S]*?)<\/url>/
+    )?.[1];
+    expect(entry).toContain("<lastmod>2026-12-06</lastmod>");
+  });
+});

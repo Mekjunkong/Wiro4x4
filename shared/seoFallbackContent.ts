@@ -1,3 +1,4 @@
+import { KOSHER_DINING_GUIDE } from "./blog/kosherDiningGuide";
 export const CORE_TOUR_SLUGS = [
   "doi-inthanon-roof-of-thailand",
   "mae-kampong-hidden-village",
@@ -17,18 +18,18 @@ export interface FallbackBlogPostMeta {
   category: string;
   tags: string;
   publishedAt: string;
+  updatedAt?: string;
   showWhenDatabaseHasContent?: boolean;
 }
 
 export const FALLBACK_BLOG_POSTS: readonly FallbackBlogPostMeta[] = [
   {
     slug: "kosher-dining-guide",
-    title: "Kosher Dining Guide for Northern Thailand",
-    titleHe: "איך שומרים כשרות בצפון תאילנד -- המדריך המלא",
-    excerpt:
-      "Plan kosher food in Chiang Mai with practical guidance for Shabbat meals, tour-day supplies, supermarket shopping, and advance coordination.",
-    excerptHe:
-      "תכננו אוכל כשר בצ'יאנג מאי עם מידע מעשי על ארוחות שבת, ציוד לימי טיול, קניות בסופר ותיאום מראש.",
+    updatedAt: KOSHER_DINING_GUIDE.reviewedAt,
+    title: KOSHER_DINING_GUIDE.title,
+    titleHe: KOSHER_DINING_GUIDE.titleHe,
+    excerpt: KOSHER_DINING_GUIDE.excerpt,
+    excerptHe: KOSHER_DINING_GUIDE.excerptHe,
     coverImage: "/images/optimized/village_hamlet_rice_fields.jpg",
     category: "Food & Kosher",
     tags: "kosher,food,chiang-mai,shabbat",

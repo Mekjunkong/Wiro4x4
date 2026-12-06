@@ -1,3 +1,4 @@
+import { ABOUT_CONTENT } from "@shared/aboutContent";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { FloatingActionButtons } from "@/components/FloatingActionButtons";
 import { Footer } from "@/components/Footer";
@@ -120,10 +121,7 @@ export default function About() {
                 </h2>
                 <GoldDivider className="mx-0" />
                 <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-                  {t(
-                    "Wiro founded WIRO 4x4 and serves as the primary guide for most tours. He speaks fluent Hebrew and has extensive experience guiding Israeli travelers, helping Hebrew-speaking guests understand the places and practical details along the route.",
-                    "וירו ייסד את WIRO 4x4 ומשמש כמדריך הראשי ברוב הטיולים. הוא דובר עברית שוטפת ובעל ניסיון רב בהדרכת מטיילים ישראלים, ומסייע לאורחים דוברי עברית להבין את המקומות ואת הפרטים המעשיים לאורך המסלול."
-                  )}
+                  {t(ABOUT_CONTENT.bio.en, ABOUT_CONTENT.bio.he)}
                 </p>
               </div>
               <div className="grid gap-4">
@@ -179,10 +177,7 @@ export default function About() {
                 <GoldDivider className="mx-0" />
               </div>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                {t(
-                  "WIRO focuses on private tours, Hebrew-first support when requested, and WhatsApp-first planning. Scheduling can account for Shabbat needs; because of its remote location, Mae Wang is the only tour not scheduled on Shabbat.",
-                  "WIRO מתמקדת בטיולים פרטיים, בתמיכה בעברית לפי בקשה ובתכנון שמתחיל בוואטסאפ. אפשר להתחשב בצרכי שבת בתכנון; בגלל מיקומו המרוחק, מאה וואנג הוא הטיול היחיד שאינו מתוזמן בשבת."
-                )}
+                {t(ABOUT_CONTENT.planning.en, ABOUT_CONTENT.planning.he)}
               </p>
             </div>
           </div>
@@ -195,10 +190,7 @@ export default function About() {
             </h2>
             <GoldDivider />
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-              {t(
-                "Compare the complete Chiang Mai 4x4 tour collection, including the private Doi Inthanon and Mae Wang routes.",
-                "השוו בין כל טיולי ה-4x4 בצ'יאנג מאי, כולל המסלולים הפרטיים לדוי אינתנון ולמאה וואנג."
-              )}
+              {t(ABOUT_CONTENT.tours.en, ABOUT_CONTENT.tours.he)}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
@@ -274,11 +266,7 @@ export default function About() {
               )}
             </p>
             <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="w-full gap-2 sm:w-auto"
-              >
+              <Button asChild size="lg" className="w-full gap-2 sm:w-auto">
                 <a
                   href={`${WHATSAPP_URL}?text=${whatsappMessage}`}
                   target="_blank"

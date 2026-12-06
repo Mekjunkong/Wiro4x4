@@ -20,7 +20,10 @@ function exact(path: string): (page: string) => boolean {
 export const COMMERCIAL_ROUTES: readonly CommercialRoute[] = [
   { id: "home", matches: exact("/") },
   { id: "tours", matches: exact("/tours") },
-  { id: "tour-detail", matches: page => /^\/tours\/[^/]+$/.test(page) },
+  {
+    id: "tour-detail",
+    matches: page => /^\/(?:he\/)?tours\/[^/]+$/.test(page),
+  },
   { id: "packages", matches: exact("/packages") },
   {
     id: "package-detail",
@@ -48,6 +51,8 @@ export const COMMERCIAL_ROUTES: readonly CommercialRoute[] = [
   { id: "accessible-tours", matches: exact("/accessible-tours") },
   { id: "car-rental", matches: exact("/car-rental") },
   { id: "contact", matches: exact("/contact") },
+  { id: "about", matches: exact("/about") },
+  { id: "kosher-dining-guide", matches: exact("/blog/kosher-dining-guide") },
 ] as const;
 
 export function createBehaviorTrackingState(

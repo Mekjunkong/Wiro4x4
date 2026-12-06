@@ -1,3 +1,4 @@
+import { HOME_HERO } from "@shared/homeContent";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { WaCta } from "../WaCta";
@@ -9,12 +10,13 @@ const POSTER_SRCSET = `${POSTER_SM} 828w, ${POSTER} 1536w`;
 const VIDEO_DESKTOP = "/media/hero/wiro-seedance-720p-optimized.mp4";
 
 /**
- * Home hero: the WIRO video plays full-frame behind the "Your journey in
- * the North" banner, which is visible from the first frame (no scroll-scrub).
+ * Home hero: the WIRO video plays full-frame behind the private-tour
+ * offer, which is visible from the first frame (no scroll-scrub).
  * With reduced motion or Save-Data only the poster is shown.
  */
 export function NightDriveHero() {
   const { t, language } = useLanguage();
+  const copy = HOME_HERO[language];
   const videoRef = useRef<HTMLVideoElement>(null);
   // Chosen during the first render (not in an effect) so the video request
   // starts as soon as the hero mounts; it is the page's largest element.
@@ -97,18 +99,11 @@ export function NightDriveHero() {
             {t("Private 4×4 · Chiang Mai", "4×4 פרטי · צ׳יאנג מאי")}
           </p>
           <h1 id="wx-night-title" className="wx-night__title">
-            {language === "he"
-              ? "המסע שלכם בצפון"
-              : "Your journey in the North"}
+            {copy.title}
             <br />
-            <em>{language === "he" ? "מתחיל איתנו." : "starts with us."}</em>
+            <em>{copy.emphasis}</em>
           </h1>
-          <p className="wx-night__lede">
-            {t(
-              "Explore Northern Thailand by Jeep with a route, pickup and pace planned around your group.",
-              "גלו את צפון תאילנד בג׳יפ, עם מסלול, איסוף וקצב שמתוכננים סביב הקבוצה שלכם."
-            )}
-          </p>
+          <p className="wx-night__lede">{copy.intro}</p>
           <div
             style={{
               display: "flex",

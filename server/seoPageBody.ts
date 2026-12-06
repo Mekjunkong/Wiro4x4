@@ -1,3 +1,7 @@
+import { getReviewedBlogPost } from "../shared/blog/kosherDiningGuide";
+import { ABOUT_CONTENT } from "../shared/aboutContent";
+import { RENTAL_CONTENT } from "../shared/rentalContent";
+import { HOME_HERO } from "../shared/homeContent";
 import { escapeHtml } from "../shared/escapeHtml";
 import {
   COMMERCIAL_LANDING_CONTENT,
@@ -44,14 +48,23 @@ const pick = (lang: Lang, pair: readonly [string, string]) =>
   lang === "he" ? pair[1] : pair[0];
 
 function inline(text: string): string {
-  // Escape first, then re-enable **bold** and safe [links](…).
+  const format = (value: string) =>
+    value
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/[*_`]/g, "");
+  // Format text separately from destinations: stripping markdown punctuation
+  // from generated HTML corrupts real URLs such as Chabad's article_cdo.
   return escapeHtml(text)
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(
-      /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)/g,
-      (_m, label: string, href: string) => `<a href="${href}">${label}</a>`
-    )
-    .replace(/[*_`]/g, "");
+    .split(/(\[[^\]]+\]\((?:https?:\/\/|\/)[^\s)]*\))/g)
+    .map(segment => {
+      const link = segment.match(
+        /^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)$/
+      );
+      return link
+        ? `<a href="${link[2]}">${format(link[1])}</a>`
+        : format(segment);
+    })
+    .join("");
 }
 
 /**
@@ -115,7 +128,9 @@ export function blogBody(
   title: string,
   lang: Lang
 ): string {
+  const reviewed = getReviewedBlogPost(slug);
   const content =
+    (lang === "he" ? reviewed?.contentHe : reviewed?.content) ||
     dbContent?.trim() ||
     getHardcodedPosts((en, he) => (lang === "he" ? he : en))[slug]?.content;
   return content ? `<article>${markdownToHtml(content, title)}</article>` : "";
@@ -182,6 +197,12 @@ export function tourBody(slug: string, facts: TourFacts, lang: Lang): string {
     `<p><a href="/book?tour=${escapeHtml(slug)}">${he ? "הזמינו את היום הזה" : "Book this day"}</a></p>`
   );
   return `<section>${parts.join("")}</section>`;
+}
+
+/** Homepage introduction and planning steps, followed by the existing route catalog. */
+export function homeBody(lang: Lang): string {
+  const copy = HOME_HERO[lang];
+  return `<section><p>${escapeHtml(copy.intro)}</p><h2>${lang === "he" ? "תכנון היום הפרטי שלכם" : "Plan your private day"}</h2><p>${escapeHtml(copy.planning)}</p><p><a href="/contact">${lang === "he" ? "בדקו זמינות ותכננו את הטיול" : "Check availability and plan your trip"}</a></p></section>${toursListBody(lang)}`;
 }
 
 /** The six day tours with what each day is about (no prices: see tests). */
@@ -336,4 +357,19 @@ export function reviewsBody(lang: Lang): string {
       `<li><blockquote cite="${escapeHtml(r.url)}"><p>${escapeHtml(r.excerpt)}</p></blockquote><p><a href="${escapeHtml(r.url)}">${escapeHtml(r.title)}</a>, ${escapeHtml(r.author)}, ${escapeHtml(r.visited)}</p></li>`
   ).join("");
   return `<section><p>${escapeHtml(intro)} <a href="${escapeHtml(COMPANY_TRIPADVISOR_URL)}">${he ? "לכל הביקורות ב-Tripadvisor" : "Read every review on Tripadvisor"}</a></p><ul>${items}</ul></section>`;
+}
+
+/** Existing business biography and planning copy, also shown by React. */
+export function aboutBody(lang: Lang): string {
+  const content = [
+    ABOUT_CONTENT.bio,
+    ABOUT_CONTENT.planning,
+    ABOUT_CONTENT.tours,
+  ];
+  return `<section><h2>${lang === "he" ? "הכירו את וירו" : "Meet Wiro"}</h2>${content.map(copy => `<p>${escapeHtml(copy[lang])}</p>`).join("")}<p><a href="/tours">${lang === "he" ? "לכל הטיולים" : "Compare the day tours"}</a></p><p><a href="/contact">${lang === "he" ? "תכנון הטיול" : "Plan your trip"}</a></p></section>`;
+}
+
+export function rentalBody(lang: Lang): string {
+  const index = lang === "he" ? 1 : 0;
+  return `<section><p>${escapeHtml(RENTAL_CONTENT.intro[lang])}</p><p>${escapeHtml(RENTAL_CONTENT.confirmation[lang])}</p><h2>${lang === "he" ? "מה לאשר לפני השכרת רכב" : "What to Confirm Before Renting"}</h2><ul>${RENTAL_CONTENT.questions.map(question => `<li><h3>${escapeHtml(question.title[index])}</h3><p>${escapeHtml(question.desc[index])}</p></li>`).join("")}</ul><p><a href="/car-rental#rental-inquiry">${lang === "he" ? "שלחו פניית השכרה" : "Send a rental inquiry"}</a></p></section>`;
 }

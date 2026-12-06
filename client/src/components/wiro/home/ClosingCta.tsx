@@ -1,10 +1,11 @@
+import { HOME_HERO } from "@shared/homeContent";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { photo } from "@/data/wiroTours";
 import { WaCta } from "../WaCta";
 
 export function ClosingCta() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <section className="wx wx-cta" aria-labelledby="wx-cta-title">
       <img
@@ -42,10 +43,7 @@ export function ClosingCta() {
             color: "rgba(251,248,241,0.9)",
           }}
         >
-          {t(
-            "Send your dates, group size and pickup area. We reply on WhatsApp.",
-            "שלחו תאריכים, גודל קבוצה ואזור איסוף. אנחנו עונים בוואטסאפ."
-          )}
+          {HOME_HERO[language].planning}
         </p>
         <div
           style={{

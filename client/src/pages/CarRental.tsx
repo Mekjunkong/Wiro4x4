@@ -1,3 +1,4 @@
+import { RENTAL_META, RENTAL_CONTENT } from "@shared/rentalContent";
 import { useMemo, useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -72,56 +73,11 @@ const RENTAL_CARS: RentalCar[] = [
   },
 ];
 
-const RENTAL_FEATURES = [
-  {
-    icon: Shield,
-    title: ["First-Class Insurance Included", "ביטוח מקיף כלול"],
-    desc: [
-      "Every rental comes with first-class insurance at no extra cost, so you can explore Northern Thailand with peace of mind.",
-      "כל השכרה כוללת ביטוח מקיף ללא עלות נוספת, כדי שתוכלו לטייל בצפון תאילנד בראש שקט.",
-    ],
-  },
-  {
-    icon: CreditCard,
-    title: ["No Credit Card Required", "ללא צורך בכרטיס אשראי"],
-    desc: [
-      "Book without a credit card and without prepayment. Confirm first, pay when you pick up the car — THB, USD, EUR and more accepted.",
-      "הזמינו ללא כרטיס אשראי וללא תשלום מראש. קבלו אישור קודם ושלמו רק באיסוף הרכב — מקבלים באטים, דולרים, יורו ועוד.",
-    ],
-  },
-  {
-    icon: Gauge,
-    title: ["Unlimited Mileage", "קילומטראז' ללא הגבלה"],
-    desc: [
-      "Drive as far as you want — Doi Inthanon, Pai, Chiang Rai, the Mae Hong Son loop. No mileage caps, no surprises.",
-      "סעו כמה שתרצו — דוי אינתנון, פאי, צ'יאנג ראי, לולאת מאה הונג סון. בלי הגבלת קילומטרים ובלי הפתעות.",
-    ],
-  },
-  {
-    icon: MapPin,
-    title: ["Free Hotel & Airport Delivery", "משלוח חינם למלון ולשדה התעופה"],
-    desc: [
-      "The car is delivered to your hotel or Chiang Mai airport for free, and collected at the end of your rental.",
-      "הרכב מגיע אליכם למלון או לשדה התעופה של צ'יאנג מאי בחינם, ונאסף בסיום ההשכרה.",
-    ],
-  },
-  {
-    icon: Settings2,
-    title: ["New Automatic Cars", "רכבים אוטומטיים חדשים"],
-    desc: [
-      "All cars are recent models (max 4 years old) with automatic transmission, airbags, and ABS.",
-      "כל הרכבים דגמים חדשים (עד 4 שנים) עם תיבת הילוכים אוטומטית, כריות אוויר ו-ABS.",
-    ],
-  },
-  {
-    icon: Snowflake,
-    title: ["Air-Con & Audio", "מיזוג ומערכת שמע"],
-    desc: [
-      "Cold air-conditioning and audio with AUX/Bluetooth in every car — essential for Thai road trips.",
-      "מיזוג אוויר חזק ומערכת שמע עם AUX/בלוטות' בכל רכב — חובה לטיולי כביש בתאילנד.",
-    ],
-  },
-];
+const RENTAL_ICONS = [Shield, CreditCard, Gauge, MapPin, Settings2, Snowflake];
+const RENTAL_FEATURES = RENTAL_CONTENT.questions.map((question, index) => ({
+  ...question,
+  icon: RENTAL_ICONS[index],
+}));
 
 export default function CarRental() {
   const { t, language } = useLanguage();
@@ -140,19 +96,13 @@ export default function CarRental() {
     RENTAL_CARS.find(car => car.id === form.carId) || RENTAL_CARS[0];
 
   usePageMeta({
-    title: "Car Rental Chiang Mai — Self-Drive Cars & 4x4",
-    description:
-      "Rent a car in Chiang Mai. No credit card needed, first-class insurance, unlimited mileage, free hotel & airport delivery. Hebrew/English support via our trusted partner.",
-    ogTitle: "Car Rental Chiang Mai | WIRO 4x4",
-    ogDescription:
-      "Self-drive car rental in Chiang Mai — automatic cars and 4x4 SUVs with insurance included, no credit card required, free delivery.",
+    ...RENTAL_META,
     canonicalPath: "/car-rental",
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "Service",
       name: "Car Rental in Chiang Mai",
-      description:
-        "Self-drive car rental in Chiang Mai with first-class insurance, unlimited mileage, free hotel and airport delivery, and Hebrew/English booking support.",
+      description: RENTAL_META.description,
       serviceType: "Car rental",
       areaServed: { "@type": "City", name: "Chiang Mai" },
       provider: {
@@ -242,8 +192,8 @@ export default function CarRental() {
           <OptimizedImage
             src="wiro_fleet_lineup"
             alt={t(
-              "Self-drive car rental fleet in Chiang Mai — WIRO 4x4 partner vehicles",
-              "צי רכבים להשכרה עצמית בצ'יאנג מאי — רכבי שותף של WIRO 4x4"
+              "Car rental planning in Chiang Mai",
+              "תכנון השכרת רכב בצ׳יאנג מאי"
             )}
             className="w-full h-full absolute inset-0 object-cover"
             sizes="100vw"
@@ -260,10 +210,7 @@ export default function CarRental() {
                 {t("Rent a Car in Chiang Mai", "השכרת רכב בצ'יאנג מאי")}
               </h1>
               <p className="text-white/90 text-lg md:text-xl max-w-2xl">
-                {t(
-                  "Prefer to explore Northern Thailand at your own pace? Rent a reliable automatic car or 4x4 SUV through our trusted local rental partner — with Hebrew/English booking support from WIRO 4x4.",
-                  "מעדיפים לטייל בצפון תאילנד בקצב שלכם? שכרו רכב אוטומטי אמין או רכב שטח דרך שותף ההשכרה המקומי המהימן שלנו — עם תמיכה בהזמנה בעברית ובאנגלית מ-WIRO 4x4."
-                )}
+                {t(RENTAL_CONTENT.intro.en, RENTAL_CONTENT.intro.he)}
               </p>
             </div>
           </div>
@@ -276,13 +223,13 @@ export default function CarRental() {
               <span className="flex items-center gap-2">
                 <Star className="w-4 h-4 text-accent fill-accent" />
                 {t(
-                  "Partner rated 4.9/5 from 800+ Google reviews",
-                  "השותף מדורג 4.9/5 מתוך 800+ ביקורות בגוגל"
+                  "Confirm availability for your dates",
+                  "אשרו זמינות לתאריכים שלכם"
                 )}
               </span>
               <span className="flex items-center gap-2">
                 <Shield className="w-4 h-4 text-accent" />
-                {t("Insurance included", "ביטוח כלול")}
+                {t("Review insurance terms", "בדקו את תנאי הביטוח")}
               </span>
               <span className="flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-accent" />
@@ -297,13 +244,16 @@ export default function CarRental() {
           <div className="container max-w-6xl">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-medium mb-3">
-                {t("Choose Your Wheels", "בחרו את הרכב שלכם")}
+                {t(
+                  "Tell Us Your Vehicle Preference",
+                  "ספרו לנו איזה רכב אתם מעדיפים"
+                )}
               </h2>
               <GoldDivider />
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 {t(
-                  "All cars are recent models with automatic transmission, full insurance, and unlimited mileage. Prices are per day.",
-                  "כל הרכבים דגמים חדשים עם תיבה אוטומטית, ביטוח מלא וקילומטראז' ללא הגבלה. המחירים ליום."
+                  RENTAL_CONTENT.confirmation.en,
+                  RENTAL_CONTENT.confirmation.he
                 )}
               </p>
             </div>
@@ -333,8 +283,8 @@ export default function CarRental() {
             </div>
             <p className="text-center text-xs text-muted-foreground mt-6">
               {t(
-                "Vehicle rental is fulfilled by our local partner Chiang Mai Wheels. Monthly and long-term discounts available on request.",
-                "השכרת הרכב מתבצעת על ידי השותף המקומי שלנו Chiang Mai Wheels. הנחות לחודש ולטווח ארוך לפי בקשה."
+                RENTAL_CONTENT.confirmation.en,
+                RENTAL_CONTENT.confirmation.he
               )}
             </p>
           </div>
@@ -345,13 +295,13 @@ export default function CarRental() {
           <div className="container max-w-5xl">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-medium mb-3">
-                {t("Why Rent Through WIRO 4x4?", "למה לשכור דרך WIRO 4x4?")}
+                {t("What to Confirm Before Renting", "מה לאשר לפני השכרת רכב")}
               </h2>
               <GoldDivider />
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 {t(
-                  "We connect you with Chiang Mai's most trusted rental service and handle the communication in your language — no hassle, no hidden fees.",
-                  "אנחנו מחברים אתכם לשירות ההשכרה האמין ביותר בצ'יאנג מאי ומטפלים בתקשורת בשפה שלכם — בלי כאב ראש ובלי עמלות נסתרות."
+                  "Use these questions to compare a rental quote before confirming your car.",
+                  "השתמשו בשאלות האלה כדי להשוות הצעת השכרה לפני אישור הרכב."
                 )}
               </p>
             </div>

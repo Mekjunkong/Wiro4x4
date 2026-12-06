@@ -143,3 +143,20 @@ describe("commercial route configuration", () => {
     }
   });
 });
+
+describe("SEO landing measurement coverage", () => {
+  it.each([
+    "/tours/doi-inthanon-roof-of-thailand",
+    "/he/tours/doi-inthanon-roof-of-thailand",
+  ])("classifies %s as tour-detail", page => {
+    expect(getCommercialRoute(page)?.id).toBe("tour-detail");
+  });
+  it("includes the biography and reviewed dining guide but excludes private routes", () => {
+    expect(getCommercialRoute("/about")?.id).toBe("about");
+    expect(getCommercialRoute("/blog/kosher-dining-guide")?.id).toBe(
+      "kosher-dining-guide"
+    );
+    expect(getCommercialRoute("/admin")).toBeUndefined();
+    expect(getCommercialRoute("/album/private-token")).toBeUndefined();
+  });
+});

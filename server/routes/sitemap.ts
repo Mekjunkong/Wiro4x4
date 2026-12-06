@@ -1,3 +1,4 @@
+import { getReviewedBlogPost } from "../../shared/blog/kosherDiningGuide";
 import type { Express } from "express";
 import {
   COMMERCIAL_SEO_ROUTE_PAIRS,
@@ -292,14 +293,18 @@ export function generateSitemap(
       .filter(b => isCanonicalBlogSlug(b.slug))
       .map(b => ({
         path: `/blog/${b.slug}`,
-        lastmod: formatDate(b.publishedAt),
+        lastmod: formatDate(
+          getReviewedBlogPost(b.slug)?.reviewedAt ||
+            b.updatedAt ||
+            b.publishedAt
+        ),
         changefreq: "monthly",
         priority: "0.6",
       }))
       .sort((a, b) => a.path.localeCompare(b.path)),
     ...FALLBACK_BLOG_POSTS.map(post => ({
       path: `/blog/${post.slug}`,
-      lastmod: formatDate(post.publishedAt),
+      lastmod: formatDate(post.updatedAt || post.publishedAt),
       changefreq: "monthly",
       priority: "0.6",
     })),

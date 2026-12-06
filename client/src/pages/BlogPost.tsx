@@ -1,3 +1,4 @@
+import { getReviewedBlogPost } from "@shared/blog/kosherDiningGuide";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -24,6 +25,7 @@ export default function BlogPost() {
   const isHebrew = language === "he";
   const [, params] = useRoute("/blog/:slug");
   const postId = params?.slug;
+  const reviewed = postId ? getReviewedBlogPost(postId) : undefined;
   const fallbackMeta = postId ? getFallbackBlogPost(postId) : undefined;
 
   // Try to fetch from DB by slug
@@ -36,30 +38,34 @@ export default function BlogPost() {
   const hardcodedPosts = getHardcodedPosts(t);
 
   // Use DB post if available, otherwise fall back to hardcoded
-  const post = dbPost
-    ? (() => {
-        const content =
-          isHebrew && dbPost.contentHe ? dbPost.contentHe : dbPost.content;
-        const wordCount = content.split(/\s+/).filter(Boolean).length;
-        const minutes = Math.max(1, Math.ceil(wordCount / 200));
-        return {
-          title: isHebrew && dbPost.titleHe ? dbPost.titleHe : dbPost.title,
-          date: dbPost.publishedAt
-            ? new Date(dbPost.publishedAt).toLocaleDateString(
-                isHebrew ? "he-IL" : "en-US",
-                { year: "numeric", month: "long", day: "numeric" }
-              )
-            : "",
-          readTime: `${minutes} ${t("min read", "דק' קריאה")}`,
-          image:
-            dbPost.coverImage ||
-            "/images/optimized/village_hamlet_rice_fields.jpg",
-          content,
-        };
-      })()
-    : postId
+  // This reviewed guide takes precedence over older CMS copies; no DB write.
+  const post =
+    reviewed && postId
       ? hardcodedPosts[postId]
-      : null;
+      : dbPost
+        ? (() => {
+            const content =
+              isHebrew && dbPost.contentHe ? dbPost.contentHe : dbPost.content;
+            const wordCount = content.split(/\s+/).filter(Boolean).length;
+            const minutes = Math.max(1, Math.ceil(wordCount / 200));
+            return {
+              title: isHebrew && dbPost.titleHe ? dbPost.titleHe : dbPost.title,
+              date: dbPost.publishedAt
+                ? new Date(dbPost.publishedAt).toLocaleDateString(
+                    isHebrew ? "he-IL" : "en-US",
+                    { year: "numeric", month: "long", day: "numeric" }
+                  )
+                : "",
+              readTime: `${minutes} ${t("min read", "דק' קריאה")}`,
+              image:
+                dbPost.coverImage ||
+                "/images/optimized/village_hamlet_rice_fields.jpg",
+              content,
+            };
+          })()
+        : postId
+          ? hardcodedPosts[postId]
+          : null;
 
   const fallbackExcerpt = fallbackMeta
     ? isHebrew
@@ -67,7 +73,13 @@ export default function BlogPost() {
       : fallbackMeta.excerpt
     : undefined;
   const metaDescription =
-    (isHebrew && dbPost?.excerptHe ? dbPost.excerptHe : dbPost?.excerpt) ||
+    (reviewed
+      ? isHebrew
+        ? reviewed.excerptHe
+        : reviewed.excerpt
+      : isHebrew && dbPost?.excerptHe
+        ? dbPost.excerptHe
+        : dbPost?.excerpt) ||
     fallbackExcerpt ||
     (post?.content
       ? post.content.replace(/[#*[\]()]/g, "").slice(0, 155)
@@ -90,7 +102,7 @@ export default function BlogPost() {
             "@id": `https://www.wiro4x4indochina.com/blog/${postId}`,
           },
           datePublished: publishedAt,
-          dateModified: publishedAt,
+          dateModified: reviewed?.reviewedAt || publishedAt,
           author: {
             "@type": "Person",
             name: "Wiro",

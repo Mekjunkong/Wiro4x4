@@ -1,3 +1,6 @@
+import { getReviewedBlogPost } from "../shared/blog/kosherDiningGuide";
+import { RENTAL_META } from "../shared/rentalContent";
+import { HOME_META } from "../shared/homeContent";
 /**
  * SEO Middleware — injects route-specific meta tags into the SPA HTML
  * so crawlers and social media previews see correct titles, descriptions,
@@ -247,9 +250,7 @@ function localBusinessJsonLd(): Record<string, unknown> {
 // Static route meta data
 const STATIC_ROUTES: Record<string, PageMeta> = {
   "/": {
-    title: "Chiang Mai 4x4 Tours & Private Off-Road Adventures | WIRO 4x4",
-    description:
-      "Explore Northern Thailand with WIRO 4x4. Private off-road tours, customized Jeep adventures and multi-day expeditions from Chiang Mai.",
+    ...HOME_META,
     canonicalPath: "/",
   },
   "/tours": {
@@ -399,18 +400,18 @@ const STATIC_ROUTES: Record<string, PageMeta> = {
     }),
   },
   "/car-rental": {
-    title: "Car Rental Chiang Mai — Self-Drive Cars & 4x4",
-    description:
-      "Rent a car in Chiang Mai. No credit card needed, first-class insurance, unlimited mileage, free hotel & airport delivery. Hebrew/English booking support.",
+    ...RENTAL_META,
     canonicalPath: "/car-rental",
-    jsonLd: serviceJsonLd({
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Service",
       name: "Car Rental in Chiang Mai",
-      description:
-        "Self-drive car rental in Chiang Mai with first-class insurance, unlimited mileage, free hotel and airport delivery, and Hebrew/English booking support.",
-      path: "/car-rental",
-      audienceType:
-        "Tourists, Israeli travelers, families, self-drive travelers",
-    }),
+      description: RENTAL_META.description,
+      serviceType: "Car rental inquiry",
+      areaServed: { "@type": "City", name: "Chiang Mai" },
+      provider: { "@id": `${SITE_URL}/#organization` },
+      url: `${SITE_URL}/car-rental`,
+    },
   },
   "/faq": {
     title: "FAQ — Kosher Tours & Off-Road Adventures Chiang Mai",
@@ -957,9 +958,10 @@ export async function resolveDynamicMeta(
       dbPost = undefined; // DB error — use hardcoded fallback below
     }
     const fallback = getFallbackBlogPost(slug);
-    const title = dbPost?.title || fallback?.title;
-    const excerpt = dbPost?.excerpt || fallback?.excerpt;
-    const content = dbPost?.content || "";
+    const reviewed = getReviewedBlogPost(slug);
+    const title = reviewed?.title || dbPost?.title || fallback?.title;
+    const excerpt = reviewed?.excerpt || dbPost?.excerpt || fallback?.excerpt;
+    const content = reviewed?.content || dbPost?.content || "";
     const coverImage = dbPost?.coverImage || fallback?.coverImage;
     const publishedAt = dbPost?.publishedAt || fallback?.publishedAt;
 
@@ -1001,7 +1003,7 @@ export async function resolveDynamicMeta(
               },
             },
             datePublished: publishedIso,
-            dateModified: publishedIso,
+            dateModified: reviewed?.reviewedAt || publishedIso,
             url: `${SITE_URL}/blog/${slug}`,
           },
           breadcrumbJsonLd([

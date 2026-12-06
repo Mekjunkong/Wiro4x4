@@ -1,8 +1,12 @@
+import { HOME_HERO } from "../shared/homeContent";
 import { COMMERCIAL_SEO_ROUTE_PAIRS } from "../shared/commercialSeo";
 import {
+  aboutBody,
+  rentalBody,
   commercialBody,
   contactBody,
   faqBody,
+  homeBody,
   maeHongSonBody,
   motorcycleToursBody,
   reviewsBody,
@@ -12,7 +16,9 @@ import {
 
 type BodyBuilder = (lang: "en" | "he") => string;
 const STATIC_BODIES: Record<string, BodyBuilder> = {
-  "/": toursListBody,
+  "/": homeBody,
+  "/about": aboutBody,
+  "/car-rental": rentalBody,
   "/tours": toursListBody,
   "/book": toursListBody,
   "/faq": faqBody,
@@ -52,7 +58,11 @@ function escapeHtml(value: string): string {
  */
 export function injectPageContent(html: string, page: SearchPage): string {
   const he = page.lang === "he";
-  const heading = page.title.replace(/\s*\|\s*WIRO 4x4.*$/, "");
+  const home = HOME_HERO[he ? "he" : "en"];
+  const heading =
+    page.canonicalPath === "/"
+      ? `${home.title} ${home.emphasis}`
+      : page.title.replace(/\s*\|\s*WIRO 4x4.*$/, "");
   const links = [
     {
       path: "/tours",

@@ -1,3 +1,4 @@
+import { HOME_META } from "@shared/homeContent";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FAQ } from "@/components/FAQ";
@@ -60,10 +61,7 @@ const homeJsonLd = [
 
 export default function Home() {
   usePageMeta({
-    title: "Chiang Mai 4x4 Tours & Private Off-Road Adventures | WIRO 4x4",
-    description:
-      "Explore Northern Thailand with WIRO 4x4. Private off-road tours, customized Jeep adventures and multi-day expeditions from Chiang Mai.",
-    ogTitle: "Chiang Mai 4x4 Tours & Private Off-Road Adventures | WIRO 4x4",
+    ...HOME_META,
     canonicalPath: "/",
     jsonLd: homeJsonLd,
   });
