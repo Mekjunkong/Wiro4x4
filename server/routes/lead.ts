@@ -92,8 +92,8 @@ export const leadRouter = router({
         });
       }
 
-      // Notify Eli → WhatsApp (async, non-blocking)
-      notifyNewLead({
+      // Await owner alert attempts so serverless shutdown cannot interrupt them.
+      await notifyNewLead({
         name: input.name,
         email: input.email,
         phone: input.phone ?? undefined,

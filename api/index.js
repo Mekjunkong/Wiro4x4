@@ -10403,7 +10403,7 @@ var leadRouter = router({
         }
       });
     }
-    notifyNewLead({
+    await notifyNewLead({
       name: input.name,
       email: input.email,
       phone: input.phone ?? void 0,

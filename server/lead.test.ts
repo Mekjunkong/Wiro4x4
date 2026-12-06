@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { appRouter } from "./routers";
 import { createLead, getLeadById, logAdminAction, updateLead } from "./db";
 import { checkRateLimit } from "./rateLimit";
+import { notifyNewLead } from "./eliNotify";
 import { createAuthContext, createPublicContext } from "./test-helpers";
 import {
   adminLeadInputSchema,
@@ -30,6 +31,10 @@ vi.mock("./rateLimit", async importOriginal => {
     checkRateLimit: vi.fn(),
   };
 });
+
+vi.mock("./eliNotify", () => ({
+  notifyNewLead: vi.fn().mockResolvedValue(true),
+}));
 
 const validCapsule =
   "[WIRO:v1|HOME-HERO-EN|organic|google|cpc|summer-2026|%2Fpricing]";
@@ -205,6 +210,35 @@ describe("lead validation", () => {
 });
 
 describe("lead.create", () => {
+  it("finishes notification attempts before returning the saved inquiry", async () => {
+    let finishAlert!: (accepted: boolean) => void;
+    vi.mocked(notifyNewLead).mockImplementationOnce(
+      () =>
+        new Promise<boolean>(resolve => {
+          finishAlert = resolve;
+        })
+    );
+    const caller = appRouter.createCaller(createPublicContext().ctx);
+    let returned = false;
+    const request = caller.lead
+      .create({
+        name: "Guest",
+        email: "guest@example.com",
+        message: "Preserve all inquiry details",
+      })
+      .then(result => {
+        returned = true;
+        return result;
+      });
+    await vi.waitFor(() => expect(notifyNewLead).toHaveBeenCalledTimes(1));
+    expect(returned).toBe(false);
+    finishAlert(false);
+    await expect(request).resolves.toMatchObject({ success: true });
+    expect(notifyNewLead).toHaveBeenCalledWith(
+      expect.objectContaining({ message: "Preserve all inquiry details" })
+    );
+  });
+
   it("creates a lead from the public form", async () => {
     const caller = appRouter.createCaller(createPublicContext().ctx);
 
