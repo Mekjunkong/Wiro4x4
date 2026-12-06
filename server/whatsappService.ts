@@ -20,8 +20,8 @@ import {
 // ---------------------------------------------------------------------------
 
 function getConfig() {
-  const token = process.env.WHATSAPP_API_TOKEN;
-  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  const token = process.env.WHATSAPP_API_TOKEN?.trim();
+  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
   const verifyToken = process.env.WHATSAPP_VERIFY_TOKEN || "";
   return { token, phoneNumberId, verifyToken };
 }
@@ -45,7 +45,7 @@ function detectLanguage(text: string): "he" | "en" {
 // Send message via WhatsApp Cloud API
 // ---------------------------------------------------------------------------
 
-const WHATSAPP_API_BASE = "https://graph.facebook.com/v19.0";
+const WHATSAPP_API_BASE = "https://graph.facebook.com/v27.0";
 
 export async function sendWhatsAppMessage(
   to: string,
@@ -62,6 +62,7 @@ export async function sendWhatsAppMessage(
       `${WHATSAPP_API_BASE}/${phoneNumberId}/messages`,
       {
         method: "POST",
+        signal: AbortSignal.timeout(10_000),
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
@@ -107,6 +108,7 @@ export async function sendWhatsAppTemplate(
       `${WHATSAPP_API_BASE}/${phoneNumberId}/messages`,
       {
         method: "POST",
+        signal: AbortSignal.timeout(10_000),
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",

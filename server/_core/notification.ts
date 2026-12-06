@@ -1,84 +1,17 @@
 import { TRPCError } from "@trpc/server";
+import { OWNER_WHATSAPP_RECIPIENTS } from "./ownerContacts";
+import { isWhatsAppConfigured, sendWhatsAppMessage } from "../whatsappService";
 
 export type NotificationPayload = {
   title: string;
   content: string;
 };
 
-let resendClient: any = null;
-
-async function getResendClient() {
-  if (!resendClient) {
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) {
-      console.warn(
-        "[Notification] RESEND_API_KEY not configured — notifications disabled"
-      );
-      return null;
-    }
-    const { Resend } = await import("resend");
-    resendClient = new Resend(apiKey);
-  }
-  return resendClient;
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-async function sendEmailNotification(title: string, content: string) {
-  const ownerEmail = process.env.OWNER_EMAIL;
-  const hasEmailConfig = Boolean(ownerEmail && process.env.RESEND_API_KEY);
-  if (!hasEmailConfig) return false;
-
-  const resend = await getResendClient();
-  if (!resend) return false;
-
-  await resend.emails.send({
-    from: "notifications@wiro4x4indochina.com",
-    to: ownerEmail,
-    subject: title,
-    html: `
-      <h2>${escapeHtml(title)}</h2>
-      <div>${escapeHtml(content).replace(/\n/g, "<br>")}</div>
-      <hr>
-      <p style="color: #666; font-size: 12px;">
-        Sent from Wiro 4x4 Notification System
-      </p>
-    `,
-  });
-  return true;
-}
-
-async function sendTelegramNotification(title: string, content: string) {
-  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
-  if (!token || !chatId) return false;
-
-  const response = await fetch(
-    `https://api.telegram.org/bot${token}/sendMessage`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: [`WIRO 4x4: ${title}`, "", content].join("\n").slice(0, 4096),
-      }),
-    }
-  );
-
-  if (!response.ok) {
-    console.error("[Notification] Telegram failed:", await response.text());
-    return false;
-  }
-  return true;
-}
-
+/**
+ * Owner alerts use the two owner-approved WhatsApp recipients only.
+ * A message ID means API acceptance, not confirmed handset delivery. Missing
+ * configuration or rejected sends return false; there is no alternate channel.
+ */
 export async function notifyOwner(
   payload: NotificationPayload
 ): Promise<boolean> {
@@ -91,24 +24,37 @@ export async function notifyOwner(
     });
   }
 
-  try {
-    const cleanTitle = title.trim();
-    const cleanContent = content.trim();
-
-    if (await sendEmailNotification(cleanTitle, cleanContent)) {
-      return true;
-    }
-
-    if (await sendTelegramNotification(cleanTitle, cleanContent)) {
-      return true;
-    }
-
+  if (!isWhatsAppConfigured()) {
     console.warn(
-      "[Notification] No owner notification channel configured. Set OWNER_EMAIL plus RESEND_API_KEY, or TELEGRAM_BOT_TOKEN plus TELEGRAM_CHAT_ID."
+      "[Notification] WhatsApp owner alerts unavailable: configure WHATSAPP_API_TOKEN and WHATSAPP_PHONE_NUMBER_ID. Inquiries remain in the admin inbox."
     );
     return false;
+  }
+
+  try {
+    const text = [`WIRO 4x4: ${title.trim()}`, "", content.trim()].join("\n");
+    // Split long notifications rather than dropping inquiry details. Code points
+    // avoid breaking Hebrew or emoji at a message boundary.
+    const characters = Array.from(text);
+    const chunks: string[] = [];
+    for (let offset = 0; offset < characters.length; offset += 4000) {
+      chunks.push(characters.slice(offset, offset + 4000).join(""));
+    }
+    let allAccepted = true;
+    for (const recipient of OWNER_WHATSAPP_RECIPIENTS) {
+      for (const chunk of chunks) {
+        const messageId = await sendWhatsAppMessage(`+${recipient}`, chunk);
+        if (!messageId) {
+          allAccepted = false;
+          console.warn(
+            `[Notification] WhatsApp owner alert not accepted for contact ending ${recipient.slice(-4)}. Check the admin inbox and sender/recipient configuration.`
+          );
+        }
+      }
+    }
+    return allAccepted;
   } catch (error) {
-    console.error("[Notification] Delivery failed:", error);
+    console.error("[Notification] WhatsApp owner alert failed:", error);
     return false;
   }
 }

@@ -88,7 +88,7 @@
     },
     {
       "parameters": {
-        "content": "Set these n8n environment variables:\n\nWIRO_SITE_URL=https://www.wiro4x4indochina.com\nWIRO_N8N_API_SECRET=<same value as Wiro N8N_API_SECRET>\n\nThis workflow fetches the Wiro snapshot, builds the summary, and sends it through Wiro's bounded ops.notify action. Wiro needs OWNER_EMAIL plus RESEND_API_KEY, or TELEGRAM_BOT_TOKEN plus TELEGRAM_CHAT_ID, for owner alert delivery.",
+        "content": "Set these n8n environment variables:\n\nWIRO_SITE_URL=https://www.wiro4x4indochina.com\nWIRO_N8N_API_SECRET=<same value as Wiro N8N_API_SECRET>\n\nThis workflow fetches the Wiro snapshot, builds the summary, and sends it through Wiro's bounded ops.notify action. Wiro needs WHATSAPP_API_TOKEN plus WHATSAPP_PHONE_NUMBER_ID (owner alerts use both approved contacts in server/_core/ownerContacts.ts), for owner alert delivery.",
         "height": 260,
         "width": 380
       },

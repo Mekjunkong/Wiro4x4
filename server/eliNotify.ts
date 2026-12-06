@@ -1,25 +1,10 @@
 /**
- * Eli Notification Hub
- * Sends real-time Telegram alerts to Mek for key WIRO events
+ * Owner event notifications. All delivery uses the shared WhatsApp-only path.
  */
+import { notifyOwner } from "./_core/notification";
 
-const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-
-async function sendTelegram(text: string): Promise<void> {
-  if (!BOT_TOKEN || !CHAT_ID) {
-    console.warn("[EliNotify] Telegram credentials are not configured");
-    return;
-  }
-  try {
-    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: CHAT_ID, text, parse_mode: "Markdown" }),
-    });
-  } catch (e) {
-    console.error("[EliNotify] Telegram failed:", e);
-  }
+async function sendOwnerAlert(content: string): Promise<boolean> {
+  return notifyOwner({ title: "WIRO event", content });
 }
 
 // ── A: New Inquiry / Lead ─────────────────────────────────────────────────
@@ -35,10 +20,10 @@ export async function notifyNewLead(lead: {
     ? `\n🗺️ Tour: ${lead.interestedTours}`
     : "";
   const phone = lead.phone ? `\n📱 Phone: ${lead.phone}` : "";
-  const msg = lead.message ? `\n💬 "${lead.message.slice(0, 100)}"` : "";
+  const msg = lead.message ? `\n💬 "${lead.message}"` : "";
   const src = lead.source ? ` (via ${lead.source})` : "";
 
-  await sendTelegram(
+  return await sendOwnerAlert(
     `🔔 *New Inquiry!*${src}\n\n` +
       `👤 *${lead.name}*\n` +
       `📧 ${lead.email}${phone}${tours}${msg}\n\n` +
@@ -54,7 +39,7 @@ export async function notifyBookingConfirmed(booking: {
   pax?: number;
   totalAmount?: number;
 }) {
-  await sendTelegram(
+  return await sendOwnerAlert(
     `✅ *Booking Confirmed!*\n\n` +
       `👤 ${booking.name}\n` +
       `🗺️ ${booking.tourName ?? "Tour"}\n` +
@@ -90,9 +75,9 @@ export async function notifyChatMessage(msg: {
     "זמין",
   ].some(k => intent.includes(k));
 
-  if (!isBooking) return;
+  if (!isBooking) return false;
 
-  await sendTelegram(
+  return await sendOwnerAlert(
     `💬 *Chat — Booking Intent*\n\n` +
       `🌐 Language: ${msg.language ?? "EN"}\n` +
       `💭 "${msg.userMessage.slice(0, 120)}"\n\n` +
@@ -108,7 +93,7 @@ export async function notifyNewReview(review: {
   platform?: string;
 }) {
   const stars = "⭐".repeat(Math.min(review.rating, 5));
-  await sendTelegram(
+  return await sendOwnerAlert(
     `${stars} *New Review — ${review.platform ?? "Google"}*\n\n` +
       `👤 ${review.author}\n` +
       `${review.text ? `💬 "${review.text.slice(0, 100)}"` : ""}\n\n` +
@@ -124,7 +109,7 @@ export async function notifyLowRatingReviewEscalation(input: {
   text: string;
   followUpUrl: string;
 }) {
-  await sendTelegram(
+  return await sendOwnerAlert(
     `🚨 *Low Rating Review Escalation*\n\n` +
       `🎫 Booking #${input.bookingId}\n` +
       `🧾 Request #${input.reviewRequestId}\n` +
@@ -148,7 +133,7 @@ export async function notifyBookingReminder(wa: {
     minute: "2-digit",
   });
 
-  await sendTelegram(
+  return await sendOwnerAlert(
     `⏰ *Pre-Tour Reminder — Departure in ~24h*\n\n` +
       `🎫 Booking #${wa.bookingId}\n` +
       `🕐 Reminder time: ${time} BKK\n\n` +
@@ -164,7 +149,7 @@ export async function notifyUpsellSent(wa: {
   customerEmail?: string;
 }) {
   const emailLine = wa.customerEmail ? `\n📧 ${wa.customerEmail}` : "";
-  await sendTelegram(
+  return await sendOwnerAlert(
     `📧 *Post-Tour Upsell Sent*\n\n` +
       `🎫 Booking #${wa.bookingId}\n` +
       `👤 ${wa.customerName}${emailLine}\n\n` +
@@ -174,7 +159,9 @@ export async function notifyUpsellSent(wa: {
 
 // ── G: Competitor report ───────────────────────────────────────────────────
 export async function notifyCompetitorReport(report: string) {
-  await sendTelegram(`🏁 *Competitor Monitor*\n\n${report.slice(0, 4000)}`);
+  return await sendOwnerAlert(
+    `🏁 *Competitor Monitor*\n\n${report.slice(0, 4000)}`
+  );
 }
 
 // ── H: WhatsApp incoming message with Eli draft ───────────────────────────
@@ -194,11 +181,11 @@ export async function notifyWhatsAppMessage(wa: {
     ? `${wa.name} (+${wa.phoneNumber})`
     : `+${wa.phoneNumber}`;
 
-  await sendTelegram(
+  return await sendOwnerAlert(
     `📱 *WhatsApp from* ${displayName}\n` +
       `🌐 Language: ${langLabel[wa.language] ?? wa.language}\n\n` +
-      `💬 "${wa.message.slice(0, 200)}"\n\n` +
-      `📝 *Draft reply:*\n${wa.draftReply.slice(0, 500)}\n\n` +
+      `💬 "${wa.message}"\n\n` +
+      `📝 *Draft reply:*\n${wa.draftReply}\n\n` +
       `✅ Send: https://wiro4x4indochina.com/admin/whatsapp`
   );
 }
@@ -217,7 +204,7 @@ export async function sendDailyBrief(stats: {
     timeZone: "Asia/Bangkok",
   });
 
-  await sendTelegram(
+  return await sendOwnerAlert(
     `☀️ *Good morning, Mek!*\n📅 ${today}\n\n` +
       `📋 Pending inquiries: *${stats.pendingLeads}*\n` +
       `🎫 Bookings this month: *${stats.bookingsThisMonth}*\n` +

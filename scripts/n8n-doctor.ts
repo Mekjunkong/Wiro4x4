@@ -14,10 +14,9 @@ const n8nEnvKeys = [
   "WIRO_N8N_API_SECRET",
 ];
 
-const ownerEmailNotificationKeys = ["OWNER_EMAIL", "RESEND_API_KEY"];
-const ownerTelegramNotificationKeys = [
-  "TELEGRAM_BOT_TOKEN",
-  "TELEGRAM_CHAT_ID",
+const ownerWhatsAppNotificationKeys = [
+  "WHATSAPP_API_TOKEN",
+  "WHATSAPP_PHONE_NUMBER_ID",
 ];
 const customerEmailKeys = ["RESEND_API_KEY"];
 
@@ -85,8 +84,7 @@ function main() {
       [
         ...wiroEnvKeys,
         ...n8nEnvKeys,
-        ...ownerEmailNotificationKeys,
-        ...ownerTelegramNotificationKeys,
+        ...ownerWhatsAppNotificationKeys,
         ...n8nApiKeys,
       ],
       new Set(values.keys())
@@ -112,15 +110,12 @@ function main() {
     );
   }
 
-  const hasOwnerEmailNotifications = ownerEmailNotificationKeys.every(key =>
-    hasConfiguredValue(key, configuredEnvValues)
-  );
-  const hasOwnerTelegramNotifications = ownerTelegramNotificationKeys.every(
+  const hasOwnerWhatsAppNotifications = ownerWhatsAppNotificationKeys.every(
     key => hasConfiguredValue(key, configuredEnvValues)
   );
-  if (!hasOwnerEmailNotifications && !hasOwnerTelegramNotifications) {
+  if (!hasOwnerWhatsAppNotifications) {
     console.log(
-      "[n8n-doctor] owner notification keys missing for ops.notify delivery: set OWNER_EMAIL plus RESEND_API_KEY, or TELEGRAM_BOT_TOKEN plus TELEGRAM_CHAT_ID"
+      "[n8n-doctor] owner alert keys missing for ops.notify: set WHATSAPP_API_TOKEN and WHATSAPP_PHONE_NUMBER_ID. No alternate delivery channel is used."
     );
   }
 

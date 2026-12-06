@@ -2,7 +2,7 @@
  * Competitor Monitor
  *
  * Fetches competitor pricing from Viator and compares with WIRO pricing.
- * Generates a text report and notifies Eli via Telegram.
+ * Generates a text report and notifies Eli via WhatsApp.
  */
 
 const VIATOR_URL = "https://www.viator.com/Chiang-Mai/d343-ttd";

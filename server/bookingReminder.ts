@@ -71,7 +71,7 @@ export async function scheduleBookingReminder(
 }
 
 /**
- * Process all pending reminders — sends Telegram for any due entries.
+ * Process all pending reminders — sends WhatsApp for any due entries.
  * Returns the number of reminders sent.
  */
 export async function processReminders(): Promise<number> {
@@ -89,9 +89,9 @@ export async function processReminders(): Promise<number> {
 
     const reminderTime = new Date(entry.reminderTime);
     if (reminderTime <= now) {
-      // Due — send Telegram alert
+      // Due — send WhatsApp alert
       try {
-        await sendReminderTelegram(entry.bookingId, reminderTime);
+        await sendReminderWhatsApp(entry.bookingId, reminderTime);
         entry.sent = true;
         sentCount++;
       } catch (err) {
@@ -113,15 +113,16 @@ export async function processReminders(): Promise<number> {
   return sentCount;
 }
 
-// ── Telegram notification ─────────────────────────────────────────────────
+// ── WhatsApp notification ─────────────────────────────────────────────────
 
-async function sendReminderTelegram(
+async function sendReminderWhatsApp(
   bookingId: number,
   reminderTime: Date
 ): Promise<void> {
   const { notifyBookingReminder } = await import("./eliNotify");
-  await notifyBookingReminder({
+  const accepted = await notifyBookingReminder({
     bookingId,
     reminderTime: reminderTime.toISOString(),
   });
+  if (!accepted) throw new Error("WhatsApp reminder alert was not accepted");
 }

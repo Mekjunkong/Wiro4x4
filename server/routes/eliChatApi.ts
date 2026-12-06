@@ -302,7 +302,7 @@ export function registerEliChatRoute(app: Express) {
         }
       }
 
-      // Alert Mek via Telegram if booking intent
+      // Alert Mek via WhatsApp if booking intent
       if (isBookingIntent(body.message)) {
         notifyChatMessage({
           userMessage: body.message,

@@ -73,7 +73,7 @@ export async function scheduleUpsell(params: {
 }
 
 /**
- * Process all pending upsells — sends email + Telegram for any due entries.
+ * Process all pending upsells — sends email + WhatsApp for any due entries.
  * Returns the number of upsells sent.
  */
 export async function processUpsells(): Promise<number> {
@@ -93,7 +93,7 @@ export async function processUpsells(): Promise<number> {
     if (sendTime <= now) {
       try {
         await sendUpsellEmail(entry);
-        await sendUpsellTelegram(entry);
+        await sendUpsellWhatsApp(entry);
         entry.sent = true;
         sentCount++;
       } catch (err) {
@@ -167,9 +167,9 @@ function buildUpsellHtml(customerName: string): string {
 </html>`;
 }
 
-// ── Telegram notification ───────────────────────────────────────────────────
+// ── WhatsApp notification ───────────────────────────────────────────────────
 
-async function sendUpsellTelegram(entry: UpsellEntry): Promise<void> {
+async function sendUpsellWhatsApp(entry: UpsellEntry): Promise<void> {
   try {
     const { notifyUpsellSent } = await import("./eliNotify");
     await notifyUpsellSent({
@@ -178,6 +178,6 @@ async function sendUpsellTelegram(entry: UpsellEntry): Promise<void> {
       customerEmail: entry.customerEmail ?? undefined,
     });
   } catch (err) {
-    console.error("[Upsell] Telegram notify failed:", err);
+    console.error("[Upsell] WhatsApp notify failed:", err);
   }
 }

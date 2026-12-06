@@ -82,7 +82,7 @@
               "id": "summary",
               "name": "summary",
               "type": "string",
-              "value": "=Scheduled Wiro actions ran at {{$now}}. Connect this node to Slack, Telegram, Gmail, Notion, or Sheets if you want an operator report."
+              "value": "=Scheduled Wiro actions ran at {{$now}}. Owner alerts use Wiro ops.notify and the configured WhatsApp Cloud API."
             }
           ]
         },

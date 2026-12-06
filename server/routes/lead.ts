@@ -92,7 +92,7 @@ export const leadRouter = router({
         });
       }
 
-      // Notify Eli → Telegram (async, non-blocking)
+      // Notify Eli → WhatsApp (async, non-blocking)
       notifyNewLead({
         name: input.name,
         email: input.email,

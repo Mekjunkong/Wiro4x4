@@ -33,7 +33,6 @@ import {
   sendBulkEmailToCustomer,
 } from "../customerEmailService";
 import { bookingInputSchema, paginationInput } from "../../shared/schemas";
-import { notifyBookingConfirmed } from "../eliNotify";
 import { scheduleBookingReminder } from "../bookingReminder";
 import { scheduleUpsell } from "../upsellService";
 import { schedulePostTourReviewForBooking } from "../postTourReviewService";
@@ -102,7 +101,7 @@ export const bookingRouter = router({
         })
         .catch(console.error);
 
-      // Send notification to owner about new booking (Manus notification)
+      // Send one detailed WhatsApp owner alert to both approved contacts.
       await sendNewBookingNotification({
         contactName: input.contactName,
         contactEmail: input.contactEmail || "",
@@ -121,7 +120,10 @@ export const bookingRouter = router({
         suggestedDestinations: input.suggestedDestinations,
         specialRequests: input.specialRequests,
       }).catch(err => {
-        console.error("[Booking] Failed to send Manus notification:", err);
+        console.error(
+          "[Booking] Failed to send owner WhatsApp notification:",
+          err
+        );
         captureException(err);
       });
 
@@ -172,15 +174,6 @@ export const bookingRouter = router({
           console.error("[Booking] Failed to send customer confirmation:", err);
           captureException(err);
         });
-
-      // Notify Eli of new booking
-      notifyBookingConfirmed({
-        name: input.contactName,
-        date: input.arrivalDate.toISOString().split("T")[0],
-        pax: totalGuests,
-      }).catch(err => {
-        console.error("[Booking] Failed to notify Eli:", err);
-      });
 
       // Schedule pre-tour reminder (24h before departure)
       if (input.departureDate) {

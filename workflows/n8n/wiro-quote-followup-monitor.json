@@ -78,7 +78,7 @@
     },
     {
       "parameters": {
-        "content": "This workflow runs daily at 14:00 Asia/Bangkok and alerts the owner when contacted or quoted leads have had no update for 5+ days.\n\nRequired n8n environment variables:\nWIRO_SITE_URL=https://www.wiro4x4indochina.com\nWIRO_N8N_API_SECRET=<same value as Wiro N8N_API_SECRET>\n\nWiro needs OWNER_EMAIL plus RESEND_API_KEY, or TELEGRAM_BOT_TOKEN plus TELEGRAM_CHAT_ID, for ops.notify delivery.",
+        "content": "This workflow runs daily at 14:00 Asia/Bangkok and alerts the owner when contacted or quoted leads have had no update for 5+ days.\n\nRequired n8n environment variables:\nWIRO_SITE_URL=https://www.wiro4x4indochina.com\nWIRO_N8N_API_SECRET=<same value as Wiro N8N_API_SECRET>\n\nWiro needs WHATSAPP_API_TOKEN plus WHATSAPP_PHONE_NUMBER_ID (owner alerts use both approved contacts in server/_core/ownerContacts.ts), for ops.notify delivery.",
         "height": 320,
         "width": 420
       },
