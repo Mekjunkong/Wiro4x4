@@ -159,7 +159,7 @@ test.describe("Booking stepper", () => {
     await page.getByRole("button", { name: /send on whatsapp/i }).click();
 
     await expect(
-      page.getByRole("heading", { name: "Request sent — check WhatsApp" })
+      page.getByRole("heading", { name: "Request saved — continue in WhatsApp" })
     ).toBeVisible();
     await expect(page.getByText("WIRO-4242")).toBeVisible();
 
