@@ -1288,12 +1288,12 @@ export default function Packages() {
                       <Card className="p-5 border border-green-200 bg-green-50 rounded-lg text-center">
                         <Check className="w-8 h-8 text-green-600 mx-auto mb-2" />
                         <h4 className="font-bold text-green-800 mb-1">
-                          {t("Quote Request Sent!", "בקשת הצעת מחיר נשלחה!")}
+                          {t("Quote Request Saved", "בקשת הצעת המחיר נשמרה")}
                         </h4>
                         <p className="text-sm text-green-700">
                           {t(
-                            "We'll get back to you within 24 hours with a detailed quote.",
-                            "נחזור אליכם תוך 24 שעות עם הצעת מחיר מפורטת."
+                            "Your request is saved. You can also review and send the package details on WhatsApp.",
+                            "הבקשה נשמרה. אפשר גם לבדוק ולשלוח את פרטי החבילה בוואטסאפ."
                           )}
                         </p>
                       </Card>

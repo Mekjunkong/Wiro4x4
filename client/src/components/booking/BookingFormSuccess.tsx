@@ -25,17 +25,17 @@ export function BookingFormSuccess({
             <Check className="w-10 h-10 text-white" />
           </div>
           <h2 className="text-3xl font-serif font-bold text-primary mb-4">
-            {t("Booking Submitted Successfully!", "ההזמנה נקלטה בהצלחה!")}
+            {t("Inquiry Saved", "הפנייה נשמרה")}
           </h2>
           {bookingRef && (
             <p className="text-lg font-mono font-semibold text-primary/80 mb-3">
-              {t("Booking Reference:", "מספר הזמנה:")} {bookingRef}
+              {t("Inquiry Reference:", "מספר פנייה:")} {bookingRef}
             </p>
           )}
           <p className="text-muted-foreground mb-6">
             {t(
-              "Thank you for your inquiry! A representative will contact you soon. A message was also sent to WhatsApp.",
-              "תודה רבה! ניצור איתכם קשר בהקדם. הודעה נשלחה גם בוואטסאפ."
+              "Your inquiry is saved. To send a WhatsApp message, review the prepared details and tap Send in WhatsApp. Availability and final details still need confirmation.",
+              "הפנייה נשמרה. כדי לשלוח הודעה בוואטסאפ, בדקו את הפרטים שהוכנו ולחצו על שליחה בוואטסאפ. עדיין יש לאשר זמינות ופרטים סופיים."
             )}
           </p>
           <a

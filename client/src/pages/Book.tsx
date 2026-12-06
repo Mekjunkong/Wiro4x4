@@ -359,8 +359,8 @@ export default function Book() {
                   }}
                 >
                   {t(
-                    "Request sent — check WhatsApp",
-                    "הבקשה נשלחה — בדקו בוואטסאפ"
+                    "Request saved — continue in WhatsApp",
+                    "הבקשה נשמרה — המשיכו בוואטסאפ"
                   )}
                 </h2>
                 <p
@@ -372,8 +372,8 @@ export default function Book() {
                   }}
                 >
                   {t(
-                    "We saved your request and opened WhatsApp with the details. We reply there with a confirmation and deposit details.",
-                    "שמרנו את הבקשה ופתחנו וואטסאפ עם הפרטים. נענה שם עם אישור ופרטי מקדמה."
+                    "Your request is saved. Open WhatsApp, review the details and tap Send. Availability and final price still need confirmation.",
+                    "הבקשה נשמרה. פתחו את וואטסאפ, בדקו את הפרטים ולחצו על שליחה. עדיין יש לאשר זמינות ומחיר סופי."
                   )}
                 </p>
                 <div className="wx-aside__rows">
@@ -399,7 +399,7 @@ export default function Book() {
                     onClick={() => openWhatsApp(sentRef)}
                   >
                     <WhatsAppIcon />
-                    {t("Open WhatsApp again", "פתחו שוב את וואטסאפ")}
+                    {t("Open WhatsApp", "פתחו את וואטסאפ")}
                   </button>
                   <Link href="/" className="wx-btn wx-btn--ghost-light">
                     {t("Back to home", "חזרה לדף הבית")}

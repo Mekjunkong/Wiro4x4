@@ -91,8 +91,8 @@ export default function Contact() {
       setSubmitted(true);
       toast.success(
         t(
-          "Message sent! We'll get back to you within 24 hours.",
-          "!ההודעה נשלחה! נחזור אליכם תוך 24 שעות"
+          "Your inquiry is saved. You can also contact us on WhatsApp.",
+          "הפנייה נשמרה. אפשר לפנות אלינו גם בוואטסאפ."
         )
       );
     },
@@ -278,8 +278,8 @@ export default function Contact() {
                     </h3>
                     <p className="text-muted-foreground mb-6">
                       {t(
-                        "We've received your message and will contact you within 24 hours.",
-                        "קיבלנו את ההודעה שלכם וניצור קשר תוך 24 שעות."
+                        "Your inquiry is saved. To send a direct WhatsApp message, open the chat below and tap Send in WhatsApp.",
+                        "הפנייה נשמרה. לשליחת הודעה ישירה בוואטסאפ, פתחו את הצ׳אט למטה ולחצו על שליחה בוואטסאפ."
                       )}
                     </p>
                     <TrackedWhatsAppLink

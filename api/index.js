@@ -19474,7 +19474,7 @@ var public_default = `<!doctype html>
         font-weight: 600;
       }
     </style>
-    <script type="module" crossorigin src="/assets/js/index-CikxTrq4.js"></script>
+    <script type="module" crossorigin src="/assets/js/index-DfvqVWh-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/js/react-vendor-5wom38gs.js">
     <link rel="modulepreload" crossorigin href="/assets/js/router-BPRbBu-F.js">
     <link rel="modulepreload" crossorigin href="/assets/js/ui-vendor-RQhyK8y2.js">
