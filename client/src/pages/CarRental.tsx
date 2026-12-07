@@ -233,7 +233,7 @@ export default function CarRental() {
               </span>
               <span className="flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-accent" />
-                {t("No credit card needed", "ללא כרטיס אשראי")}
+                {t("Confirm deposit and payment", "אשרו פיקדון ותשלום")}
               </span>
             </div>
           </div>
@@ -398,8 +398,8 @@ export default function CarRental() {
                   <GoldDivider />
                   <p className="text-muted-foreground">
                     {t(
-                      "Tell us your dates and preferred car. We confirm availability and final price — no prepayment, no obligation.",
-                      "ספרו לנו את התאריכים והרכב המועדף. נאשר זמינות ומחיר סופי — ללא תשלום מראש וללא התחייבות."
+                      "Send your dates and preferred vehicle. Ask for availability, the total price and payment terms before confirming.",
+                      "שלחו תאריכים ורכב מועדף. בקשו זמינות, מחיר כולל ותנאי תשלום לפני האישור."
                     )}
                   </p>
                 </div>
