@@ -1,3 +1,4 @@
+import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_EVENT } from "@/lib/cookieConsent";
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocation } from "wouter";
@@ -9,32 +10,49 @@ export function FloatingActionButtons() {
   const [location] = useLocation();
   const isBookingPage = location === "/book" || location === "/plan-trip";
 
-  const [scrolledPast, setScrolledPast] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [cookieAccepted, setCookieAccepted] = useState(false);
+  const [primaryVisible, setPrimaryVisible] = useState(true);
 
   useEffect(() => {
-    const mql = window.matchMedia("(max-width: 767px)");
-    setIsMobile(mql.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mql.addEventListener("change", handler);
-    return () => mql.removeEventListener("change", handler);
+    const sync = () => {
+      try {
+        setCookieAccepted(!!localStorage.getItem(COOKIE_CONSENT_KEY));
+      } catch {
+        setCookieAccepted(false);
+      }
+    };
+    sync();
+    window.addEventListener(COOKIE_CONSENT_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(COOKIE_CONSENT_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => setScrolledPast(window.scrollY > 600);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setPrimaryVisible(visible.size > 0);
+      },
+      { threshold: 0 }
+    );
+    const actions = document.querySelectorAll("[data-whatsapp-cta]");
+    actions.forEach(action => observer.observe(action));
+    if (!actions.length) setPrimaryVisible(false);
+    return () => observer.disconnect();
   }, [location]);
 
   const whatsappMessage =
     language === "he"
       ? "שלום WIRO 4x4, נשמח לבדוק זמינות לטיול פרטי.\nתאריכים: __\nמספר מטיילים: __\nמלון או אזור איסוף: __\nרעיון למסלול: __\nצרכי כשרות / שבת / מדריך בעברית: __"
       : "Hi WIRO 4x4, I'd like to check availability for a private tour.\nDates: __\nGroup size: __\nPickup area or hotel: __\nRoute idea: __\nKosher / Shabbat / Hebrew-guide needs: __";
-  const isHomePage = location === "/";
-  const hideUntilUsefulOnHome = isHomePage && !isMobile && !scrolledPast;
-
-  if (isBookingPage || hideUntilUsefulOnHome) return null;
+  if (isBookingPage || !cookieAccepted || primaryVisible) return null;
 
   const isRtl = language === "he";
   const bottomClass =

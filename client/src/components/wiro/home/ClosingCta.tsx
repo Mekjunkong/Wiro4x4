@@ -55,12 +55,18 @@ export function ClosingCta() {
           }}
         >
           <WaCta source="HOME-INQUIRY">
-            {t("Chat on WhatsApp", "דברו איתנו בוואטסאפ")}
+            {t("Check availability on WhatsApp", "בדיקת זמינות בוואטסאפ")}
           </WaCta>
           <Link href="/book" className="wx-btn wx-btn--ghost-light">
             {t("Plan my day", "תכננו לי יום")}
           </Link>
         </div>
+        <p style={{ fontSize: 14, lineHeight: 1.5, marginTop: 16 }}>
+          {t(
+            "Open WhatsApp, review your message and tap Send. Availability and final price need confirmation.",
+            "פתחו את וואטסאפ, בדקו את ההודעה ולחצו על שליחה. הזמינות והמחיר הסופי טעונים אישור."
+          )}
+        </p>
       </div>
     </section>
   );

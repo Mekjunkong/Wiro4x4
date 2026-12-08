@@ -29,16 +29,6 @@ describe("legacy booking route", () => {
     );
   });
 
-  it("keeps mobile consent above the floating action area", () => {
-    const cookieSource = readFileSync(
-      resolve("client/src/components/CookieConsent.tsx"),
-      "utf8"
-    );
-
-    expect(cookieSource).toContain("fixed bottom-16");
-    expect(cookieSource).toContain('type="button"');
-  });
-
   it("gives the logo link an accessible name", () => {
     const headerSource = readFileSync(
       resolve("client/src/components/Header.tsx"),

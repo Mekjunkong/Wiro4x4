@@ -3,9 +3,10 @@ import { test, expect, type Page } from "@playwright/test";
 // The /book day-tour stepper (tour → date & group → kosher → details).
 // booking.create is mocked in every test, so no run ever writes a booking.
 
-async function preparePage(page: Page) {
-  await page.addInitScript(() => {
-    localStorage.setItem("cookie-consent-accepted", "true");
+async function preparePage(page: Page, acceptCookies = true) {
+  await page.clock.setFixedTime(new Date("2026-12-08T14:00:00Z"));
+  await page.addInitScript(acceptCookies => {
+    if (acceptCookies) localStorage.setItem("cookie-consent-accepted", "true");
     localStorage.setItem(
       "wiro_newsletter_dismissed",
       String(Date.now() + 86400000)
@@ -16,7 +17,7 @@ async function preparePage(page: Page) {
       (window as unknown as { __opened?: string }).__opened = String(url);
       return null;
     }) as typeof window.open;
-  });
+  }, acceptCookies);
 }
 
 // Later page.route() handlers take precedence, so individual tests can
@@ -48,7 +49,7 @@ async function mockBookingCreate(page: Page) {
 
 async function goToDetails(page: Page) {
   await page.goto("/book?tour=maerim-sticky-waterfalls");
-  await page.locator(".wx-day").nth(2).click();
+  await page.locator("#requested-tour-date").fill("2027-08-20");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.locator("#contactName")).toBeVisible();
@@ -67,7 +68,7 @@ test.describe("Booking stepper", () => {
       page.getByRole("heading", { level: 1, name: "Book your day" })
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { name: "Which trail?" })
+      page.getByRole("heading", { name: "Choose your tour" })
     ).toBeVisible();
     await expect(page.locator(".wx-opt")).toHaveCount(6);
     await expect(
@@ -94,7 +95,7 @@ test.describe("Booking stepper", () => {
     await page.getByRole("button", { name: "Continue" }).click();
     await expect(page.getByRole("alert")).toHaveText("Pick a date to continue");
 
-    await page.locator(".wx-day").nth(2).click();
+    await page.locator("#requested-tour-date").fill("2027-08-20");
     await page.getByRole("button", { name: "Continue" }).click();
     await expect(
       page.getByRole("heading", { name: "Your kosher level" })
@@ -127,7 +128,9 @@ test.describe("Booking stepper", () => {
     await goToDetails(page);
 
     await page.locator("#contactPhone").fill("abc");
-    await page.getByRole("button", { name: /send on whatsapp/i }).click();
+    await page
+      .getByRole("button", { name: /save request and open whatsapp/i })
+      .click();
 
     await expect(page.getByText("Tell us your name")).toBeVisible();
     await expect(
@@ -156,10 +159,14 @@ test.describe("Booking stepper", () => {
     await page.locator("#contactName").fill("Stepper Test");
     await page.locator("#contactPhone").fill("+972 50 123 4567");
     await page.getByRole("checkbox", { name: /I agree/ }).check();
-    await page.getByRole("button", { name: /send on whatsapp/i }).click();
+    await page
+      .getByRole("button", { name: /save request and open whatsapp/i })
+      .click();
 
     await expect(
-      page.getByRole("heading", { name: "Request saved — continue in WhatsApp" })
+      page.getByRole("heading", {
+        name: "Request saved — continue in WhatsApp",
+      })
     ).toBeVisible();
     await expect(page.getByText("WIRO-4242")).toBeVisible();
 
@@ -180,5 +187,177 @@ test.describe("Booking stepper", () => {
     await page.goto("/book?package=northern-thailand-3d2n");
 
     await expect(page).toHaveURL(/\/plan-trip\?package=northern-thailand-3d2n/);
+  });
+});
+
+test.describe("Explicit route and future-date choices", () => {
+  test.beforeEach(async ({ page }) => {
+    await preparePage(page);
+    await mockBookingCreate(page);
+  });
+
+  test("requires an intentional route and rejects invalid direct intent", async ({
+    page,
+  }) => {
+    await page.goto("/book?tour=not-a-route");
+    await expect(page.locator(".wx-opt[aria-pressed=true]")).toHaveCount(0);
+    await expect(page.getByText("No tour selected")).toBeVisible();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(page.getByRole("alert")).toHaveText(
+      "Choose a tour to continue"
+    );
+    await page.getByRole("button", { name: /^Mae Kampong/ }).click();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(page.locator("#requested-tour-date")).toBeVisible();
+  });
+
+  test("later date keeps its year, survives back and language change, and flags Shabbat", async ({
+    page,
+  }) => {
+    await page.goto("/book?tour=maerim-sticky-waterfalls");
+    await page.locator("#requested-tour-date").fill("2027-08-20");
+    await expect(page.locator("#shabbat-date-note")).toContainText(
+      "Friday / Saturday selected"
+    );
+    await expect(
+      page.getByRole("complementary", { name: "Your day" })
+    ).toContainText("2027");
+    await page
+      .getByRole("button", { name: "Change tour", exact: true })
+      .first()
+      .click();
+    await expect(page.locator(".wx-opt[aria-pressed=true]")).toContainText(
+      "Sticky Waterfalls"
+    );
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(page.locator("#requested-tour-date")).toHaveValue(
+      "2027-08-20"
+    );
+    await page
+      .getByRole("button", { name: "עברית: switch language to Hebrew" })
+      .click();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByLabel("תאריך הטיול המבוקש")).toHaveValue(
+      "2027-08-20"
+    );
+  });
+
+  test("rejects past dates while preserving the selected route", async ({
+    page,
+  }) => {
+    await page.goto("/book?tour=maerim-sticky-waterfalls");
+    await page.locator("#requested-tour-date").fill("2020-01-01");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(page.getByRole("alert")).toHaveText(
+      "Choose an eligible future date"
+    );
+    await expect(page.locator("#requested-tour-date")).toHaveAttribute(
+      "aria-invalid",
+      "true"
+    );
+    await expect(page.locator("#requested-tour-date")).toBeFocused();
+  });
+
+  test("failed save keeps details and offers an explicit unsaved WhatsApp path", async ({
+    page,
+  }) => {
+    let attempts = 0;
+    await page.route(/\/api\/trpc\/booking\.create/, route => {
+      attempts++;
+      return route.fulfill({
+        status: 500,
+        contentType: "application/json",
+        body: "{}",
+      });
+    });
+    await goToDetails(page);
+    await page.locator("#contactName").fill("Failure Path Test");
+    await page.locator("#contactPhone").fill("+972 50 123 4567");
+    await page.getByRole("checkbox", { name: /I agree/ }).check();
+    await page
+      .getByRole("button", { name: /save request and open whatsapp/i })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Open WhatsApp without saving" })
+    ).toBeVisible();
+    await expect(page.locator("#contactName")).toHaveValue("Failure Path Test");
+    expect(attempts).toBe(1);
+  });
+});
+
+test.describe("Mobile contact crowding", () => {
+  test("reserves cookie space, hides duplicate actions and fits narrow Hebrew screens", async ({
+    page,
+  }) => {
+    await preparePage(page, false);
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto("/");
+    await page.evaluate(() =>
+      localStorage.removeItem("cookie-consent-accepted")
+    );
+    await page.reload();
+    const notice = page.getByRole("region", { name: "Cookie consent" });
+    await expect(notice).toBeVisible();
+    await expect(
+      page.getByRole("group", { name: "Quick actions" })
+    ).toHaveCount(0);
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          parseFloat(getComputedStyle(document.body).paddingBottom)
+        )
+      )
+      .toBeGreaterThan(60);
+    await expect(
+      page.getByRole("button", { name: "Accept", exact: true })
+    ).toBeVisible();
+    const accept = await page
+      .getByRole("button", { name: "Accept", exact: true })
+      .boundingBox();
+    expect(accept!.height).toBeGreaterThanOrEqual(44);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    ).toBe(true);
+    await page.getByRole("button", { name: "Accept", exact: true }).click();
+    await expect(notice).toHaveCount(0);
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          parseFloat(getComputedStyle(document.body).paddingBottom)
+        )
+      )
+      .toBe(0);
+    // The hero already has a primary WhatsApp action, so the floating one stays hidden.
+    await page.evaluate(() => scrollTo(0, 0));
+    await expect(
+      page.getByRole("group", { name: "Quick actions" })
+    ).toHaveCount(0);
+    await page.locator("#wx-map-title").scrollIntoViewIfNeeded();
+    await expect(
+      page.getByRole("group", { name: "Quick actions" })
+    ).toHaveCount(1);
+    await page.goto("/book");
+    await page
+      .getByRole("button", { name: "עברית: switch language to Hebrew" })
+      .click();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(
+      page.getByRole("group", { name: "פעולות מהירות" })
+    ).toHaveCount(0);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    ).toBe(true);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    ).toBe(true);
   });
 });

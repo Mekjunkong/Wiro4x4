@@ -2320,3 +2320,38 @@ a.wx-trust__card:hover {
   display: inline-flex;
   align-items: center;
 }
+
+/* Keep bottom content and keyboard focus clear of the measured cookie notice. */
+body {
+  padding-bottom: var(--cookie-notice-height, 0px);
+}
+html {
+  scroll-padding-bottom: calc(var(--cookie-notice-height, 0px) + 24px);
+}
+.wx-opt:focus-visible,
+.wx-step:focus-visible,
+.wx-text-action:focus-visible {
+  outline: 3px solid var(--wx-gold-ink);
+  outline-offset: 4px;
+}
+.wx-text-action {
+  background: transparent;
+  border: 0;
+  color: var(--wx-gold-ink);
+  cursor: pointer;
+  text-decoration: underline;
+  min-height: 44px;
+  padding: 8px 2px;
+  text-align: start;
+}
+.wx-text-action--light {
+  color: var(--wx-gold);
+}
+.wx-book__grid .wx-input {
+  min-width: 0;
+  max-width: 100%;
+}
+.wx-book__grid .wx-btn {
+  white-space: normal;
+  text-align: center;
+}

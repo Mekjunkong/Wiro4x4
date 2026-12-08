@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_EVENT } from "@/lib/cookieConsent";
 
 export function CookieConsent() {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
+  const noticeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -15,6 +16,25 @@ export function CookieConsent() {
       // localStorage not available
     }
   }, []);
+
+  useEffect(() => {
+    if (!visible || !noticeRef.current) return;
+    const notice = noticeRef.current;
+    const measure = () => {
+      const height = `${Math.ceil(notice.getBoundingClientRect().height)}px`;
+      document.documentElement.style.setProperty(
+        "--cookie-notice-height",
+        height
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(notice);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--cookie-notice-height");
+    };
+  }, [visible]);
 
   const handleAccept = () => {
     try {
@@ -30,7 +50,8 @@ export function CookieConsent() {
 
   return (
     <div
-      className="site-cookie-consent fixed bottom-16 inset-x-0 z-[9997] animate-fade-in-up px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:bottom-0 sm:px-4"
+      ref={noticeRef}
+      className="site-cookie-consent fixed bottom-0 inset-x-0 z-[9997] animate-fade-in-up px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4"
       role="region"
       aria-label={t("Cookie consent", "הסכמה לעוגיות")}
     >
@@ -51,7 +72,7 @@ export function CookieConsent() {
           <button
             onClick={handleAccept}
             type="button"
-            className="whitespace-nowrap rounded-sm bg-[#f0bd3f] px-4 py-2 text-xs font-semibold text-[#10231c] transition-colors hover:bg-[#ffd36b] sm:text-sm"
+            className="whitespace-nowrap rounded-sm bg-[#f0bd3f] min-h-11 px-4 py-2 text-xs font-semibold text-[#10231c] transition-colors hover:bg-[#ffd36b] sm:text-sm"
           >
             {t("Accept", "אישור")}
           </button>

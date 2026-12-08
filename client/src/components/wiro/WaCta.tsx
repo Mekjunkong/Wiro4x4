@@ -45,6 +45,7 @@ export function WaCta({
     `${source}-${language === "he" ? "HE" : "EN"}` as WhatsAppSourceCode;
   return (
     <TrackedWhatsAppLink
+      data-whatsapp-cta
       sourceCode={sourceCode}
       humanMessage={language === "he" ? message[1] : message[0]}
       tour={tour}

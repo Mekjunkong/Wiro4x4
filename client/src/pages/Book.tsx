@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -11,7 +11,17 @@ import { buildTrackedWhatsAppLink } from "@/lib/whatsappAttribution";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppIcon } from "@/components/wiro/icons";
-import { DURATION_HE, getWiroTours, photo } from "@/data/wiroTours";
+import {
+  DIFFICULTY_LABEL,
+  DURATION_HE,
+  getWiroTours,
+  photo,
+} from "@/data/wiroTours";
+import {
+  isEligibleRequestedTourDate,
+  minimumRequestedTourDate,
+  parseRequestedTourDate,
+} from "@/lib/requestedTourDate";
 import { COMPANY_EMAIL } from "@/const";
 
 type Level = "none" | "friendly" | "glatt" | "mehadrin";
@@ -109,7 +119,7 @@ export default function Book() {
     tour:
       requested && getWiroTours().some(x => x.slug === requested)
         ? requested
-        : "doi-inthanon-roof-of-thailand",
+        : "",
     date: null,
     adults: 2,
     kids: 0,
@@ -122,6 +132,7 @@ export default function Book() {
     hotel: "",
   }));
   const [err, setErr] = useState<Record<string, string>>({});
+  const [saveFailed, setSaveFailed] = useState(false);
   const [consent, setConsent] = useState(false);
   const [sentRef, setSentRef] = useState<string | null>(null);
   const [referral, setReferral] = useState<string | null>(() =>
@@ -141,24 +152,24 @@ export default function Book() {
     // Fire once per visit.
   }, []);
 
-  // Start two days out so every option clears the 24-hour notice window.
-  const days = useMemo(() => {
-    const d0 = new Date();
-    return Array.from(
-      { length: 28 },
-      (_, i) => new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i + 2)
-    );
-  }, []);
+  const minDate = minimumRequestedTourDate();
   const loc = he ? "he-IL" : "en-GB";
-  const selTour = tours.find(x => x.slug === bk.tour) ?? tours[0];
-  const selDay = days.find(d => isoDay(d) === bk.date);
+  const selTour = tours.find(x => x.slug === bk.tour);
+  const selDay = bk.date ? parseRequestedTourDate(bk.date) : null;
   const dateTxt = selDay
     ? selDay.toLocaleDateString(loc, {
+        timeZone: "UTC",
         weekday: "short",
         day: "numeric",
         month: "short",
+        year: "numeric",
       })
     : "—";
+  const shabbatDate = selDay && [5, 6].includes(selDay.getUTCDay());
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    stepHeadingRef.current?.focus({ preventScroll: true });
+  }, [step, sentRef]);
   const level = LEVELS.find(l => l.k === bk.level) ?? LEVELS[0];
   const groupTxt = he
     ? `${bk.adults} מבוגרים${bk.kids ? ` · ${bk.kids} ילדים` : ""}`
@@ -201,8 +212,12 @@ export default function Book() {
 
   const validate = (which: number[]) => {
     const e: Record<string, string> = {};
+    if (which.includes(1) && !selTour)
+      e.tour = t("Choose a tour to continue", "בחרו טיול כדי להמשיך");
     if (which.includes(2) && !bk.date)
       e.date = t("Pick a date to continue", "בחרו תאריך כדי להמשיך");
+    else if (which.includes(2) && !isEligibleRequestedTourDate(bk.date!))
+      e.date = t("Choose an eligible future date", "בחרו תאריך עתידי מותר");
     if (which.includes(4)) {
       if (bk.name.trim().length < 2)
         e.name = t("Tell us your name", "איך קוראים לכם?");
@@ -224,16 +239,27 @@ export default function Book() {
         );
     }
     setErr(e);
+    if (e.date) document.getElementById("requested-tour-date")?.focus();
+    if (e.tour) document.getElementById("tour-choices")?.focus();
+    if (!e.date && !e.tour) {
+      if (e.name) document.getElementById("contactName")?.focus();
+      else if (e.phone) document.getElementById("contactPhone")?.focus();
+      else if (e.email) document.getElementById("contactEmail")?.focus();
+    }
     return Object.keys(e).length === 0;
   };
 
   const createBooking = trpc.booking.create.useMutation();
   const submit = async () => {
-    if (!validate([2, 4])) {
-      setStep(!bk.date ? 2 : 4);
+    if (!validate([1, 2, 4])) {
+      setStep(
+        !selTour ? 1 : !bk.date || !isEligibleRequestedTourDate(bk.date) ? 2 : 4
+      );
       return;
     }
     if (!selTour || !bk.date) return;
+    if (createBooking.isPending) return;
+    setSaveFailed(false);
     const next = new Date(`${bk.date}T00:00:00`);
     next.setDate(next.getDate() + 1);
     const utm = getStoredUtm();
@@ -284,6 +310,7 @@ export default function Book() {
       openWhatsApp(ref);
       window.scrollTo(0, 0);
     } catch (e) {
+      setSaveFailed(true);
       console.error(e);
       toast.error(
         t(
@@ -335,8 +362,8 @@ export default function Book() {
             </h1>
             <p className="wx-lede" style={{ margin: "16px 0 0" }}>
               {t(
-                "Four quick choices. No payment now — we confirm everything with you on WhatsApp.",
-                "ארבע בחירות קצרות. אין תשלום עכשיו — את כל השאר נסגור איתכם בוואטסאפ."
+                "Choose a route, date and group, then save your request and open WhatsApp. Review the message and tap Send to ask WIRO to confirm availability and price.",
+                "בחרו מסלול, תאריך וקבוצה, ואז שמרו את הבקשה ופתחו את וואטסאפ. בדקו את ההודעה ולחצו על שליחה כדי לבקש מ-WIRO אישור זמינות ומחיר."
               )}
             </p>
 
@@ -351,6 +378,8 @@ export default function Book() {
                 role="status"
               >
                 <h2
+                  ref={stepHeadingRef}
+                  tabIndex={-1}
                   className="wx-serif"
                   style={{
                     fontSize: "clamp(34px,4.5vw,52px)",
@@ -445,8 +474,29 @@ export default function Book() {
                   >
                     {step === 1 && (
                       <div className="wx-panel">
-                        <h2>{t("Which trail?", "איזה שביל?")}</h2>
+                        <h2 ref={stepHeadingRef} tabIndex={-1}>
+                          {t("Choose your tour", "בחרו את הטיול שלכם")}
+                        </h2>
+                        <p style={{ color: "var(--wx-muted)", fontSize: 14 }}>
+                          {t(
+                            "Compare the routes, then select one. Difficulty follows our route guide; tell us about any mobility needs.",
+                            "השוו בין המסלולים ובחרו אחד. רמת הקושי לפי מדריך המסלולים שלנו; ספרו לנו על צורכי נגישות."
+                          )}
+                        </p>
+                        {err.tour && (
+                          <p id="error-tour" className="wx-err" role="alert">
+                            {err.tour}
+                          </p>
+                        )}
                         <div
+                          id="tour-choices"
+                          role="group"
+                          tabIndex={-1}
+                          aria-label={t(
+                            "Choose your tour",
+                            "בחרו את הטיול שלכם"
+                          )}
+                          aria-describedby={err.tour ? "error-tour" : undefined}
                           style={{
                             display: "grid",
                             gridTemplateColumns:
@@ -503,7 +553,25 @@ export default function Book() {
                                   {he
                                     ? (DURATION_HE[x.duration] ?? x.duration)
                                     : x.duration}
+                                  {" · "}
+                                  {t(...DIFFICULTY_LABEL[x.difficulty])}
                                 </span>
+                                <span
+                                  style={{
+                                    fontSize: 14,
+                                    lineHeight: 1.5,
+                                    color: "var(--wx-muted)",
+                                  }}
+                                >
+                                  {t(...x.desc)}
+                                </span>
+                                {x.slug === bk.tour && (
+                                  <span
+                                    style={{ fontSize: 13, fontWeight: 700 }}
+                                  >
+                                    {t("Selected", "נבחר")}
+                                  </span>
+                                )}
                               </span>
                             </button>
                           ))}
@@ -534,9 +602,20 @@ export default function Book() {
 
                     {step === 2 && (
                       <div className="wx-panel">
-                        <h2>
+                        <h2 ref={stepHeadingRef} tabIndex={-1}>
                           {t("When, and who's coming?", "מתי, ומי מגיע?")}
                         </h2>
+                        <p className="wx-note">
+                          {tourName}
+                          {" · "}
+                          <button
+                            className="wx-text-action"
+                            type="button"
+                            onClick={() => setStep(1)}
+                          >
+                            {t("Change tour", "שינוי טיול")}
+                          </button>
+                        </p>
                         <p
                           style={{
                             fontSize: 14,
@@ -545,84 +624,73 @@ export default function Book() {
                           }}
                         >
                           {t(
-                            "Keeping Shabbat? Friday and Saturday are marked — tell us and we plan around them.",
-                            "שומרים שבת? ימי שישי ושבת מסומנים — ספרו לנו ונתכנן סביבם."
+                            "Keeping Shabbat? Tell us in the notes so we can plan around Friday and Saturday.",
+                            "שומרים שבת? ציינו זאת בהערות כדי שנוכל לתכנן סביב ימי שישי ושבת."
                           )}
                         </p>
-                        <div
-                          className="wx-days"
-                          role="group"
-                          aria-label={t("Pick a date", "בחרו תאריך")}
-                        >
-                          {days.map(d => {
-                            const iso = isoDay(d);
-                            const shabbat =
-                              d.getDay() === 5 || d.getDay() === 6;
-                            return (
-                              <button
-                                key={iso}
-                                type="button"
-                                className={`wx-day ${bk.date === iso ? "is-on" : ""}`}
-                                aria-pressed={bk.date === iso}
-                                aria-label={d.toLocaleDateString(loc, {
-                                  weekday: "long",
-                                  day: "numeric",
-                                  month: "long",
-                                })}
-                                onClick={() => setBk({ date: iso })}
-                                style={
-                                  shabbat && bk.date !== iso
-                                    ? { background: "var(--wx-paper-2)" }
-                                    : undefined
-                                }
-                              >
-                                <span
-                                  className="wx-caps"
-                                  style={{ fontSize: 10 }}
-                                >
-                                  {d.toLocaleDateString(loc, {
-                                    weekday: "short",
-                                  })}
-                                </span>
-                                <span
-                                  className="wx-latin"
-                                  style={{ fontSize: 22, lineHeight: 1 }}
-                                >
-                                  {d.getDate()}
-                                </span>
-                                <span style={{ fontSize: 10 }}>
-                                  {d.toLocaleDateString(loc, {
-                                    month: "short",
-                                  })}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                        {err.date && (
-                          <p className="wx-err" role="alert">
-                            {err.date}
-                          </p>
-                        )}
-                        <p
-                          style={{
-                            fontSize: 13,
-                            color: "var(--wx-muted)",
-                            margin: "10px 0 0",
-                          }}
-                        >
-                          {t(
-                            "Later date? Mention it in the notes or ",
-                            "תאריך מאוחר יותר? ציינו בהערות או "
-                          )}
-                          <Link
-                            href="/plan-trip"
-                            style={{ color: "var(--wx-gold-ink)" }}
+                        <div className="wx-field">
+                          <label htmlFor="requested-tour-date">
+                            {t("Requested tour date", "תאריך הטיול המבוקש")}
+                          </label>
+                          <input
+                            id="requested-tour-date"
+                            className={`wx-input ${err.date ? "is-bad" : ""}`}
+                            type="date"
+                            dir="ltr"
+                            lang={he ? "he" : "en"}
+                            min={minDate}
+                            required
+                            value={bk.date ?? ""}
+                            onChange={e =>
+                              setBk({ date: e.target.value || null })
+                            }
+                            aria-invalid={!!err.date}
+                            aria-describedby={`tour-date-help${err.date ? " error-date" : ""}${shabbatDate ? " shabbat-date-note" : ""}`}
+                          />
+                          <p
+                            id="tour-date-help"
+                            style={{
+                              fontSize: 14,
+                              color: "var(--wx-muted)",
+                              marginTop: 8,
+                            }}
                           >
-                            {t("use the full planner", "השתמשו בטופס המלא")}
-                          </Link>
-                          .
-                        </p>
+                            {t(
+                              "Tour dates use Thailand time. Choose any date from ",
+                              "תאריכי הטיול לפי שעון תאילנד. בחרו כל תאריך החל מ-"
+                            )}
+                            {parseRequestedTourDate(
+                              minDate
+                            )!.toLocaleDateString(loc, {
+                              timeZone: "UTC",
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            })}
+                            .{" "}
+                            {t(
+                              "This is a requested date, subject to confirmation.",
+                              "זהו תאריך מבוקש, בכפוף לאישור."
+                            )}
+                          </p>
+                          {err.date && (
+                            <p id="error-date" className="wx-err" role="alert">
+                              {err.date}
+                            </p>
+                          )}
+                          <p
+                            aria-live="polite"
+                            className="wx-note"
+                            id="shabbat-date-note"
+                          >
+                            {shabbatDate
+                              ? t(
+                                  "Friday / Saturday selected. Tell us about Shabbat needs in the notes; arrangements must be confirmed with WIRO.",
+                                  "נבחר יום שישי / שבת. ציינו צורכי שבת בהערות; יש לאשר את הסידורים מול WIRO."
+                                )
+                              : ""}
+                          </p>
+                        </div>
                         <div
                           style={{
                             display: "grid",
@@ -716,7 +784,9 @@ export default function Book() {
 
                     {step === 3 && (
                       <div className="wx-panel">
-                        <h2>{t("Your kosher level", "רמת הכשרות שלכם")}</h2>
+                        <h2 ref={stepHeadingRef} tabIndex={-1}>
+                          {t("Your kosher level", "רמת הכשרות שלכם")}
+                        </h2>
                         <p
                           style={{
                             fontSize: 14,
@@ -823,7 +893,11 @@ export default function Book() {
 
                     {step === 4 && (
                       <div className="wx-panel">
-                        <h2 style={{ marginBottom: 18 }}>
+                        <h2
+                          ref={stepHeadingRef}
+                          tabIndex={-1}
+                          style={{ marginBottom: 18 }}
+                        >
                           {t("How do we reach you?", "איך נשיג אתכם?")}
                         </h2>
                         <div
@@ -846,9 +920,16 @@ export default function Book() {
                               onChange={e => setBk({ name: e.target.value })}
                               placeholder={t("Full name", "שם מלא")}
                               aria-invalid={!!err.name}
+                              aria-describedby={
+                                err.name ? "error-name" : undefined
+                              }
                             />
                             {err.name && (
-                              <p className="wx-err" role="alert">
+                              <p
+                                id="error-name"
+                                className="wx-err"
+                                role="alert"
+                              >
                                 {err.name}
                               </p>
                             )}
@@ -867,10 +948,17 @@ export default function Book() {
                               onChange={e => setBk({ phone: e.target.value })}
                               placeholder="+972 50 123 4567"
                               aria-invalid={!!err.phone}
+                              aria-describedby={
+                                err.phone ? "error-phone" : undefined
+                              }
                               style={{ textAlign: "start" }}
                             />
                             {err.phone && (
-                              <p className="wx-err" role="alert">
+                              <p
+                                id="error-phone"
+                                className="wx-err"
+                                role="alert"
+                              >
                                 {err.phone}
                               </p>
                             )}
@@ -888,10 +976,17 @@ export default function Book() {
                               autoComplete="email"
                               onChange={e => setBk({ email: e.target.value })}
                               aria-invalid={!!err.email}
+                              aria-describedby={
+                                err.email ? "error-email" : undefined
+                              }
                               style={{ textAlign: "start" }}
                             />
                             {err.email && (
-                              <p className="wx-err" role="alert">
+                              <p
+                                id="error-email"
+                                className="wx-err"
+                                role="alert"
+                              >
                                 {err.email}
                               </p>
                             )}
@@ -967,6 +1062,26 @@ export default function Book() {
                       </div>
                     )}
 
+                    {saveFailed && (
+                      <div className="wx-note" role="alert">
+                        <p>
+                          {t(
+                            "Your request was not saved. Your details are still here. Retry saving, or open WhatsApp directly and tap Send.",
+                            "הבקשה לא נשמרה. הפרטים שלכם עדיין כאן. נסו לשמור שוב, או פתחו את וואטסאפ ישירות ולחצו על שליחה."
+                          )}
+                        </p>
+                        <button
+                          type="button"
+                          className="wx-text-action"
+                          onClick={() => openWhatsApp()}
+                        >
+                          {t(
+                            "Open WhatsApp without saving",
+                            "פתיחת וואטסאפ ללא שמירה"
+                          )}
+                        </button>
+                      </div>
+                    )}
                     <div
                       style={{
                         display: "flex",
@@ -989,7 +1104,7 @@ export default function Book() {
                           type="button"
                           className="wx-btn wx-btn--ink"
                           onClick={() => {
-                            if (validate(step === 2 ? [2] : [])) {
+                            if (validate([1, ...(step === 2 ? [2] : [])])) {
                               setStep(step + 1);
                               window.scrollTo(0, 0);
                             }
@@ -999,6 +1114,19 @@ export default function Book() {
                         </button>
                       ) : (
                         <>
+                          <p
+                            style={{
+                              flexBasis: "100%",
+                              fontSize: 14,
+                              color: "var(--wx-muted)",
+                              margin: 0,
+                            }}
+                          >
+                            {t(
+                              "Your request is saved first. WhatsApp opens a draft; review it and tap Send. No payment now. Availability and final price need confirmation.",
+                              "תחילה הבקשה נשמרת. וואטסאפ נפתח עם טיוטה; בדקו אותה ולחצו על שליחה. אין תשלום כעת. הזמינות והמחיר הסופי טעונים אישור."
+                            )}
+                          </p>
                           <button
                             type="button"
                             className="wx-btn wx-btn--solid"
@@ -1007,8 +1135,11 @@ export default function Book() {
                           >
                             <WhatsAppIcon />
                             {createBooking.isPending
-                              ? t("Sending…", "שולחים…")
-                              : t("Send on WhatsApp", "שליחה בוואטסאפ")}
+                              ? t("Saving request…", "שומרים את הבקשה…")
+                              : t(
+                                  "Save request and open WhatsApp",
+                                  "שמירת הבקשה ופתיחת וואטסאפ"
+                                )}
                           </button>
                           <a
                             href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(`Booking — ${selTour?.name ?? ""}`)}&body=${encodeURIComponent(messageText)}`}
@@ -1081,6 +1212,18 @@ export default function Book() {
                       </div>
                     )}
                     <div className="wx-summary__rows">
+                      {!selTour && (
+                        <p>{t("No tour selected", "טרם נבחר טיול")}</p>
+                      )}
+                      {selTour && (
+                        <button
+                          type="button"
+                          className="wx-text-action wx-text-action--light"
+                          onClick={() => setStep(1)}
+                        >
+                          {t("Change tour", "שינוי טיול")}
+                        </button>
+                      )}
                       {summary.map(r => (
                         <div key={r.k}>
                           <span>{r.k}</span>
@@ -1098,8 +1241,8 @@ export default function Book() {
                         }}
                       >
                         {t(
-                          "No payment now — we confirm availability and the final price on WhatsApp.",
-                          "אין תשלום עכשיו — נאשר זמינות ומחיר סופי בוואטסאפ."
+                          "The quote depends on your route and group. No payment now. Availability and the total price are confirmed with you before booking.",
+                          "ההצעה תלויה במסלול ובקבוצה שלכם. אין תשלום כעת. הזמינות והמחיר הכולל יאושרו איתכם לפני ההזמנה."
                         )}
                       </p>
                     </div>

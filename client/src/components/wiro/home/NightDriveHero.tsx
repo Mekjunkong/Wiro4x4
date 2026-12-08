@@ -116,7 +116,7 @@ export function NightDriveHero() {
               source="HOME-HERO"
               className="wx-btn wx-btn--gold wx-btn--sharp"
             >
-              {t("Plan with WIRO", "תכננו עם WIRO")}
+              {t("Check availability on WhatsApp", "בדיקת זמינות בוואטסאפ")}
             </WaCta>
             <a
               href="#wx-trail-title"
@@ -125,6 +125,19 @@ export function NightDriveHero() {
               {t("Explore the routes", "גלו את המסלולים")}
             </a>
           </div>
+          <p
+            style={{
+              fontSize: 14,
+              lineHeight: 1.5,
+              marginTop: 12,
+              color: "rgba(251,248,241,0.9)",
+            }}
+          >
+            {t(
+              "WhatsApp opens a draft. Review it and tap Send. We confirm availability and your quote with you.",
+              "וואטסאפ נפתח עם טיוטה. בדקו אותה ולחצו על שליחה. נאשר איתכם זמינות והצעת מחיר."
+            )}
+          </p>
           <p
             style={{
               fontSize: 14,
