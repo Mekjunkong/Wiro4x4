@@ -24,6 +24,13 @@ import {
   getWiroTours,
   photo,
 } from "@/data/wiroTours";
+import {
+  TOUR_PLANNING,
+  TOUR_PICKUP,
+  TOUR_QUOTE_INPUTS,
+  TOUR_QUOTE_CHECKLIST,
+  TOUR_ACCESS_NOTE,
+} from "@shared/tourPlanning";
 import { COMPANY_PHONE } from "@/const";
 import { getFallbackTourBySlug } from "@shared/wiroTourCatalog";
 import {
@@ -784,28 +791,6 @@ const FALLBACK_TOURS: Record<
 };
 
 /** Items NOT included in any tour (from official pricing card) */
-const NOT_INCLUDED: { en: string; he: string }[] = [
-  {
-    en: "Travel insurance (mandatory: every traveler must have health insurance)",
-    he: "ביטוחים (חובה: על כל נוסע לרכוש ביטוח בריאות)",
-  },
-  {
-    en: "Meals beyond those listed in the itinerary",
-    he: "ארוחות מעבר לאלו המצוינות בתוכנית הטיול",
-  },
-  {
-    en: "Personal expenses",
-    he: "הוצאות אישיות",
-  },
-  {
-    en: "Activities, entrance fees, or attractions not listed in the itinerary",
-    he: "כל פעילויות, כניסה לאתר או אטרקציה שאינה מופיעה בתוכנית",
-  },
-  {
-    en: "Tips for driver/guide",
-    he: "טיפים לנהג/מדריך",
-  },
-];
 
 /** Per-tour content enrichment data for SEO */
 const TOUR_ENRICHMENT: Record<
@@ -1189,11 +1174,16 @@ export default function TourDetail() {
     };
   }
 
+  const planning = TOUR_PLANNING[slug];
+  if (tour && planning) {
+    tour.description = planning.description[0];
+    tour.descriptionHe = planning.description[1];
+  }
+
   // Build enhanced JSON-LD for tour pages
   const tourJsonLd = (() => {
     if (!tour) return undefined;
     const siteUrl = "https://www.wiro4x4indochina.com";
-    const tourUrl = `${siteUrl}/tours/${slug}`;
     const imageUrl = tour.imageUrl.startsWith("http")
       ? tour.imageUrl
       : `${siteUrl}${tour.imageUrl}`;
@@ -1203,33 +1193,22 @@ export default function TourDetail() {
     const durationHours = durationMatch ? parseInt(durationMatch[1], 10) : 8;
     const isoDuration = `PT${durationHours}H`;
 
-    // Build itinerary ItemList from parsed itinerary JSON
-    let itineraryItems: Record<string, unknown>[] = [];
-    if (tour.itinerary) {
-      try {
-        const parsed = JSON.parse(tour.itinerary) as {
-          title: string;
-          description: string;
-        }[];
-        itineraryItems = parsed.map((item, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: item.title,
-          description: item.description,
-        }));
-      } catch {
-        // ignore parse errors
-      }
-    }
+    const itineraryItems =
+      getWiroTourStory(slug)?.itinerary.map(([time, en, he], index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: time,
+        description: language === "he" ? he : en,
+      })) ?? [];
 
     const touristTrip: Record<string, unknown> = {
       "@context": "https://schema.org",
       "@type": "TouristTrip",
       name: tour.name,
-      description: tour.description,
-      touristType: ["Adventure", "Kosher", "Off-Road"],
+      description: t(tour.description, tour.descriptionHe),
+      touristType: ["Adventure", "Off-Road"],
       image: imageUrl,
-      url: tourUrl,
+      url: `${siteUrl}${tourPath(slug, language === "he" ? "he" : "en")}`,
       duration: isoDuration,
       maximumAttendeeCapacity: tour.groupMaxSize,
       provider: {
@@ -1246,15 +1225,6 @@ export default function TourDetail() {
         "@type": "ItemList",
         numberOfItems: itineraryItems.length,
         itemListElement: itineraryItems,
-      };
-    }
-
-    if (tour.isKosher) {
-      touristTrip.additionalType = "https://schema.org/FoodService";
-      touristTrip.amenityFeature = {
-        "@type": "LocationFeatureSpecification",
-        name: "Kosher-friendly meal planning",
-        value: true,
       };
     }
 
@@ -1320,7 +1290,7 @@ export default function TourDetail() {
     if (!tour || tourViewKeyRef.current === slug) return;
     tourViewKeyRef.current = slug;
     trackEvent("tour_view", {
-      page: `/tours/${slug}`,
+      page: tourPath(slug, language === "he" ? "he" : "en"),
       placement: "tour-detail",
       language,
       tour: slug,
@@ -1328,8 +1298,8 @@ export default function TourDetail() {
   }, [language, slug, tour]);
 
   const handleAvailabilityRequest = () => {
-    trackEvent("booking_start", {
-      page: `/tours/${slug}`,
+    trackEvent("inquiry_start", {
+      page: tourPath(slug, language === "he" ? "he" : "en"),
       placement: "tour-detail-availability",
       language,
       tour: slug,
@@ -1352,7 +1322,7 @@ export default function TourDetail() {
           return;
         pricingViewKeyRef.current = slug;
         trackEvent("pricing_view", {
-          page: `/tours/${slug}`,
+          page: tourPath(slug, language === "he" ? "he" : "en"),
           placement: "booking-card",
           language,
           tour: slug,
@@ -1401,30 +1371,8 @@ export default function TourDetail() {
     );
   }
 
-  // Parse included items (from DB or fallback)
-  let includedItems: { en: string; he: string }[] = [];
-  if (tour.includedItems) {
-    try {
-      includedItems = JSON.parse(tour.includedItems);
-    } catch {
-      /* ignore parse errors */
-    }
-  }
-  if (includedItems.length === 0 && tour.fallbackIncluded) {
-    includedItems = tour.fallbackIncluded;
-  }
-  // Fallback: use highlights if no includedItems
-  if (includedItems.length === 0 && tour.highlights) {
-    try {
-      const hl: string[] = JSON.parse(tour.highlights);
-      const hlHe: string[] = tour.highlightsHe
-        ? JSON.parse(tour.highlightsHe)
-        : [];
-      includedItems = hl.map((h, i) => ({ en: h, he: hlHe[i] || h }));
-    } catch {
-      /* ignore */
-    }
-  }
+  // Reviewed confirmation checklist replaces unverified legacy inclusions.
+  const includedItems = TOUR_QUOTE_CHECKLIST.map(([en, he]) => ({ en, he }));
 
   // Parse itinerary
   let itinerary: {
@@ -1466,10 +1414,12 @@ export default function TourDetail() {
       }));
   const featureTags = [
     tour.isKosher === 1
-      ? t("Kosher-friendly meals", "תכנון ארוחות ידידותי לכשרות")
+      ? t("Discuss meal requirements", "תאמו דרישות אוכל")
       : null,
     tour.isPrivate === 1 ? t("Private tour", "טיול פרטי") : null,
-    tour.isShabbatOk === 1 ? t("Shabbat-aware", "מותאם שבת") : null,
+    tour.isShabbatOk === 1
+      ? t("Discuss Shabbat timing", "תאמו זמנים לקראת שבת")
+      : null,
     t(
       `Groups of ${tour.groupMinSize}-${tour.groupMaxSize}`,
       `קבוצות של ${tour.groupMinSize}-${tour.groupMaxSize}`
@@ -1574,6 +1524,40 @@ export default function TourDetail() {
           </div>
         </div>
 
+        {planning && (
+          <section
+            className="wx-section wx-decision"
+            aria-labelledby="tour-planning-title"
+          >
+            <div className="wx-wrap">
+              <h2 id="tour-planning-title" className="wx-h3">
+                {t("Is this your kind of day?", "האם זה היום שמתאים לכם?")}
+              </h2>
+              <dl className="wx-decision__grid">
+                {[
+                  [t("Experience", "אופי הטיול"), t(...planning.suitability)],
+                  [t("Walking", "הליכה"), t(...planning.walking)],
+                  [t("Pickup", "איסוף"), t(...TOUR_PICKUP)],
+                  [t("Your quote", "הצעת המחיר שלכם"), t(...TOUR_QUOTE_INPUTS)],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="wx-decision__note">{t(...TOUR_ACCESS_NOTE)}</p>
+              <Link
+                href={`/book?tour=${slug}`}
+                onClick={handleAvailabilityRequest}
+                className="wx-btn wx-btn--solid"
+              >
+                {t("Plan this tour", "תכננו את הטיול הזה")}
+              </Link>
+            </div>
+          </section>
+        )}
+
         <section className="wx-detail">
           <div className="wx-detail__grid">
             <div className="wx-detail__main">
@@ -1606,28 +1590,6 @@ export default function TourDetail() {
 
               {enrichment?.seoIntro && (
                 <div>
-                  <h2
-                    className="wx-h3"
-                    style={{ marginTop: 0, marginBottom: 12 }}
-                  >
-                    {t(
-                      enrichment.seoIntro.heading.en,
-                      enrichment.seoIntro.heading.he
-                    )}
-                  </h2>
-                  <p
-                    style={{
-                      fontSize: 17,
-                      lineHeight: 1.65,
-                      color: "var(--wx-ink-2)",
-                      margin: 0,
-                    }}
-                  >
-                    {t(
-                      enrichment.seoIntro.body.en,
-                      enrichment.seoIntro.body.he
-                    )}
-                  </p>
                   <div
                     style={{
                       display: "flex",
@@ -1696,7 +1658,10 @@ export default function TourDetail() {
                     {t("Itinerary", "מסלול היום")}
                   </p>
                   <h2 className="wx-h3">
-                    {t("The day, hour by hour", "היום, שעה אחר שעה")}
+                    {t(
+                      "Example day, confirmed before booking",
+                      "יום לדוגמה, לתיאום לפני ההזמנה"
+                    )}
                   </h2>
                   <ol className="wx-timeline">
                     {timeline.map((st, i) => (
@@ -1733,8 +1698,8 @@ export default function TourDetail() {
                       }}
                     >
                       {t(
-                        "Times are a typical day — we adjust pickup and pace to your group.",
-                        "השעות מתארות יום טיפוסי — אנחנו מתאימים את האיסוף והקצב לקבוצה שלכם."
+                        "Illustrative times only. Confirm pickup, return time and stops before booking.",
+                        "השעות להמחשה בלבד. אשרו איסוף, שעת חזרה ועצירות לפני ההזמנה."
                       )}
                     </p>
                   )}
@@ -1782,7 +1747,7 @@ export default function TourDetail() {
                         margin: "0 0 18px",
                       }}
                     >
-                      {t("What's included", "מה כלול")}
+                      {t("Confirm in your quote", "מה חשוב לאשר בהצעת המחיר")}
                     </h2>
                     <ul className="wx-checks" style={{ marginTop: 0 }}>
                       {includedItems.map((item, idx) => (
@@ -1794,33 +1759,14 @@ export default function TourDetail() {
                     </ul>
                   </div>
                 )}
-                <div>
-                  <h2
-                    className="wx-serif"
-                    style={{
-                      fontSize: 32,
-                      lineHeight: 1.1,
-                      margin: "0 0 18px",
-                    }}
-                  >
-                    {t("Not included", "לא כלול")}
-                  </h2>
-                  <ul
-                    style={{
-                      margin: 0,
-                      paddingInlineStart: 18,
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 10,
-                      fontSize: 15,
-                      lineHeight: 1.55,
-                      color: "var(--wx-muted)",
-                    }}
-                  >
-                    {NOT_INCLUDED.map((item, idx) => (
-                      <li key={idx}>{t(item.en, item.he)}</li>
-                    ))}
-                  </ul>
+                <div className="wx-panel">
+                  <h2>{t("Before you confirm", "לפני האישור")}</h2>
+                  <p>
+                    {t(
+                      "Confirm the final inclusions and total price before booking.",
+                      "אשרו מה כלול ואת המחיר הכולל לפני ההזמנה."
+                    )}
+                  </p>
                 </div>
                 {story && (
                   <div className="wx-panel-dark">
@@ -1898,7 +1844,20 @@ export default function TourDetail() {
                       {t("What to bring", "מה להביא")}
                     </h2>
                     <ul className="wx-checks" style={{ marginTop: 0 }}>
-                      {enrichment.whatToBring.map((item, idx) => (
+                      {[
+                        {
+                          en: "Comfortable walking shoes",
+                          he: "נעליים נוחות להליכה",
+                        },
+                        {
+                          en: "Warm layer and rain protection",
+                          he: "שכבה חמה והגנה מגשם",
+                        },
+                        {
+                          en: "Sun protection and drinking water",
+                          he: "הגנה מהשמש ומי שתייה",
+                        },
+                      ].map((item, idx) => (
                         <li key={idx}>
                           <CheckIcon />
                           <span>{t(item.en, item.he)}</span>
@@ -1913,41 +1872,12 @@ export default function TourDetail() {
                     >
                       {t("Local tips", "טיפים מקומיים")}
                     </h2>
-                    <p
-                      style={{
-                        fontSize: 15,
-                        lineHeight: 1.6,
-                        color: "var(--wx-ink-2)",
-                        margin: "0 0 12px",
-                      }}
-                    >
-                      <strong>{t("Best time: ", "הזמן הטוב ביותר: ")}</strong>
-                      {t(
-                        enrichment.bestTimeToVisit.en,
-                        enrichment.bestTimeToVisit.he
-                      )}
-                    </p>
-                    <ul
-                      style={{
-                        margin: 0,
-                        paddingInlineStart: 18,
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 8,
-                        fontSize: 15,
-                        lineHeight: 1.55,
-                        color: "var(--wx-ink-2)",
-                      }}
-                    >
-                      {enrichment.localTips.map((tip, idx) => (
-                        <li key={idx}>{t(tip.en, tip.he)}</li>
-                      ))}
-                    </ul>
+                    <p>{t(...TOUR_ACCESS_NOTE)}</p>
                   </div>
                 </div>
               )}
 
-              <TourSocialProof />
+              <TourSocialProof tour={slug} />
 
               {relatedTours.length > 0 && (
                 <div>
@@ -1993,6 +1923,7 @@ export default function TourDetail() {
                   "מחיר לפי בקשה — נשלח הצעה לקבוצה שלכם בוואטסאפ."
                 )}
               </p>
+              <TourSocialProof tour={slug} compact />
               <div className="wx-aside__rows">
                 <div>
                   <span>{t("Duration", "משך")}</span>
@@ -2008,7 +1939,7 @@ export default function TourDetail() {
                 onClick={handleAvailabilityRequest}
                 className="wx-btn wx-btn--gold wx-btn--block"
               >
-                {t("Book this tour", "הזמינו את הטיול")}
+                {t("Plan this tour", "תכננו את הטיול הזה")}
               </Link>
               <div style={{ marginTop: 10 }}>
                 <WaCta
@@ -2017,7 +1948,7 @@ export default function TourDetail() {
                   message={waMessage}
                   className="wx-btn wx-btn--ghost-light wx-btn--block"
                 >
-                  {t("Ask on WhatsApp", "שאלו בוואטסאפ")}
+                  {t("Check availability on WhatsApp", "בדיקת זמינות בוואטסאפ")}
                 </WaCta>
               </div>
               <p
@@ -2029,8 +1960,8 @@ export default function TourDetail() {
                 }}
               >
                 {t(
-                  "No payment now — we confirm availability with you on WhatsApp first.",
-                  "אין תשלום עכשיו — קודם נאשר איתכם זמינות בוואטסאפ."
+                  "WhatsApp opens a draft. Review it and tap Send. No payment now; availability, inclusions and the total price need confirmation.",
+                  "וואטסאפ יפתח טיוטה. בדקו אותה ולחצו על שליחה. אין תשלום כעת; הזמינות, מה כלול והמחיר הכולל טעונים אישור."
                 )}
               </p>
             </aside>

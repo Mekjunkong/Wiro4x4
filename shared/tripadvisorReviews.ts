@@ -10,7 +10,7 @@
 export const TRIPADVISOR_REVIEW_SNAPSHOT = {
   rating: "5.0",
   reviewCount: 8,
-  checkedOn: "2026-09-27",
+  checkedOn: "2026-12-08",
 } as const;
 
 export type TripadvisorReview = {
@@ -58,10 +58,11 @@ export const TRIPADVISOR_REVIEWS: readonly TripadvisorReview[] = [
 ];
 
 /** "September 2026" / "ספטמבר 2026" for the "checked on" label. */
-export function formatCheckedOn(language: "en" | "he") {
+export function formatCheckedOn(language: "en" | "he", includeDay = false) {
   return new Date(
     `${TRIPADVISOR_REVIEW_SNAPSHOT.checkedOn}T00:00:00Z`
   ).toLocaleDateString(language === "he" ? "he-IL" : "en-US", {
+    ...(includeDay ? { day: "numeric" as const } : {}),
     month: "long",
     year: "numeric",
     timeZone: "UTC",

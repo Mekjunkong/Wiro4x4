@@ -236,6 +236,14 @@
     />
     <!-- Hebrew fonts (Rubik + Heebo) loaded conditionally by LanguageContext when lang=he -->
 
+    <!-- Existing cookieless provider; queue early events until its script loads. -->
+    <script>
+      window.plausible =
+        window.plausible ||
+        function () {
+          (window.plausible.q = window.plausible.q || []).push(arguments);
+        };
+    </script>
     <!-- Analytics (Plausible - privacy-friendly, no cookies) -->
     <script
       defer

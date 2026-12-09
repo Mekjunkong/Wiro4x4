@@ -17,7 +17,7 @@ export const TOUR_SEO_OVERRIDES: Readonly<Record<string, TourSeoMeta>> = {
   "mae-wang-jungle-wilderness": {
     title: "Mae Wang Jungle 4x4 Adventure — Private Tour from Chiang Mai",
     description:
-      "Private Mae Wang 4x4 adventure with Pha Chor canyon, river crossings, a no-riding elephant walk, and bamboo rafting from Chiang Mai.",
+      "Plan a private Mae Wang 4x4 day from Chiang Mai with jungle tracks, river scenery and Pha Chor. Confirm access and optional activities before booking.",
   },
 };
 

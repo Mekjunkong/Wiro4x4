@@ -1,3 +1,4 @@
+import { TOUR_PLANNING } from "../shared/tourPlanning";
 import { getReviewedBlogPost } from "../shared/blog/kosherDiningGuide";
 import { RENTAL_META } from "../shared/rentalContent";
 import { HOME_META } from "../shared/homeContent";
@@ -824,7 +825,10 @@ export async function resolveDynamicMeta(
     const name = he
       ? tour?.nameHe || catalog?.nameHe || englishName
       : englishName;
-    const englishDescription = tour?.description || fallback?.description;
+    const englishDescription =
+      TOUR_PLANNING[slug]?.description[0] ||
+      tour?.description ||
+      fallback?.description;
     const coverImage = tour?.imageUrl || fallback?.coverImage;
     const hebrewMeta = he ? hebrewTourSeoMeta(slug) : null;
 

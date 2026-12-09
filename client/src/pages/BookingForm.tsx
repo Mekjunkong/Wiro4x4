@@ -92,7 +92,7 @@ export default function BookingForm() {
     if (bookingStartedRef.current) return;
     bookingStartedRef.current = true;
     trackEvent("booking_start", {
-      page: "/book",
+      page: "/plan-trip",
       placement: "booking-form",
       language,
     });
@@ -427,6 +427,11 @@ export default function BookingForm() {
       setIsSubmitting(false);
       setBookingRef(`WIRO-${data.bookingId || Date.now()}`);
       setSubmitSuccess(true);
+      trackEvent("request_saved", {
+        page: "/plan-trip",
+        placement: "booking-form",
+        language,
+      });
       setReferralCode(null);
       clearReferralCode();
       // N5: Clear draft on successful submission

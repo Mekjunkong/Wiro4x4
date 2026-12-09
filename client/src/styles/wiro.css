@@ -2355,3 +2355,51 @@ html {
   white-space: normal;
   text-align: center;
 }
+
+/* Tour decision facts stay readable in both text directions. */
+.wx-decision {
+  padding-block: 32px;
+}
+.wx-decision__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 32px;
+  margin: 20px 0;
+}
+.wx-decision__grid div {
+  border-top: 1px solid var(--wx-line);
+  padding-top: 14px;
+}
+.wx-decision__grid dt {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.wx-decision__grid dd {
+  margin: 0;
+  color: var(--wx-ink-2);
+  line-height: 1.6;
+}
+.wx-decision__note {
+  color: var(--wx-muted);
+  line-height: 1.6;
+}
+.wx-proof-compact {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 18px 0;
+  padding-block: 14px;
+  border-block: 1px solid rgba(251, 248, 241, 0.25);
+}
+.wx-proof-compact a {
+  color: var(--wx-gold);
+  text-decoration: underline;
+}
+.wx-proof-compact p {
+  margin: 0 0 6px;
+}
+@media (max-width: 600px) {
+  .wx-decision__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

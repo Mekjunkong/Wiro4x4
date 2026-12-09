@@ -1,3 +1,4 @@
+import { funnelContext } from "./funnelContext";
 import {
   decodeAndValidateAttributionValue,
   isWhatsAppSourceCode,
@@ -15,6 +16,7 @@ export const CANONICAL_EVENTS = [
   "whatsapp_click",
   "booking_start",
   "booking_complete",
+  "request_saved",
   "chat_open",
   "chat_message_sent",
   "chat_reply_received",
@@ -163,7 +165,9 @@ export function trackEvent(
     if (!isAnalyticsEventName(eventName)) return;
     const plausible = (window as PlausibleWindow).plausible;
     if (typeof plausible !== "function") return;
-    plausible(eventName, { props: sanitizeProperties(properties) });
+    plausible(eventName, {
+      props: sanitizeProperties({ ...funnelContext(), ...properties }),
+    });
   } catch {
     // Analytics is best-effort and must never block navigation or interaction.
   }

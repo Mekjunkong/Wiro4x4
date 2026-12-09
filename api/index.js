@@ -5218,6 +5218,89 @@ function registerRssRoute(app2) {
   });
 }
 
+// shared/blog/kosherDiningGuide.ts
+var KOSHER_DINING_GUIDE = {
+  slug: "kosher-dining-guide",
+  reviewedAt: "2026-12-06T00:00:00.000Z",
+  title: "Kosher Food in Chiang Mai: What to Confirm Before Your Tour",
+  titleHe: "\u05D0\u05D5\u05DB\u05DC \u05DB\u05E9\u05E8 \u05D1\u05E6\u05F3\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9: \u05DE\u05D4 \u05DC\u05D1\u05D3\u05D5\u05E7 \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D8\u05D9\u05D5\u05DC",
+  excerpt: "Plan food for your Chiang Mai tour: check kosher supervision, preparation, packaged meals and Shabbat arrangements before booking.",
+  excerptHe: "\u05EA\u05DB\u05E0\u05E0\u05D5 \u05D0\u05D5\u05DB\u05DC \u05DC\u05D8\u05D9\u05D5\u05DC \u05D1\u05E6\u05F3\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9: \u05D1\u05D3\u05E7\u05D5 \u05E4\u05D9\u05E7\u05D5\u05D7 \u05DB\u05E9\u05E8\u05D5\u05EA, \u05D4\u05DB\u05E0\u05D4, \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05D0\u05E8\u05D5\u05D6\u05D5\u05EA \u05D5\u05E1\u05D9\u05D3\u05D5\u05E8\u05D9 \u05E9\u05D1\u05EA \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4.",
+  content: `# Kosher Food in Chiang Mai: What to Confirm Before Your Tour
+
+Reviewed 6 December 2026. This is a planning checklist, not certification of WIRO, a restaurant or a food supplier. Your own kashrut requirements should determine which arrangements you accept.
+
+## Vegetarian does not automatically mean kosher
+
+A vegetarian or vegan menu is not proof of kosher supervision. Ingredients, equipment and preparation can all matter. Chabad explains why a restaurant without meat still requires appropriate supervision. Do not rely on a restaurant's vegetarian label, a guide's reassurance or the absence of pork as evidence that a meal meets your requirements.
+
+Read the primary guidance: [Chabad on restaurants and kosher supervision](https://www.chabad.org/library/article_cdo/aid/82691/jewish/Restaurants-Caterers-etc.htm) and [Chabad on vegan restaurants](https://www.chabad.org/library/article_cdo/aid/547235/jewish/Are-All-Vegan-Restaurants-Kosher.htm).
+
+## Questions to settle before a Chiang Mai day tour
+
+- Tell WIRO your dates, group size, route and required level of kashrut.
+- Ask who supplies the food and what supervision or certification applies. Request details you can review yourself.
+- Confirm whether food is sealed, how it will be transported and served, and which utensils will be used.
+- Ask what the written quote includes, what costs extra and whether bringing your own meals is practical on the chosen route.
+- Discuss Shabbat timing and meal arrangements before confirming the itinerary. Do not assume availability on a particular date.
+
+WIRO offers kosher-friendly planning inquiries. That description does not establish a kosher certificate or guarantee that a particular meal arrangement is available. Agree the details before booking. See [kosher-friendly tour planning](/kosher-tours) or [private family tours](/private-family-tours).
+
+## Packaged food and fresh produce
+
+For packaged food, check a certification you accept on the specific product and packaging; do not assume an entire supermarket or brand is kosher. Fresh produce can also require preparation and inspection. Chabad's guidance discusses checking certain vegetables and grains for insects; this guide does not label all fruit and vegetables automatically suitable to eat.
+
+If you need a ruling about a product, kitchen or preparation method, ask your own rabbi or recognized supervising authority. A tour operator's meal-planning help is not a religious ruling.
+
+## Local meals and Shabbat
+
+Use the [official Chabad center directory](https://www.chabad.org/jewish-centers/) to find current contact details, then confirm meals, reservations, opening times and any takeaway arrangements directly. This guide does not publish unverified local schedules, restaurant certification or prices. WIRO is not claiming affiliation with or endorsement by Chabad.
+
+## Send a useful inquiry
+
+Include dates, group size, hotel or pickup area, preferred route and your food and Shabbat requirements. Ask for written confirmation of the provider, supervision, meal handling, timing and total costs. A message is an inquiry; it does not reserve a meal or a tour.
+
+[Contact WIRO to check the arrangements](/contact) or [compare Chiang Mai day tours](/tours).`,
+  contentHe: `# \u05D0\u05D5\u05DB\u05DC \u05DB\u05E9\u05E8 \u05D1\u05E6\u05F3\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9: \u05DE\u05D4 \u05DC\u05D1\u05D3\u05D5\u05E7 \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D8\u05D9\u05D5\u05DC
+
+\u05E0\u05D1\u05D3\u05E7 \u05D1-6 \u05D1\u05D3\u05E6\u05DE\u05D1\u05E8 2026. \u05D6\u05D4\u05D5 \u05DE\u05D3\u05E8\u05D9\u05DA \u05DC\u05EA\u05DB\u05E0\u05D5\u05DF \u05D5\u05DC\u05D0 \u05EA\u05E2\u05D5\u05D3\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA \u05DC-WIRO, \u05DC\u05DE\u05E1\u05E2\u05D3\u05D4 \u05D0\u05D5 \u05DC\u05E1\u05E4\u05E7 \u05D0\u05D5\u05DB\u05DC. \u05D1\u05D7\u05E8\u05D5 \u05E1\u05D9\u05D3\u05D5\u05E8\u05D9\u05DD \u05E9\u05DE\u05EA\u05D0\u05D9\u05DE\u05D9\u05DD \u05DC\u05D3\u05E8\u05D9\u05E9\u05D5\u05EA \u05D4\u05DB\u05E9\u05E8\u05D5\u05EA \u05D4\u05D0\u05D9\u05E9\u05D9\u05D5\u05EA \u05E9\u05DC\u05DB\u05DD.
+
+## \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9 \u05D0\u05D5 \u05D8\u05D1\u05E2\u05D5\u05E0\u05D9 \u05D0\u05D9\u05E0\u05D5 \u05D1\u05D4\u05DB\u05E8\u05D7 \u05DB\u05E9\u05E8
+
+\u05EA\u05E4\u05E8\u05D9\u05D8 \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9 \u05D0\u05D5 \u05D8\u05D1\u05E2\u05D5\u05E0\u05D9 \u05D0\u05D9\u05E0\u05D5 \u05D4\u05D5\u05DB\u05D7\u05D4 \u05DC\u05E4\u05D9\u05E7\u05D5\u05D7 \u05DB\u05E9\u05E8\u05D5\u05EA. \u05D4\u05DE\u05E8\u05DB\u05D9\u05D1\u05D9\u05DD, \u05D4\u05DB\u05DC\u05D9\u05DD \u05D5\u05D0\u05D5\u05E4\u05DF \u05D4\u05D4\u05DB\u05E0\u05D4 \u05E2\u05E9\u05D5\u05D9\u05D9\u05DD \u05DC\u05D4\u05E9\u05E4\u05D9\u05E2. \u05D7\u05D1\u05F4\u05D3 \u05DE\u05E1\u05D1\u05D9\u05E8 \u05DE\u05D3\u05D5\u05E2 \u05D2\u05DD \u05DE\u05E1\u05E2\u05D3\u05D4 \u05DC\u05DC\u05D0 \u05D1\u05E9\u05E8 \u05D6\u05E7\u05D5\u05E7\u05D4 \u05DC\u05E4\u05D9\u05E7\u05D5\u05D7 \u05DE\u05EA\u05D0\u05D9\u05DD. \u05D0\u05DC \u05EA\u05E1\u05EA\u05DE\u05DB\u05D5 \u05E2\u05DC \u05D4\u05DB\u05D9\u05EA\u05D5\u05D1 \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9, \u05E2\u05DC \u05D4\u05D1\u05D8\u05D7\u05D4 \u05E9\u05DC \u05DE\u05D3\u05E8\u05D9\u05DA \u05D0\u05D5 \u05E2\u05DC \u05D4\u05D9\u05E2\u05D3\u05E8 \u05D1\u05E9\u05E8 \u05D7\u05D6\u05D9\u05E8 \u05DB\u05D4\u05D5\u05DB\u05D7\u05D4 \u05E9\u05D4\u05D0\u05E8\u05D5\u05D7\u05D4 \u05DE\u05EA\u05D0\u05D9\u05DE\u05D4 \u05DC\u05D3\u05E8\u05D9\u05E9\u05D5\u05EA \u05E9\u05DC\u05DB\u05DD.
+
+\u05DE\u05E7\u05D5\u05E8\u05D5\u05EA \u05E8\u05D0\u05E9\u05D5\u05E0\u05D9\u05D9\u05DD: [\u05D4\u05E0\u05D7\u05D9\u05D5\u05EA \u05D7\u05D1\u05F4\u05D3 \u05DC\u05DE\u05E1\u05E2\u05D3\u05D5\u05EA \u05D5\u05DC\u05E4\u05D9\u05E7\u05D5\u05D7 \u05DB\u05E9\u05E8\u05D5\u05EA](https://www.chabad.org/library/article_cdo/aid/82691/jewish/Restaurants-Caterers-etc.htm) \u05D5[\u05D4\u05E1\u05D1\u05E8 \u05D7\u05D1\u05F4\u05D3 \u05E2\u05DC \u05DE\u05E1\u05E2\u05D3\u05D5\u05EA \u05D8\u05D1\u05E2\u05D5\u05E0\u05D9\u05D5\u05EA](https://www.chabad.org/library/article_cdo/aid/547235/jewish/Are-All-Vegan-Restaurants-Kosher.htm).
+
+## \u05DE\u05D4 \u05DC\u05D1\u05E8\u05E8 \u05DC\u05E4\u05E0\u05D9 \u05D8\u05D9\u05D5\u05DC \u05D9\u05D5\u05DD \u05DE\u05E6\u05F3\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9
+
+- \u05E9\u05DC\u05D7\u05D5 \u05DC-WIRO \u05EA\u05D0\u05E8\u05D9\u05DB\u05D9\u05DD, \u05DE\u05E1\u05E4\u05E8 \u05DE\u05D8\u05D9\u05D9\u05DC\u05D9\u05DD, \u05DE\u05E1\u05DC\u05D5\u05DC \u05D5\u05E8\u05DE\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA \u05E0\u05D3\u05E8\u05E9\u05EA.
+- \u05E9\u05D0\u05DC\u05D5 \u05DE\u05D9 \u05DE\u05E1\u05E4\u05E7 \u05D0\u05EA \u05D4\u05D0\u05D5\u05DB\u05DC \u05D5\u05D0\u05D9\u05D6\u05D4 \u05E4\u05D9\u05E7\u05D5\u05D7 \u05D0\u05D5 \u05D4\u05DB\u05E9\u05E8 \u05D7\u05DC\u05D9\u05DD \u05E2\u05DC\u05D9\u05D5. \u05D1\u05E7\u05E9\u05D5 \u05E4\u05E8\u05D8\u05D9\u05DD \u05E9\u05D0\u05E4\u05E9\u05E8 \u05DC\u05D1\u05D3\u05D5\u05E7 \u05D1\u05E2\u05E6\u05DE\u05DB\u05DD.
+- \u05D0\u05E9\u05E8\u05D5 \u05D0\u05DD \u05D4\u05D0\u05D5\u05DB\u05DC \u05D0\u05E8\u05D5\u05D6 \u05D5\u05E1\u05D2\u05D5\u05E8, \u05DB\u05D9\u05E6\u05D3 \u05D4\u05D5\u05D0 \u05D9\u05D5\u05D1\u05DC \u05D5\u05D9\u05D5\u05D2\u05E9 \u05D5\u05D1\u05D0\u05D9\u05DC\u05D5 \u05DB\u05DC\u05D9\u05DD \u05D9\u05E9\u05EA\u05DE\u05E9\u05D5.
+- \u05D1\u05D3\u05E7\u05D5 \u05DE\u05D4 \u05DB\u05DC\u05D5\u05DC \u05D1\u05D4\u05E6\u05E2\u05D4 \u05D4\u05DB\u05EA\u05D5\u05D1\u05D4, \u05DE\u05D4 \u05D1\u05EA\u05E9\u05DC\u05D5\u05DD \u05E0\u05D5\u05E1\u05E3 \u05D5\u05D0\u05DD \u05D0\u05E4\u05E9\u05E8 \u05DC\u05D4\u05D1\u05D9\u05D0 \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05DE\u05E9\u05DC\u05DB\u05DD \u05DC\u05DE\u05E1\u05DC\u05D5\u05DC \u05E9\u05D1\u05D7\u05E8\u05EA\u05DD.
+- \u05EA\u05DB\u05E0\u05E0\u05D5 \u05D6\u05DE\u05E0\u05D9 \u05E9\u05D1\u05EA \u05D5\u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05DC\u05E4\u05E0\u05D9 \u05D0\u05D9\u05E9\u05D5\u05E8 \u05D4\u05DE\u05E1\u05DC\u05D5\u05DC. \u05D0\u05DC \u05EA\u05E0\u05D9\u05D7\u05D5 \u05E9\u05D9\u05E9 \u05D6\u05DE\u05D9\u05E0\u05D5\u05EA \u05D1\u05EA\u05D0\u05E8\u05D9\u05DA \u05DE\u05E1\u05D5\u05D9\u05DD.
+
+WIRO \u05DE\u05E7\u05D1\u05DC\u05EA \u05E4\u05E0\u05D9\u05D5\u05EA \u05DC\u05EA\u05DB\u05E0\u05D5\u05DF \u05D9\u05D3\u05D9\u05D3\u05D5\u05EA\u05D9 \u05DC\u05DB\u05E9\u05E8\u05D5\u05EA. \u05EA\u05D9\u05D0\u05D5\u05E8 \u05D6\u05D4 \u05D0\u05D9\u05E0\u05D5 \u05EA\u05E2\u05D5\u05D3\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA \u05D0\u05D5 \u05D4\u05EA\u05D7\u05D9\u05D9\u05D1\u05D5\u05EA \u05DC\u05D6\u05DE\u05D9\u05E0\u05D5\u05EA \u05E9\u05DC \u05E1\u05D9\u05D3\u05D5\u05E8 \u05D0\u05D5\u05DB\u05DC \u05DE\u05E1\u05D5\u05D9\u05DD. \u05D0\u05E9\u05E8\u05D5 \u05D0\u05EA \u05D4\u05E4\u05E8\u05D8\u05D9\u05DD \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4. \u05E8\u05D0\u05D5 [\u05EA\u05DB\u05E0\u05D5\u05DF \u05D8\u05D9\u05D5\u05DC \u05D9\u05D3\u05D9\u05D3\u05D5\u05EA\u05D9 \u05DC\u05DB\u05E9\u05E8\u05D5\u05EA](/he/kosher-tours-chiang-mai) \u05D0\u05D5 [\u05D8\u05D9\u05D5\u05DC\u05D9\u05DD \u05E4\u05E8\u05D8\u05D9\u05D9\u05DD \u05DC\u05DE\u05E9\u05E4\u05D7\u05D5\u05EA](/he/private-family-tours-chiang-mai).
+
+## \u05D0\u05D5\u05DB\u05DC \u05D0\u05E8\u05D5\u05D6 \u05D5\u05E4\u05D9\u05E8\u05D5\u05EA \u05D5\u05D9\u05E8\u05E7\u05D5\u05EA
+
+\u05D1\u05D0\u05D5\u05DB\u05DC \u05D0\u05E8\u05D5\u05D6 \u05D1\u05D3\u05E7\u05D5 \u05D4\u05DB\u05E9\u05E8 \u05E9\u05DE\u05E7\u05D5\u05D1\u05DC \u05E2\u05DC\u05D9\u05DB\u05DD \u05E2\u05DC \u05D4\u05DE\u05D5\u05E6\u05E8 \u05D5\u05D4\u05D0\u05E8\u05D9\u05D6\u05D4 \u05D4\u05E1\u05E4\u05E6\u05D9\u05E4\u05D9\u05D9\u05DD. \u05D0\u05DC \u05EA\u05E0\u05D9\u05D7\u05D5 \u05E9\u05DB\u05DC \u05DE\u05D5\u05E6\u05E8\u05D9 \u05D4\u05E1\u05D5\u05E4\u05E8 \u05D0\u05D5 \u05D4\u05DE\u05D5\u05EA\u05D2 \u05DB\u05E9\u05E8\u05D9\u05DD. \u05D2\u05DD \u05EA\u05D5\u05E6\u05E8\u05EA \u05D8\u05E8\u05D9\u05D9\u05D4 \u05E2\u05E9\u05D5\u05D9\u05D4 \u05DC\u05D3\u05E8\u05D5\u05E9 \u05D4\u05DB\u05E0\u05D4 \u05D5\u05D1\u05D3\u05D9\u05E7\u05D4. \u05D4\u05E0\u05D7\u05D9\u05D5\u05EA \u05D7\u05D1\u05F4\u05D3 \u05DE\u05EA\u05D9\u05D9\u05D7\u05E1\u05D5\u05EA \u05DC\u05D1\u05D3\u05D9\u05E7\u05EA \u05D7\u05E8\u05E7\u05D9\u05DD \u05D1\u05D9\u05E8\u05E7\u05D5\u05EA \u05D5\u05D1\u05D3\u05D2\u05E0\u05D9\u05DD \u05DE\u05E1\u05D5\u05D9\u05DE\u05D9\u05DD; \u05DE\u05D3\u05E8\u05D9\u05DA \u05D6\u05D4 \u05D0\u05D9\u05E0\u05D5 \u05E7\u05D5\u05D1\u05E2 \u05E9\u05DB\u05DC \u05E4\u05E8\u05D9 \u05D0\u05D5 \u05D9\u05E8\u05E7 \u05DE\u05EA\u05D0\u05D9\u05DE\u05D9\u05DD \u05D0\u05D5\u05D8\u05D5\u05DE\u05D8\u05D9\u05EA \u05DC\u05D0\u05DB\u05D9\u05DC\u05D4.
+
+\u05DC\u05E9\u05D0\u05DC\u05D4 \u05E2\u05DC \u05DE\u05D5\u05E6\u05E8, \u05DE\u05D8\u05D1\u05D7 \u05D0\u05D5 \u05D3\u05E8\u05DA \u05D4\u05DB\u05E0\u05D4, \u05E4\u05E0\u05D5 \u05DC\u05E8\u05D1 \u05E9\u05DC\u05DB\u05DD \u05D0\u05D5 \u05DC\u05D2\u05D5\u05E3 \u05E4\u05D9\u05E7\u05D5\u05D7 \u05DE\u05D5\u05DB\u05E8. \u05E2\u05D6\u05E8\u05D4 \u05E9\u05DC \u05DE\u05E4\u05E2\u05D9\u05DC \u05D8\u05D9\u05D5\u05DC\u05D9\u05DD \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05D0\u05D9\u05E0\u05D4 \u05E4\u05E1\u05D9\u05E7\u05D4 \u05D4\u05DC\u05DB\u05EA\u05D9\u05EA.
+
+## \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05DE\u05E7\u05D5\u05DE\u05D9\u05D5\u05EA \u05D5\u05E9\u05D1\u05EA
+
+\u05D4\u05E9\u05EA\u05DE\u05E9\u05D5 \u05D1[\u05DE\u05D3\u05E8\u05D9\u05DA \u05D4\u05DE\u05E8\u05DB\u05D6\u05D9\u05DD \u05D4\u05E8\u05E9\u05DE\u05D9 \u05E9\u05DC \u05D7\u05D1\u05F4\u05D3](https://www.chabad.org/jewish-centers/) \u05DC\u05DE\u05E6\u05D9\u05D0\u05EA \u05E4\u05E8\u05D8\u05D9 \u05E7\u05E9\u05E8 \u05E2\u05D3\u05DB\u05E0\u05D9\u05D9\u05DD. \u05D0\u05E9\u05E8\u05D5 \u05D9\u05E9\u05D9\u05E8\u05D5\u05EA \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA, \u05D4\u05D6\u05DE\u05E0\u05D5\u05EA, \u05E9\u05E2\u05D5\u05EA \u05E4\u05EA\u05D9\u05D7\u05D4 \u05D5\u05D0\u05E4\u05E9\u05E8\u05D5\u05D9\u05D5\u05EA \u05DC\u05D0\u05D5\u05DB\u05DC \u05D0\u05E8\u05D5\u05D6. \u05D0\u05D9\u05DF \u05DB\u05D0\u05DF \u05E4\u05E8\u05E1\u05D5\u05DD \u05E9\u05DC \u05E9\u05E2\u05D5\u05EA, \u05D4\u05DB\u05E9\u05E8 \u05DC\u05DE\u05E1\u05E2\u05D3\u05D4 \u05D0\u05D5 \u05DE\u05D7\u05D9\u05E8\u05D9\u05DD \u05E9\u05DC\u05D0 \u05E0\u05D1\u05D3\u05E7\u05D5. WIRO \u05D0\u05D9\u05E0\u05D4 \u05D8\u05D5\u05E2\u05E0\u05EA \u05DC\u05E7\u05E9\u05E8 \u05E8\u05E9\u05DE\u05D9 \u05D0\u05D5 \u05DC\u05D7\u05E1\u05D5\u05EA \u05E9\u05DC \u05D7\u05D1\u05F4\u05D3.
+
+## \u05DE\u05D4 \u05DC\u05DB\u05DC\u05D5\u05DC \u05D1\u05E4\u05E0\u05D9\u05D9\u05D4
+
+\u05E9\u05DC\u05D7\u05D5 \u05EA\u05D0\u05E8\u05D9\u05DB\u05D9\u05DD, \u05DE\u05E1\u05E4\u05E8 \u05DE\u05D8\u05D9\u05D9\u05DC\u05D9\u05DD, \u05DE\u05DC\u05D5\u05DF \u05D0\u05D5 \u05D0\u05D6\u05D5\u05E8 \u05D0\u05D9\u05E1\u05D5\u05E3, \u05DE\u05E1\u05DC\u05D5\u05DC \u05DE\u05D5\u05E2\u05D3\u05E3 \u05D5\u05E6\u05E8\u05DB\u05D9 \u05D0\u05D5\u05DB\u05DC \u05D5\u05E9\u05D1\u05EA. \u05D1\u05E7\u05E9\u05D5 \u05D0\u05D9\u05E9\u05D5\u05E8 \u05DB\u05EA\u05D5\u05D1 \u05DC\u05E1\u05E4\u05E7, \u05DC\u05E4\u05D9\u05E7\u05D5\u05D7, \u05DC\u05D8\u05D9\u05E4\u05D5\u05DC \u05D1\u05D0\u05D5\u05DB\u05DC, \u05DC\u05D6\u05DE\u05E0\u05D9\u05DD \u05D5\u05DC\u05E2\u05DC\u05D5\u05EA \u05D4\u05DB\u05D5\u05DC\u05DC\u05EA. \u05D4\u05D5\u05D3\u05E2\u05D4 \u05D4\u05D9\u05D0 \u05E4\u05E0\u05D9\u05D9\u05D4 \u05DC\u05D1\u05D9\u05E8\u05D5\u05E8 \u05D5\u05D0\u05D9\u05E0\u05D4 \u05D4\u05D6\u05DE\u05E0\u05D4 \u05DE\u05D0\u05D5\u05E9\u05E8\u05EA \u05E9\u05DC \u05D0\u05E8\u05D5\u05D7\u05D4 \u05D0\u05D5 \u05D8\u05D9\u05D5\u05DC.
+
+[\u05E6\u05E8\u05D5 \u05E7\u05E9\u05E8 \u05E2\u05DD WIRO \u05DC\u05D1\u05D3\u05D9\u05E7\u05EA \u05D4\u05E1\u05D9\u05D3\u05D5\u05E8\u05D9\u05DD](/contact) \u05D0\u05D5 [\u05D4\u05E9\u05D5\u05D5 \u05DE\u05E1\u05DC\u05D5\u05DC\u05D9 \u05D9\u05D5\u05DD \u05DE\u05E6\u05F3\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9](/tours).`
+};
+function getReviewedBlogPost(slug) {
+  return slug === KOSHER_DINING_GUIDE.slug ? KOSHER_DINING_GUIDE : void 0;
+}
+
 // shared/commercialSeo.ts
 var COMMERCIAL_SEO_BY_INTENT = {
   kosher: {
@@ -6257,10 +6340,11 @@ var CORE_TOUR_SLUGS = [
 var FALLBACK_BLOG_POSTS = [
   {
     slug: "kosher-dining-guide",
-    title: "Kosher Dining Guide for Northern Thailand",
-    titleHe: "\u05D0\u05D9\u05DA \u05E9\u05D5\u05DE\u05E8\u05D9\u05DD \u05DB\u05E9\u05E8\u05D5\u05EA \u05D1\u05E6\u05E4\u05D5\u05DF \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3 -- \u05D4\u05DE\u05D3\u05E8\u05D9\u05DA \u05D4\u05DE\u05DC\u05D0",
-    excerpt: "Plan kosher food in Chiang Mai with practical guidance for Shabbat meals, tour-day supplies, supermarket shopping, and advance coordination.",
-    excerptHe: "\u05EA\u05DB\u05E0\u05E0\u05D5 \u05D0\u05D5\u05DB\u05DC \u05DB\u05E9\u05E8 \u05D1\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9 \u05E2\u05DD \u05DE\u05D9\u05D3\u05E2 \u05DE\u05E2\u05E9\u05D9 \u05E2\u05DC \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05E9\u05D1\u05EA, \u05E6\u05D9\u05D5\u05D3 \u05DC\u05D9\u05DE\u05D9 \u05D8\u05D9\u05D5\u05DC, \u05E7\u05E0\u05D9\u05D5\u05EA \u05D1\u05E1\u05D5\u05E4\u05E8 \u05D5\u05EA\u05D9\u05D0\u05D5\u05DD \u05DE\u05E8\u05D0\u05E9.",
+    updatedAt: KOSHER_DINING_GUIDE.reviewedAt,
+    title: KOSHER_DINING_GUIDE.title,
+    titleHe: KOSHER_DINING_GUIDE.titleHe,
+    excerpt: KOSHER_DINING_GUIDE.excerpt,
+    excerptHe: KOSHER_DINING_GUIDE.excerptHe,
     coverImage: "/images/optimized/village_hamlet_rice_fields.jpg",
     category: "Food & Kosher",
     tags: "kosher,food,chiang-mai,shabbat",
@@ -6484,6 +6568,120 @@ function getFallbackTourBySlug(slug) {
   return WIRO_TOUR_CATALOG.find((tour) => tour.slug === slug);
 }
 
+// shared/tourPlanning.ts
+var TOUR_PLANNING = {
+  "doi-inthanon-roof-of-thailand": {
+    suitability: [
+      "Mountain scenery, waterfalls and forest walks",
+      "\u05E0\u05D5\u05E4\u05D9 \u05D4\u05E8\u05D9\u05DD, \u05DE\u05E4\u05DC\u05D9\u05DD \u05D5\u05D4\u05DC\u05D9\u05DB\u05D5\u05EA \u05D1\u05D9\u05E2\u05E8"
+    ],
+    walking: [
+      "Confirm trail choice, distance and steps",
+      "\u05D0\u05E9\u05E8\u05D5 \u05D0\u05EA \u05D4\u05E9\u05D1\u05D9\u05DC, \u05DE\u05E8\u05D7\u05E7 \u05D4\u05D4\u05DC\u05D9\u05DB\u05D4 \u05D5\u05D4\u05DE\u05D3\u05E8\u05D2\u05D5\u05EA"
+    ],
+    description: [
+      "Explore Doi Inthanon from Chiang Mai with mountain scenery, forest walks, waterfalls and a village coffee stop. Discuss the Pha Dok Siew trail, summit area and royal pagodas when planning your route. Stops and walking depend on the agreed itinerary and current access.",
+      "\u05D2\u05DC\u05D5 \u05D0\u05EA \u05D3\u05D5\u05D9 \u05D0\u05D9\u05E0\u05EA\u05E0\u05D5\u05DF \u05DE\u05E6\u05F3\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9 \u05E2\u05DD \u05E0\u05D5\u05E4\u05D9 \u05D4\u05E8\u05D9\u05DD, \u05D4\u05DC\u05D9\u05DB\u05D5\u05EA \u05D1\u05D9\u05E2\u05E8, \u05DE\u05E4\u05DC\u05D9\u05DD \u05D5\u05E2\u05E6\u05D9\u05E8\u05EA \u05E7\u05E4\u05D4 \u05D1\u05DB\u05E4\u05E8. \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05D4\u05DE\u05E1\u05DC\u05D5\u05DC \u05D0\u05E4\u05E9\u05E8 \u05DC\u05D3\u05D5\u05DF \u05D1\u05E9\u05D1\u05D9\u05DC \u05E4\u05D4 \u05D3\u05D5\u05E7 \u05E1\u05D9\u05D5, \u05D1\u05D0\u05D6\u05D5\u05E8 \u05D4\u05E4\u05E1\u05D2\u05D4 \u05D5\u05D1\u05E4\u05D2\u05D5\u05D3\u05D5\u05EA \u05D4\u05DE\u05DC\u05DB\u05D5\u05EA\u05D9\u05D5\u05EA. \u05D4\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05D5\u05D4\u05D4\u05DC\u05D9\u05DB\u05D4 \u05EA\u05DC\u05D5\u05D9\u05D5\u05EA \u05D1\u05DE\u05E1\u05DC\u05D5\u05DC \u05E9\u05D9\u05E1\u05D5\u05DB\u05DD \u05D5\u05D1\u05EA\u05E0\u05D0\u05D9 \u05D4\u05D2\u05D9\u05E9\u05D4 \u05D1\u05DE\u05D5\u05E2\u05D3 \u05D4\u05D8\u05D9\u05D5\u05DC."
+    ]
+  },
+  "mae-kampong-hidden-village": {
+    suitability: [
+      "Village life, coffee and a gentler pace",
+      "\u05D7\u05D9\u05D9 \u05DB\u05E4\u05E8, \u05E7\u05E4\u05D4 \u05D5\u05E7\u05E6\u05D1 \u05E8\u05D2\u05D5\u05E2 \u05D9\u05D5\u05EA\u05E8"
+    ],
+    walking: [
+      "Village and viewpoint walks; confirm slopes and distance",
+      "\u05D4\u05DC\u05D9\u05DB\u05D5\u05EA \u05D1\u05DB\u05E4\u05E8 \u05D5\u05DC\u05EA\u05E6\u05E4\u05D9\u05EA; \u05D0\u05E9\u05E8\u05D5 \u05E9\u05D9\u05E4\u05D5\u05E2\u05D9\u05DD \u05D5\u05DE\u05E8\u05D7\u05E7"
+    ],
+    description: [
+      "Explore Mae Kampong village, local tea and coffee, forest scenery and viewpoint walks. Agree the stops, walking distance and pace with WIRO before booking.",
+      "\u05D2\u05DC\u05D5 \u05D0\u05EA \u05DB\u05E4\u05E8 \u05DE\u05D0\u05D4 \u05E7\u05DE\u05E4\u05D5\u05E0\u05D2, \u05EA\u05D4 \u05D5\u05E7\u05E4\u05D4 \u05DE\u05E7\u05D5\u05DE\u05D9\u05D9\u05DD, \u05E0\u05D5\u05E4\u05D9 \u05D9\u05E2\u05E8 \u05D5\u05D4\u05DC\u05D9\u05DB\u05D5\u05EA \u05DC\u05EA\u05E6\u05E4\u05D9\u05D5\u05EA. \u05EA\u05D0\u05DE\u05D5 \u05E2\u05DD WIRO \u05D0\u05EA \u05D4\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA, \u05DE\u05E8\u05D7\u05E7 \u05D4\u05D4\u05DC\u05D9\u05DB\u05D4 \u05D5\u05D4\u05E7\u05E6\u05D1 \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4."
+    ]
+  },
+  "maerim-sticky-waterfalls": {
+    suitability: ["An active waterfall day", "\u05D9\u05D5\u05DD \u05E4\u05E2\u05D9\u05DC \u05D1\u05DE\u05E4\u05DC\u05D9\u05DD"],
+    walking: [
+      "Wet surfaces and climbing; discuss your group\u2019s needs",
+      "\u05DE\u05E9\u05D8\u05D7\u05D9\u05DD \u05E8\u05D8\u05D5\u05D1\u05D9\u05DD \u05D5\u05D8\u05D9\u05E4\u05D5\u05E1; \u05EA\u05D0\u05E8\u05D5 \u05D0\u05EA \u05E6\u05D5\u05E8\u05DB\u05D9 \u05D4\u05E7\u05D1\u05D5\u05E6\u05D4"
+    ],
+    description: [
+      "Plan a day around Bua Tong waterfalls and selected Mae Rim stops. Discuss climbing, walking and the canopy walkway when agreeing your route; activities depend on your group and current access.",
+      "\u05EA\u05DB\u05E0\u05E0\u05D5 \u05D9\u05D5\u05DD \u05E1\u05D1\u05D9\u05D1 \u05DE\u05E4\u05DC\u05D9 \u05D1\u05D5\u05D0\u05D4 \u05D8\u05D5\u05E0\u05D2 \u05D5\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05E0\u05D1\u05D7\u05E8\u05D5\u05EA \u05D1\u05DE\u05D0\u05D4 \u05E8\u05D9\u05DD. \u05D3\u05D5\u05E0\u05D5 \u05D1\u05D8\u05D9\u05E4\u05D5\u05E1, \u05D1\u05D4\u05DC\u05D9\u05DB\u05D4 \u05D5\u05D1\u05D2\u05E9\u05E8 \u05D4\u05E6\u05DE\u05E8\u05D5\u05EA \u05D1\u05E2\u05EA \u05EA\u05D9\u05D0\u05D5\u05DD \u05D4\u05DE\u05E1\u05DC\u05D5\u05DC; \u05D4\u05E4\u05E2\u05D9\u05DC\u05D5\u05D9\u05D5\u05EA \u05EA\u05DC\u05D5\u05D9\u05D5\u05EA \u05D1\u05E7\u05D1\u05D5\u05E6\u05D4 \u05D5\u05D1\u05EA\u05E0\u05D0\u05D9 \u05D4\u05D2\u05D9\u05E9\u05D4 \u05D1\u05DE\u05D5\u05E2\u05D3 \u05D4\u05D8\u05D9\u05D5\u05DC."
+    ]
+  },
+  "doi-suthep-pui-beyond-temple": {
+    suitability: [
+      "Temple, viewpoints and forest trails",
+      "\u05DE\u05E7\u05D3\u05E9, \u05EA\u05E6\u05E4\u05D9\u05D5\u05EA \u05D5\u05E9\u05D1\u05D9\u05DC\u05D9 \u05D9\u05E2\u05E8"
+    ],
+    walking: [
+      "Confirm stairs and whether to include the Monk\u2019s Trail",
+      "\u05D0\u05E9\u05E8\u05D5 \u05DE\u05D3\u05E8\u05D2\u05D5\u05EA \u05D5\u05D4\u05D0\u05DD \u05DC\u05DB\u05DC\u05D5\u05DC \u05D0\u05EA \u05E9\u05D1\u05D9\u05DC \u05D4\u05E0\u05D6\u05D9\u05E8\u05D9\u05DD"
+    ],
+    description: [
+      "Combine the Doi Suthep temple area with mountain viewpoints, village stops and forest scenery. Discuss the Monk\u2019s Trail, stairs and the amount of walking before confirming your day.",
+      "\u05E9\u05DC\u05D1\u05D5 \u05D0\u05EA \u05D0\u05D6\u05D5\u05E8 \u05DE\u05E7\u05D3\u05E9 \u05D3\u05D5\u05D9 \u05E1\u05D5\u05D8\u05E4 \u05E2\u05DD \u05EA\u05E6\u05E4\u05D9\u05D5\u05EA \u05D4\u05E8\u05D9\u05DD, \u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05D1\u05DB\u05E4\u05E8\u05D9\u05DD \u05D5\u05E0\u05D5\u05E4\u05D9 \u05D9\u05E2\u05E8. \u05D3\u05D5\u05E0\u05D5 \u05D1\u05E9\u05D1\u05D9\u05DC \u05D4\u05E0\u05D6\u05D9\u05E8\u05D9\u05DD, \u05D1\u05DE\u05D3\u05E8\u05D2\u05D5\u05EA \u05D5\u05D1\u05D4\u05D9\u05E7\u05E3 \u05D4\u05D4\u05DC\u05D9\u05DB\u05D4 \u05DC\u05E4\u05E0\u05D9 \u05D0\u05D9\u05E9\u05D5\u05E8 \u05D4\u05D9\u05D5\u05DD."
+    ]
+  },
+  "mae-wang-jungle-wilderness": {
+    suitability: [
+      "A longer day with jungle tracks and river scenery",
+      "\u05D9\u05D5\u05DD \u05D0\u05E8\u05D5\u05DA \u05D9\u05D5\u05EA\u05E8 \u05E2\u05DD \u05D3\u05E8\u05DB\u05D9 \u05D2\u05F3\u05D5\u05E0\u05D2\u05DC \u05D5\u05E0\u05D5\u05E4\u05D9 \u05E0\u05D4\u05E8"
+    ],
+    walking: [
+      "Confirm walking and optional activities for the agreed route",
+      "\u05D0\u05E9\u05E8\u05D5 \u05D0\u05EA \u05D4\u05D4\u05DC\u05D9\u05DB\u05D4 \u05D5\u05D4\u05E4\u05E2\u05D9\u05DC\u05D5\u05D9\u05D5\u05EA \u05D4\u05E0\u05D5\u05E1\u05E4\u05D5\u05EA \u05DC\u05DE\u05E1\u05DC\u05D5\u05DC \u05E9\u05D9\u05E1\u05D5\u05DB\u05DD"
+    ],
+    description: [
+      "Discuss a Mae Wang day with jungle tracks, river scenery and Pha Chor. Confirm current access and any optional activities, operators and extra costs before booking; river crossings and animal encounters are not guaranteed.",
+      "\u05EA\u05DB\u05E0\u05E0\u05D5 \u05D9\u05D5\u05DD \u05D1\u05DE\u05D0\u05D4 \u05D5\u05D5\u05D0\u05E0\u05D2 \u05E2\u05DD \u05D3\u05E8\u05DB\u05D9 \u05D2\u05F3\u05D5\u05E0\u05D2\u05DC, \u05E0\u05D5\u05E4\u05D9 \u05E0\u05D4\u05E8 \u05D5\u05E4\u05D4 \u05E6\u05F3\u05D5\u05E8. \u05D0\u05E9\u05E8\u05D5 \u05D2\u05D9\u05E9\u05D4 \u05E2\u05D3\u05DB\u05E0\u05D9\u05EA \u05D5\u05DB\u05DC \u05E4\u05E2\u05D9\u05DC\u05D5\u05EA \u05E0\u05D5\u05E1\u05E4\u05EA, \u05DE\u05E4\u05E2\u05D9\u05DC \u05D5\u05E2\u05DC\u05D5\u05EA \u05E0\u05D5\u05E1\u05E4\u05EA \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4; \u05D7\u05E6\u05D9\u05D9\u05EA \u05E0\u05D4\u05E8\u05D5\u05EA \u05D5\u05DE\u05E4\u05D2\u05E9\u05D9\u05DD \u05E2\u05DD \u05D1\u05E2\u05DC\u05D9 \u05D7\u05D9\u05D9\u05DD \u05D0\u05D9\u05E0\u05DD \u05DE\u05D5\u05D1\u05D8\u05D7\u05D9\u05DD."
+    ]
+  },
+  "samoeng-loop-mountain-circuit": {
+    suitability: [
+      "Scenic mountain driving and selected stops",
+      "\u05E0\u05E1\u05D9\u05E2\u05D4 \u05E0\u05D5\u05E4\u05D9\u05EA \u05D1\u05D4\u05E8\u05D9\u05DD \u05D5\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05E0\u05D1\u05D7\u05E8\u05D5\u05EA"
+    ],
+    walking: [
+      "Depends on your selected stops; confirm before booking",
+      "\u05EA\u05DC\u05D5\u05D9\u05D4 \u05D1\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05E9\u05EA\u05D1\u05D7\u05E8\u05D5; \u05D0\u05E9\u05E8\u05D5 \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4"
+    ],
+    description: [
+      "Explore a mountain circuit with viewpoints, rural villages and selected farm or market stops. Agree the stops, walking and pickup arrangements with WIRO before booking.",
+      "\u05D2\u05DC\u05D5 \u05DE\u05E1\u05DC\u05D5\u05DC \u05D4\u05E8\u05D9\u05DD \u05E2\u05DD \u05EA\u05E6\u05E4\u05D9\u05D5\u05EA, \u05DB\u05E4\u05E8\u05D9\u05DD \u05D5\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05E0\u05D1\u05D7\u05E8\u05D5\u05EA \u05D1\u05D7\u05D5\u05D5\u05EA \u05D0\u05D5 \u05D1\u05E9\u05D5\u05D5\u05E7\u05D9\u05DD. \u05EA\u05D0\u05DE\u05D5 \u05E2\u05DD WIRO \u05D0\u05EA \u05D4\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA, \u05D4\u05D4\u05DC\u05D9\u05DB\u05D4 \u05D5\u05E1\u05D9\u05D3\u05D5\u05E8\u05D9 \u05D4\u05D0\u05D9\u05E1\u05D5\u05E3 \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4."
+    ]
+  }
+};
+var TOUR_PICKUP = [
+  "Send your hotel or pickup area; confirm collection point and time",
+  "\u05E9\u05DC\u05D7\u05D5 \u05D0\u05EA \u05E9\u05DD \u05D4\u05DE\u05DC\u05D5\u05DF \u05D0\u05D5 \u05D0\u05D6\u05D5\u05E8 \u05D4\u05D0\u05D9\u05E1\u05D5\u05E3; \u05D0\u05E9\u05E8\u05D5 \u05D0\u05EA \u05E0\u05E7\u05D5\u05D3\u05EA \u05D4\u05D0\u05D9\u05E1\u05D5\u05E3 \u05D5\u05D4\u05E9\u05E2\u05D4"
+];
+var TOUR_QUOTE_INPUTS = [
+  "Share dates, group size, route, pickup area and guide or meal requirements for a tailored quote",
+  "\u05E9\u05DC\u05D7\u05D5 \u05EA\u05D0\u05E8\u05D9\u05DB\u05D9\u05DD, \u05D2\u05D5\u05D3\u05DC \u05E7\u05D1\u05D5\u05E6\u05D4, \u05DE\u05E1\u05DC\u05D5\u05DC, \u05D0\u05D6\u05D5\u05E8 \u05D0\u05D9\u05E1\u05D5\u05E3 \u05D5\u05D3\u05E8\u05D9\u05E9\u05D5\u05EA \u05D4\u05D3\u05E8\u05DB\u05D4 \u05D0\u05D5 \u05D0\u05D5\u05DB\u05DC \u05DC\u05E7\u05D1\u05DC\u05EA \u05D4\u05E6\u05E2\u05D4 \u05DE\u05D5\u05EA\u05D0\u05DE\u05EA"
+];
+var TOUR_ACCESS_NOTE = [
+  "Confirm current access, weather, walking and timing with WIRO before departure. Stops may change with conditions.",
+  "\u05D0\u05E9\u05E8\u05D5 \u05E2\u05DD WIRO \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D9\u05E6\u05D9\u05D0\u05D4 \u05D0\u05EA \u05EA\u05E0\u05D0\u05D9 \u05D4\u05D2\u05D9\u05E9\u05D4, \u05DE\u05D6\u05D2 \u05D4\u05D0\u05D5\u05D5\u05D9\u05E8, \u05D4\u05D4\u05DC\u05D9\u05DB\u05D4 \u05D5\u05DC\u05D5\u05D7 \u05D4\u05D6\u05DE\u05E0\u05D9\u05DD. \u05D4\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05E2\u05E9\u05D5\u05D9\u05D5\u05EA \u05DC\u05D4\u05E9\u05EA\u05E0\u05D5\u05EA \u05D1\u05D4\u05EA\u05D0\u05DD \u05DC\u05EA\u05E0\u05D0\u05D9\u05DD."
+];
+var TOUR_MEAL_NOTE = [
+  "Tell us your dietary and kashrut requirements before booking. Confirm the meal source, arrangements and location with WIRO; a village or cafe stop does not establish kosher certification.",
+  "\u05E1\u05E4\u05E8\u05D5 \u05DC\u05E0\u05D5 \u05E2\u05DC \u05D3\u05E8\u05D9\u05E9\u05D5\u05EA \u05D4\u05EA\u05D6\u05D5\u05E0\u05D4 \u05D5\u05D4\u05DB\u05E9\u05E8\u05D5\u05EA \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4. \u05D0\u05E9\u05E8\u05D5 \u05E2\u05DD WIRO \u05D0\u05EA \u05DE\u05E7\u05D5\u05E8 \u05D4\u05D0\u05E8\u05D5\u05D7\u05D4, \u05E1\u05D9\u05D3\u05D5\u05E8\u05D9 \u05D4\u05D0\u05D5\u05DB\u05DC \u05D5\u05D4\u05DE\u05D9\u05E7\u05D5\u05DD; \u05E2\u05E6\u05D9\u05E8\u05D4 \u05D1\u05DB\u05E4\u05E8 \u05D0\u05D5 \u05D1\u05D1\u05D9\u05EA \u05E7\u05E4\u05D4 \u05D0\u05D9\u05E0\u05D4 \u05DE\u05E2\u05D9\u05D3\u05D4 \u05E2\u05DC \u05EA\u05E2\u05D5\u05D3\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA."
+];
+var TOUR_QUOTE_CHECKLIST = [
+  ["Vehicle, driver and pickup arrangements", "\u05D4\u05E8\u05DB\u05D1, \u05D4\u05E0\u05D4\u05D2 \u05D5\u05E1\u05D9\u05D3\u05D5\u05E8\u05D9 \u05D4\u05D0\u05D9\u05E1\u05D5\u05E3"],
+  ["Guide language and availability", "\u05E9\u05E4\u05EA \u05D4\u05D4\u05D3\u05E8\u05DB\u05D4 \u05D5\u05D6\u05DE\u05D9\u05E0\u05D5\u05EA \u05D4\u05DE\u05D3\u05E8\u05D9\u05DA"],
+  [
+    "Entrance fees and any local trail-guide charges",
+    "\u05D3\u05DE\u05D9 \u05DB\u05E0\u05D9\u05E1\u05D4 \u05D5\u05E2\u05DC\u05D5\u05D9\u05D5\u05EA \u05DE\u05D3\u05E8\u05D9\u05DA \u05DE\u05E7\u05D5\u05DE\u05D9 \u05D1\u05E9\u05D1\u05D9\u05DC, \u05D0\u05DD \u05E0\u05D3\u05E8\u05E9"
+  ],
+  [
+    "Lunch plan, location and dietary requirements",
+    "\u05EA\u05DB\u05E0\u05D5\u05DF \u05D0\u05E8\u05D5\u05D7\u05EA \u05D4\u05E6\u05D4\u05E8\u05D9\u05D9\u05DD, \u05DE\u05D9\u05E7\u05D5\u05DE\u05D4 \u05D5\u05D3\u05E8\u05D9\u05E9\u05D5\u05EA \u05EA\u05D6\u05D5\u05E0\u05EA\u05D9\u05D5\u05EA"
+  ],
+  ["Coffee stops, water and snacks", "\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05E7\u05E4\u05D4, \u05DE\u05D9\u05DD \u05D5\u05D7\u05D8\u05D9\u05E4\u05D9\u05DD"]
+];
+
 // shared/wiroTourStories.ts
 var TOUR_IMAGE_MAP = {
   "doi-inthanon-roof-of-thailand": "mountain_sunset",
@@ -6502,15 +6700,12 @@ var WIRO_TOUR_STORIES = [
     places: ["inthanon"],
     shortName: ["Doi Inthanon", "\u05D3\u05D5\u05D9 \u05D0\u05D9\u05E0\u05EA\u05E0\u05D5\u05DF"],
     tag: ["Roof of Thailand", "\u05D2\u05D2 \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3"],
-    badge: ["Most Popular", "\u05D4\u05DB\u05D9 \u05E4\u05D5\u05E4\u05D5\u05DC\u05E8\u05D9"],
+    badge: ["Mountain & Forest", "\u05D4\u05E8\u05D9\u05DD \u05D5\u05D9\u05E2\u05E8"],
     desc: [
       "Thailand's highest peak, cloud forest trails, and a Karen village coffee farm.",
       "\u05D4\u05E4\u05E1\u05D2\u05D4 \u05D4\u05D2\u05D1\u05D5\u05D4\u05D4 \u05D1\u05EA\u05D0\u05D9\u05DC\u05E0\u05D3, \u05E9\u05D1\u05D9\u05DC\u05D9 \u05D9\u05E2\u05E8 \u05E2\u05E0\u05DF \u05D5\u05D7\u05D5\u05D5\u05EA \u05E7\u05E4\u05D4 \u05D1\u05DB\u05E4\u05E8 \u05E7\u05D0\u05E8\u05DF."
     ],
-    meal: [
-      "Kosher-friendly lunch at a Karen village coffee farm, with the valley below you.",
-      "\u05D0\u05E8\u05D5\u05D7\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05DB\u05E9\u05E8 \u05D1\u05D7\u05D5\u05D5\u05EA \u05E7\u05E4\u05D4 \u05D1\u05DB\u05E4\u05E8 \u05E7\u05D0\u05E8\u05DF, \u05E2\u05DD \u05D4\u05E2\u05DE\u05E7 \u05DE\u05EA\u05D7\u05EA\u05D9\u05DB\u05DD."
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["07:30", "Hotel pickup in Chiang Mai", "\u05D0\u05D9\u05E1\u05D5\u05E3 \u05DE\u05D4\u05DE\u05DC\u05D5\u05DF \u05D1\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9"],
       [
@@ -6530,8 +6725,8 @@ var WIRO_TOUR_STORIES = [
       ],
       [
         "13:00",
-        "Lunch at a Karen coffee farm",
-        "\u05D0\u05E8\u05D5\u05D7\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD \u05D1\u05D7\u05D5\u05D5\u05EA \u05E7\u05E4\u05D4 \u05E9\u05DC \u05D4\u05E7\u05D0\u05E8\u05DF"
+        "Lunch stop, arrangements confirmed in advance",
+        "\u05E2\u05E6\u05D9\u05E8\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD, \u05D1\u05EA\u05D9\u05D0\u05D5\u05DD \u05DE\u05E8\u05D0\u05E9"
       ],
       ["16:00", "Back at your hotel", "\u05D7\u05D6\u05E8\u05D4 \u05DC\u05DE\u05DC\u05D5\u05DF"]
     ]
@@ -6549,16 +6744,17 @@ var WIRO_TOUR_STORIES = [
       "An old mountain eco-village, forest tracks, local tea and coffee, and a panoramic viewpoint walk.",
       "\u05DB\u05E4\u05E8 \u05D4\u05E8\u05D9\u05DD \u05D0\u05E7\u05D5\u05DC\u05D5\u05D2\u05D9 \u05D5\u05EA\u05D9\u05E7, \u05D3\u05E8\u05DB\u05D9 \u05D9\u05E2\u05E8, \u05EA\u05D4 \u05D5\u05E7\u05E4\u05D4 \u05DE\u05E7\u05D5\u05DE\u05D9\u05D9\u05DD \u05D5\u05D4\u05DC\u05D9\u05DB\u05D4 \u05DC\u05EA\u05E6\u05E4\u05D9\u05EA \u05E4\u05E0\u05D5\u05E8\u05DE\u05D9\u05EA."
     ],
-    meal: [
-      "Kosher-friendly lunch by the stream, with coffee grown on the slope above.",
-      "\u05D0\u05E8\u05D5\u05D7\u05D4 \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05DB\u05E9\u05E8 \u05DC\u05D9\u05D3 \u05D4\u05E0\u05D7\u05DC, \u05E2\u05DD \u05E7\u05E4\u05D4 \u05E9\u05D2\u05D3\u05DC \u05D1\u05DE\u05D3\u05E8\u05D5\u05DF \u05DE\u05E2\u05DC\u05D9\u05DB\u05DD."
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["08:00", "Hotel pickup", "\u05D0\u05D9\u05E1\u05D5\u05E3 \u05DE\u05D4\u05DE\u05DC\u05D5\u05DF"],
       ["09:15", "Forest track up into the mountains", "\u05D3\u05E8\u05DA \u05D9\u05E2\u05E8 \u05D0\u05DC \u05EA\u05D5\u05DA \u05D4\u05D4\u05E8\u05D9\u05DD"],
       ["10:00", "Walk the village, then tea", "\u05E1\u05D9\u05D5\u05E8 \u05D1\u05DB\u05E4\u05E8, \u05D5\u05D0\u05D6 \u05EA\u05D4"],
       ["11:30", "Viewpoint walk", "\u05D4\u05DC\u05D9\u05DB\u05D4 \u05DC\u05E0\u05E7\u05D5\u05D3\u05EA \u05D4\u05EA\u05E6\u05E4\u05D9\u05EA"],
-      ["12:30", "Lunch by the stream", "\u05D0\u05E8\u05D5\u05D7\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD \u05DC\u05D9\u05D3 \u05D4\u05E0\u05D7\u05DC"],
+      [
+        "12:30",
+        "Lunch stop, arrangements confirmed in advance",
+        "\u05E2\u05E6\u05D9\u05E8\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD, \u05D1\u05EA\u05D9\u05D0\u05D5\u05DD \u05DE\u05E8\u05D0\u05E9"
+      ],
       ["14:30", "Back in Chiang Mai", "\u05D7\u05D6\u05E8\u05D4 \u05DC\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9"]
     ]
   },
@@ -6570,28 +6766,29 @@ var WIRO_TOUR_STORIES = [
     places: ["sticky"],
     shortName: ["Sticky Waterfalls", "\u05D4\u05DE\u05E4\u05DC\u05D9\u05DD \u05D4\u05D3\u05D1\u05D9\u05E7\u05D9\u05DD"],
     tag: ["Maerim & Bua Tong", "\u05DE\u05D0\u05D4 \u05E8\u05D9\u05DD \u05D5\u05D1\u05D5\u05D0\u05D4 \u05D8\u05D5\u05E0\u05D2"],
-    badge: ["Family Favorite", "\u05DE\u05D5\u05E2\u05D3\u05E3 \u05DC\u05DE\u05E9\u05E4\u05D7\u05D5\u05EA"],
+    badge: ["Waterfall Adventure", "\u05D4\u05E8\u05E4\u05EA\u05E7\u05D4 \u05D1\u05DE\u05E4\u05DC\u05D9\u05DD"],
     desc: [
-      "Climb UP a waterfall barefoot, walk a canopy walkway, and explore the quieter upper tiers.",
-      "\u05D8\u05E4\u05E1\u05D5 \u05DC\u05DE\u05E2\u05DC\u05D4 \u05E2\u05DC \u05DE\u05E4\u05DC \u05D9\u05D7\u05E4\u05D9\u05DD, \u05D4\u05DC\u05DB\u05D5 \u05E2\u05DC \u05D2\u05E9\u05E8 \u05E6\u05DE\u05E8\u05D5\u05EA \u05D5\u05D2\u05DC\u05D5 \u05D0\u05EA \u05D4\u05E7\u05D5\u05DE\u05D5\u05EA \u05D4\u05E2\u05DC\u05D9\u05D5\u05E0\u05D5\u05EA \u05D5\u05D4\u05E9\u05E7\u05D8\u05D5\u05EA \u05E9\u05DC \u05D4\u05DE\u05E4\u05DC."
+      "Bua Tong waterfalls, climbing and a canopy walkway, with activities agreed for your group.",
+      "\u05DE\u05E4\u05DC\u05D9 \u05D1\u05D5\u05D0\u05D4 \u05D8\u05D5\u05E0\u05D2, \u05D8\u05D9\u05E4\u05D5\u05E1 \u05D5\u05D2\u05E9\u05E8 \u05E6\u05DE\u05E8\u05D5\u05EA, \u05E2\u05DD \u05E4\u05E2\u05D9\u05DC\u05D5\u05D9\u05D5\u05EA \u05D1\u05EA\u05D9\u05D0\u05D5\u05DD \u05DC\u05E7\u05D1\u05D5\u05E6\u05D4 \u05E9\u05DC\u05DB\u05DD."
     ],
-    meal: [
-      "Kosher-friendly lunch in the shade between the climb and the canopy walk.",
-      "\u05D0\u05E8\u05D5\u05D7\u05D4 \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05DB\u05E9\u05E8 \u05D1\u05E6\u05DC, \u05D1\u05D9\u05DF \u05D4\u05D8\u05D9\u05E4\u05D5\u05E1 \u05DC\u05D2\u05E9\u05E8 \u05D4\u05E6\u05DE\u05E8\u05D5\u05EA."
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["08:00", "Hotel pickup", "\u05D0\u05D9\u05E1\u05D5\u05E3 \u05DE\u05D4\u05DE\u05DC\u05D5\u05DF"],
       [
         "09:00",
-        "Bua Tong \u2014 climb the sticky limestone, barefoot",
-        "\u05D1\u05D5\u05D0\u05D4 \u05D8\u05D5\u05E0\u05D2 \u2014 \u05D8\u05D9\u05E4\u05D5\u05E1 \u05D9\u05D7\u05E4\u05D9\u05DD \u05E2\u05DC \u05D0\u05D1\u05DF \u05D4\u05D2\u05D9\u05E8 \u05D4\u05D3\u05D1\u05D9\u05E7\u05D4"
+        "Bua Tong waterfall; discuss climbing with your guide",
+        "\u05DE\u05E4\u05DC\u05D9 \u05D1\u05D5\u05D0\u05D4 \u05D8\u05D5\u05E0\u05D2; \u05EA\u05D0\u05DE\u05D5 \u05D0\u05EA \u05D4\u05D8\u05D9\u05E4\u05D5\u05E1 \u05E2\u05DD \u05D4\u05DE\u05D3\u05E8\u05D9\u05DA"
       ],
       [
         "11:00",
-        "Upper tiers most visitors never reach",
-        "\u05D4\u05E7\u05D5\u05DE\u05D5\u05EA \u05D4\u05E2\u05DC\u05D9\u05D5\u05E0\u05D5\u05EA \u05E9\u05E8\u05D5\u05D1 \u05D4\u05DE\u05D1\u05E7\u05E8\u05D9\u05DD \u05DC\u05D0 \u05DE\u05D2\u05D9\u05E2\u05D9\u05DD \u05D0\u05DC\u05D9\u05D4\u05DF"
+        "Waterfall exploration, subject to access",
+        "\u05D1\u05D9\u05E7\u05D5\u05E8 \u05D1\u05DE\u05E4\u05DC\u05D9\u05DD, \u05D1\u05D4\u05EA\u05D0\u05DD \u05DC\u05EA\u05E0\u05D0\u05D9 \u05D4\u05D2\u05D9\u05E9\u05D4"
       ],
-      ["12:30", "Lunch in the shade", "\u05D0\u05E8\u05D5\u05D7\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD \u05D1\u05E6\u05DC"],
+      [
+        "12:30",
+        "Lunch stop, arrangements confirmed in advance",
+        "\u05E2\u05E6\u05D9\u05E8\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD, \u05D1\u05EA\u05D9\u05D0\u05D5\u05DD \u05DE\u05E8\u05D0\u05E9"
+      ],
       ["14:00", "Canopy walkway", "\u05D2\u05E9\u05E8 \u05D4\u05E6\u05DE\u05E8\u05D5\u05EA"],
       ["16:00", "Back at your hotel", "\u05D7\u05D6\u05E8\u05D4 \u05DC\u05DE\u05DC\u05D5\u05DF"]
     ]
@@ -6606,23 +6803,20 @@ var WIRO_TOUR_STORIES = [
     tag: ["Beyond the Temple", "\u05DE\u05E2\u05D1\u05E8 \u05DC\u05DE\u05E7\u05D3\u05E9"],
     badge: ["Temple & Trails", "\u05DE\u05E7\u05D3\u05E9 \u05D5\u05E9\u05D1\u05D9\u05DC\u05D9\u05DD"],
     desc: [
-      "The Monk's Trail, then onward where most tours turn back \u2014 a Hmong village, a coffee farm, a quiet waterfall.",
-      "\u05E9\u05D1\u05D9\u05DC \u05D4\u05E0\u05D6\u05D9\u05E8\u05D9\u05DD, \u05D5\u05D0\u05D6 \u05D4\u05DE\u05E9\u05DA \u05DC\u05D0\u05DF \u05E9\u05E8\u05D5\u05D1 \u05D4\u05D8\u05D9\u05D5\u05DC\u05D9\u05DD \u05D7\u05D5\u05D6\u05E8\u05D9\u05DD \u2014 \u05DB\u05E4\u05E8 \u05D4\u05DE\u05D5\u05E0\u05D2, \u05D7\u05D5\u05D5\u05EA \u05E7\u05E4\u05D4 \u05D5\u05DE\u05E4\u05DC \u05E9\u05E7\u05D8."
+      "The temple area, forest trails, a Hmong village and coffee stops, planned around your group.",
+      "\u05D0\u05D6\u05D5\u05E8 \u05D4\u05DE\u05E7\u05D3\u05E9, \u05E9\u05D1\u05D9\u05DC\u05D9 \u05D9\u05E2\u05E8, \u05DB\u05E4\u05E8 \u05D4\u05DE\u05D5\u05E0\u05D2 \u05D5\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05E7\u05E4\u05D4, \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05DC\u05E7\u05D1\u05D5\u05E6\u05D4 \u05E9\u05DC\u05DB\u05DD."
     ],
-    meal: [
-      "Kosher-friendly lunch at a coffee farm on the far side of the mountain.",
-      "\u05D0\u05E8\u05D5\u05D7\u05D4 \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05DB\u05E9\u05E8 \u05D1\u05D7\u05D5\u05D5\u05EA \u05E7\u05E4\u05D4 \u05D1\u05E6\u05D3 \u05D4\u05E9\u05E0\u05D9 \u05E9\u05DC \u05D4\u05D4\u05E8."
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["07:30", "Hotel pickup", "\u05D0\u05D9\u05E1\u05D5\u05E3 \u05DE\u05D4\u05DE\u05DC\u05D5\u05DF"],
       ["08:00", "Monk's Trail up to Wat Pha Lat", "\u05E9\u05D1\u05D9\u05DC \u05D4\u05E0\u05D6\u05D9\u05E8\u05D9\u05DD \u05D0\u05DC \u05D5\u05D0\u05D8 \u05E4\u05D4 \u05DC\u05D0\u05D8"],
-      [
-        "10:00",
-        "Doi Suthep temple, before the crowds",
-        "\u05DE\u05E7\u05D3\u05E9 \u05D3\u05D5\u05D9 \u05E1\u05D5\u05D8\u05E4, \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05DE\u05D5\u05E0\u05D9\u05DD"
-      ],
+      ["10:00", "Doi Suthep temple", "\u05DE\u05E7\u05D3\u05E9 \u05D3\u05D5\u05D9 \u05E1\u05D5\u05D8\u05E4"],
       ["11:30", "Hmong village on the far side", "\u05DB\u05E4\u05E8 \u05D4\u05DE\u05D5\u05E0\u05D2 \u05D1\u05E6\u05D3 \u05D4\u05E9\u05E0\u05D9 \u05E9\u05DC \u05D4\u05D4\u05E8"],
-      ["12:30", "Lunch at a coffee farm", "\u05D0\u05E8\u05D5\u05D7\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD \u05D1\u05D7\u05D5\u05D5\u05EA \u05E7\u05E4\u05D4"],
+      [
+        "12:30",
+        "Lunch stop, arrangements confirmed in advance",
+        "\u05E2\u05E6\u05D9\u05E8\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD, \u05D1\u05EA\u05D9\u05D0\u05D5\u05DD \u05DE\u05E8\u05D0\u05E9"
+      ],
       ["15:00", "Back in Chiang Mai", "\u05D7\u05D6\u05E8\u05D4 \u05DC\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9"]
     ]
   },
@@ -6639,23 +6833,24 @@ var WIRO_TOUR_STORIES = [
       "Real 4x4 off-road through jungle, Pha Chor canyon, river scenery and optional activities by request.",
       "\u05E9\u05D8\u05D7 \u05D0\u05DE\u05D9\u05EA\u05D9 \u05D1\u05E8\u05DB\u05D1 4x4 \u05D3\u05E8\u05DA \u05D2'\u05D5\u05E0\u05D2\u05DC, \u05E7\u05E0\u05D9\u05D5\u05DF \u05E4\u05D4-\u05E6'\u05D5\u05E8, \u05E0\u05D5\u05E4\u05D9 \u05E0\u05D4\u05E8 \u05D5\u05E4\u05E2\u05D9\u05DC\u05D5\u05D9\u05D5\u05EA \u05E0\u05D5\u05E1\u05E4\u05D5\u05EA \u05DC\u05E4\u05D9 \u05D1\u05E7\u05E9\u05D4."
     ],
-    meal: [
-      "Kosher-friendly lunch on the riverbank, planned before your day.",
-      "\u05D0\u05E8\u05D5\u05D7\u05D4 \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05DB\u05E9\u05E8 \u05E2\u05DC \u05D2\u05D3\u05EA \u05D4\u05E0\u05D4\u05E8, \u05DE\u05EA\u05D5\u05D0\u05DE\u05EA \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D9\u05D5\u05DD."
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["07:30", "Hotel pickup", "\u05D0\u05D9\u05E1\u05D5\u05E3 \u05DE\u05D4\u05DE\u05DC\u05D5\u05DF"],
       [
         "09:00",
-        "Proper off-road: jungle tracks, river crossings",
+        "Jungle tracks, subject to current access",
         "\u05E9\u05D8\u05D7 \u05D0\u05DE\u05D9\u05EA\u05D9: \u05D3\u05E8\u05DB\u05D9 \u05D2'\u05D5\u05E0\u05D2\u05DC \u05D5\u05D7\u05E6\u05D9\u05D9\u05EA \u05E0\u05D4\u05E8\u05D5\u05EA"
       ],
       [
         "10:30",
-        "Elephant sanctuary visit (optional, no riding)",
-        "\u05D1\u05D9\u05E7\u05D5\u05E8 \u05D1\u05DE\u05E7\u05DC\u05D8 \u05E4\u05D9\u05DC\u05D9\u05DD (\u05DC\u05D1\u05D7\u05D9\u05E8\u05D4, \u05D1\u05DC\u05D9 \u05E8\u05DB\u05D9\u05D1\u05D4)"
+        "Optional activity, operator and terms to confirm",
+        "\u05E4\u05E2\u05D9\u05DC\u05D5\u05EA \u05DC\u05D1\u05D7\u05D9\u05E8\u05D4, \u05D4\u05DE\u05E4\u05E2\u05D9\u05DC \u05D5\u05D4\u05EA\u05E0\u05D0\u05D9\u05DD \u05DC\u05EA\u05D9\u05D0\u05D5\u05DD"
       ],
-      ["12:30", "Lunch on the riverbank", "\u05D0\u05E8\u05D5\u05D7\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD \u05E2\u05DC \u05D2\u05D3\u05EA \u05D4\u05E0\u05D4\u05E8"],
+      [
+        "12:30",
+        "Lunch stop, arrangements confirmed in advance",
+        "\u05E2\u05E6\u05D9\u05E8\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD, \u05D1\u05EA\u05D9\u05D0\u05D5\u05DD \u05DE\u05E8\u05D0\u05E9"
+      ],
       ["13:30", "River time on the Mae Wang", "\u05D6\u05DE\u05DF \u05E2\u05DC \u05D4\u05E0\u05D4\u05E8 \u05D1\u05DE\u05D0\u05D4 \u05D5\u05D5\u05D0\u05E0\u05D2"],
       ["15:00", "Pha Chor canyon walls", "\u05E7\u05D9\u05E8\u05D5\u05EA \u05E7\u05E0\u05D9\u05D5\u05DF \u05E4\u05D4 \u05E6'\u05D5\u05E8"],
       ["17:00", "Back at your hotel", "\u05D7\u05D6\u05E8\u05D4 \u05DC\u05DE\u05DC\u05D5\u05DF"]
@@ -6674,10 +6869,7 @@ var WIRO_TOUR_STORIES = [
       "A mountain loop of viewpoints, rural villages, a hilltop farm and market stops.",
       "\u05DC\u05D5\u05DC\u05D0\u05EA \u05D4\u05E8\u05D9\u05DD \u05E9\u05DC \u05EA\u05E6\u05E4\u05D9\u05D5\u05EA, \u05DB\u05E4\u05E8\u05D9\u05DD \u05DB\u05E4\u05E8\u05D9\u05D9\u05DD, \u05D7\u05D5\u05D5\u05D4 \u05E2\u05DC \u05E4\u05E1\u05D2\u05D4 \u05D5\u05E2\u05E6\u05D9\u05E8\u05D5\u05EA \u05D1\u05E9\u05D5\u05D5\u05E7\u05D9\u05DD."
     ],
-    meal: [
-      "Kosher-friendly lunch at a hilltop farm, often above the clouds.",
-      "\u05D0\u05E8\u05D5\u05D7\u05D4 \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05DB\u05E9\u05E8 \u05D1\u05D7\u05D5\u05D5\u05D4 \u05E2\u05DC \u05E4\u05E1\u05D2\u05EA \u05D4\u05E8, \u05DC\u05E2\u05D9\u05EA\u05D9\u05DD \u05DE\u05E2\u05DC \u05D4\u05E2\u05E0\u05E0\u05D9\u05DD."
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["08:00", "Hotel pickup", "\u05D0\u05D9\u05E1\u05D5\u05E3 \u05DE\u05D4\u05DE\u05DC\u05D5\u05DF"],
       [
@@ -6686,7 +6878,11 @@ var WIRO_TOUR_STORIES = [
         "\u05E2\u05D5\u05DC\u05D9\u05DD \u05DC\u05DC\u05D5\u05DC\u05D0\u05D4 \u2014 \u05EA\u05E6\u05E4\u05D9\u05D5\u05EA \u05E8\u05D0\u05E9\u05D5\u05E0\u05D5\u05EA"
       ],
       ["10:30", "Village and temple stop", "\u05E2\u05E6\u05D9\u05E8\u05D4 \u05D1\u05DB\u05E4\u05E8 \u05D5\u05D1\u05DE\u05E7\u05D3\u05E9"],
-      ["12:00", "Lunch at a hilltop farm", "\u05D0\u05E8\u05D5\u05D7\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD \u05D1\u05D7\u05D5\u05D5\u05D4 \u05E2\u05DC \u05E4\u05E1\u05D2\u05EA \u05D4\u05E8"],
+      [
+        "12:00",
+        "Lunch stop, arrangements confirmed in advance",
+        "\u05E2\u05E6\u05D9\u05E8\u05EA \u05E6\u05D4\u05E8\u05D9\u05D9\u05DD, \u05D1\u05EA\u05D9\u05D0\u05D5\u05DD \u05DE\u05E8\u05D0\u05E9"
+      ],
       ["14:00", "Hmong village and market", "\u05DB\u05E4\u05E8 \u05D4\u05DE\u05D5\u05E0\u05D2 \u05D5\u05E9\u05D5\u05E7"],
       ["16:30", "Lakeside stop, then home", "\u05E2\u05E6\u05D9\u05E8\u05D4 \u05E2\u05DC \u05E9\u05E4\u05EA \u05D4\u05D0\u05D2\u05DD, \u05D5\u05D0\u05D6 \u05D4\u05D1\u05D9\u05EA\u05D4"]
     ]
@@ -6940,13 +7136,15 @@ function generateSitemap(tours2, blogs, packages, siteUrl) {
     })).sort((a, b) => a.path.localeCompare(b.path)),
     ...blogs.filter((b) => isCanonicalBlogSlug(b.slug)).map((b) => ({
       path: `/blog/${b.slug}`,
-      lastmod: formatDate(b.publishedAt),
+      lastmod: formatDate(
+        getReviewedBlogPost(b.slug)?.reviewedAt || b.updatedAt || b.publishedAt
+      ),
       changefreq: "monthly",
       priority: "0.6"
     })).sort((a, b) => a.path.localeCompare(b.path)),
     ...FALLBACK_BLOG_POSTS.map((post) => ({
       path: `/blog/${post.slug}`,
-      lastmod: formatDate(post.publishedAt),
+      lastmod: formatDate(post.updatedAt || post.publishedAt),
       changefreq: "monthly",
       priority: "0.6"
     }))
@@ -15050,6 +15248,86 @@ function productionSecurityMiddleware() {
   return helmet(productionHelmetOptions);
 }
 
+// shared/rentalContent.ts
+var RENTAL_META = {
+  title: "Car Rental Chiang Mai \u2014 Self-Drive Cars & 4x4",
+  description: "Ask WIRO about car rental in Chiang Mai with Hebrew or English planning. Confirm vehicle availability, insurance, deposit, mileage and pickup terms before booking."
+};
+var RENTAL_CONTENT = {
+  intro: {
+    en: "Planning to drive around Northern Thailand? Ask WIRO about a car or 4x4 rental for your dates, with Hebrew or English help planning your inquiry.",
+    he: "\u05DE\u05EA\u05DB\u05E0\u05E0\u05D9\u05DD \u05DC\u05E0\u05D4\u05D5\u05D2 \u05D1\u05E6\u05E4\u05D5\u05DF \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3? \u05E9\u05D0\u05DC\u05D5 \u05D0\u05EA WIRO \u05E2\u05DC \u05D4\u05E9\u05DB\u05E8\u05EA \u05E8\u05DB\u05D1 \u05D0\u05D5 4x4 \u05DC\u05EA\u05D0\u05E8\u05D9\u05DB\u05D9\u05DD \u05E9\u05DC\u05DB\u05DD, \u05E2\u05DD \u05E2\u05D6\u05E8\u05D4 \u05D1\u05E2\u05D1\u05E8\u05D9\u05EA \u05D0\u05D5 \u05D1\u05D0\u05E0\u05D2\u05DC\u05D9\u05EA \u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05D4\u05E4\u05E0\u05D9\u05D9\u05D4."
+  },
+  confirmation: {
+    en: "Vehicle preferences are a starting point for your inquiry, not confirmed stock. Request a written quote identifying the rental provider, vehicle, total price and terms before booking.",
+    he: "\u05D4\u05E2\u05D3\u05E4\u05D5\u05EA \u05D4\u05E8\u05DB\u05D1 \u05D4\u05DF \u05E0\u05E7\u05D5\u05D3\u05EA \u05E4\u05EA\u05D9\u05D7\u05D4 \u05DC\u05E4\u05E0\u05D9\u05D9\u05D4 \u05D5\u05D0\u05D9\u05E0\u05DF \u05D0\u05D9\u05E9\u05D5\u05E8 \u05DE\u05DC\u05D0\u05D9. \u05D1\u05E7\u05E9\u05D5 \u05D4\u05E6\u05E2\u05D4 \u05DB\u05EA\u05D5\u05D1\u05D4 \u05E2\u05DD \u05E9\u05DD \u05D7\u05D1\u05E8\u05EA \u05D4\u05D4\u05E9\u05DB\u05E8\u05D4, \u05D4\u05E8\u05DB\u05D1, \u05D4\u05DE\u05D7\u05D9\u05E8 \u05D4\u05DB\u05D5\u05DC\u05DC \u05D5\u05D4\u05EA\u05E0\u05D0\u05D9\u05DD \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4."
+  },
+  questions: [
+    {
+      title: ["Insurance and excess", "\u05D1\u05D9\u05D8\u05D5\u05D7 \u05D5\u05D4\u05E9\u05EA\u05EA\u05E4\u05D5\u05EA \u05E2\u05E6\u05DE\u05D9\u05EA"],
+      desc: [
+        "Ask which insurance is included, what is excluded and the excess payable after damage or theft.",
+        "\u05E9\u05D0\u05DC\u05D5 \u05D0\u05D9\u05D6\u05D4 \u05D1\u05D9\u05D8\u05D5\u05D7 \u05DB\u05DC\u05D5\u05DC, \u05DE\u05D4 \u05DE\u05D5\u05D7\u05E8\u05D2 \u05D5\u05DE\u05D4 \u05D4\u05D4\u05E9\u05EA\u05EA\u05E4\u05D5\u05EA \u05D4\u05E2\u05E6\u05DE\u05D9\u05EA \u05D1\u05DE\u05E7\u05E8\u05D4 \u05E0\u05D6\u05E7 \u05D0\u05D5 \u05D2\u05E0\u05D9\u05D1\u05D4."
+      ]
+    },
+    {
+      title: ["Deposit and payment", "\u05E4\u05D9\u05E7\u05D3\u05D5\u05DF \u05D5\u05EA\u05E9\u05DC\u05D5\u05DD"],
+      desc: [
+        "Confirm the deposit, accepted payment methods, refund conditions and any prepayment before agreeing.",
+        "\u05D0\u05E9\u05E8\u05D5 \u05D0\u05EA \u05D4\u05E4\u05D9\u05E7\u05D3\u05D5\u05DF, \u05D0\u05DE\u05E6\u05E2\u05D9 \u05D4\u05EA\u05E9\u05DC\u05D5\u05DD, \u05EA\u05E0\u05D0\u05D9 \u05D4\u05D4\u05D7\u05D6\u05E8 \u05D5\u05DB\u05DC \u05EA\u05E9\u05DC\u05D5\u05DD \u05DE\u05E8\u05D0\u05E9 \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05E1\u05DB\u05DE\u05D4."
+      ]
+    },
+    {
+      title: ["Mileage and permitted routes", "\u05E7\u05D9\u05DC\u05D5\u05DE\u05D8\u05E8\u05D9\u05DD \u05D5\u05DE\u05E1\u05DC\u05D5\u05DC\u05D9\u05DD \u05DE\u05D5\u05EA\u05E8\u05D9\u05DD"],
+      desc: [
+        "Confirm mileage limits and where the vehicle may be driven. A 4x4 label does not confirm permission for off-road use.",
+        "\u05D0\u05E9\u05E8\u05D5 \u05DE\u05D2\u05D1\u05DC\u05EA \u05E7\u05D9\u05DC\u05D5\u05DE\u05D8\u05E8\u05D9\u05DD \u05D5\u05D4\u05D9\u05DB\u05DF \u05DE\u05D5\u05EA\u05E8 \u05DC\u05E0\u05E1\u05D5\u05E2. \u05D4\u05DB\u05D9\u05EA\u05D5\u05D1 4x4 \u05D0\u05D9\u05E0\u05D5 \u05D0\u05D9\u05E9\u05D5\u05E8 \u05DC\u05E0\u05D4\u05D9\u05D2\u05EA \u05E9\u05D8\u05D7."
+      ]
+    },
+    {
+      title: ["Pickup and return", "\u05D0\u05D9\u05E1\u05D5\u05E3 \u05D5\u05D4\u05D7\u05D6\u05E8\u05D4"],
+      desc: [
+        "Share your hotel or airport plans and confirm pickup, return times and any delivery charges.",
+        "\u05E9\u05EA\u05E4\u05D5 \u05E4\u05E8\u05D8\u05D9 \u05DE\u05DC\u05D5\u05DF \u05D0\u05D5 \u05E9\u05D3\u05D4 \u05EA\u05E2\u05D5\u05E4\u05D4 \u05D5\u05D0\u05E9\u05E8\u05D5 \u05E0\u05E7\u05D5\u05D3\u05D5\u05EA \u05D5\u05E9\u05E2\u05D5\u05EA \u05D0\u05D9\u05E1\u05D5\u05E3 \u05D5\u05D4\u05D7\u05D6\u05E8\u05D4 \u05D5\u05DB\u05DC \u05E2\u05DC\u05D5\u05EA \u05DE\u05E1\u05D9\u05E8\u05D4."
+      ]
+    },
+    {
+      title: ["Driver and vehicle requirements", "\u05D3\u05E8\u05D9\u05E9\u05D5\u05EA \u05E0\u05D4\u05D2 \u05D5\u05E8\u05DB\u05D1"],
+      desc: [
+        "Ask the provider which driving documents, age conditions, transmission and seating options apply to your dates.",
+        "\u05E9\u05D0\u05DC\u05D5 \u05D0\u05EA \u05D7\u05D1\u05E8\u05EA \u05D4\u05D4\u05E9\u05DB\u05E8\u05D4 \u05D0\u05D9\u05DC\u05D5 \u05DE\u05E1\u05DE\u05DB\u05D9 \u05E0\u05D4\u05D9\u05D2\u05D4, \u05EA\u05E0\u05D0\u05D9 \u05D2\u05D9\u05DC, \u05EA\u05D9\u05D1\u05EA \u05D4\u05D9\u05DC\u05D5\u05DB\u05D9\u05DD \u05D5\u05D0\u05E4\u05E9\u05E8\u05D5\u05D9\u05D5\u05EA \u05D9\u05E9\u05D9\u05D1\u05D4 \u05D7\u05DC\u05D9\u05DD \u05D1\u05EA\u05D0\u05E8\u05D9\u05DB\u05D9\u05DD \u05E9\u05DC\u05DB\u05DD."
+      ]
+    },
+    {
+      title: ["Condition and equipment", "\u05DE\u05E6\u05D1 \u05D4\u05E8\u05DB\u05D1 \u05D5\u05E6\u05D9\u05D5\u05D3"],
+      desc: [
+        "Confirm the specific vehicle and equipment, inspect its condition at pickup and record any existing damage with the provider.",
+        "\u05D0\u05E9\u05E8\u05D5 \u05D0\u05EA \u05D4\u05E8\u05DB\u05D1 \u05D5\u05D4\u05E6\u05D9\u05D5\u05D3 \u05D4\u05E1\u05E4\u05E6\u05D9\u05E4\u05D9\u05D9\u05DD, \u05D1\u05D3\u05E7\u05D5 \u05D0\u05EA \u05DE\u05E6\u05D1\u05D5 \u05D1\u05D0\u05D9\u05E1\u05D5\u05E3 \u05D5\u05EA\u05E2\u05D3\u05D5 \u05E2\u05DD \u05D7\u05D1\u05E8\u05EA \u05D4\u05D4\u05E9\u05DB\u05E8\u05D4 \u05E0\u05D6\u05E7 \u05E7\u05D9\u05D9\u05DD."
+      ]
+    }
+  ]
+};
+
+// shared/homeContent.ts
+var HOME_META = {
+  title: "Private Chiang Mai 4x4 Tours | WIRO 4x4",
+  description: "Plan a private 4x4 tour from Chiang Mai with WIRO. Explore Northern Thailand with Hebrew or English planning and kosher-friendly meal options to confirm."
+};
+var HOME_HERO = {
+  en: {
+    title: "Private 4x4 tours",
+    emphasis: "from Chiang Mai.",
+    intro: "Explore Northern Thailand by Jeep with a route, pickup and pace planned around your group.",
+    planning: "Send your dates, group size and pickup area, plus any kosher, Shabbat or Hebrew-guide needs. Confirm availability and arrangements before booking."
+  },
+  he: {
+    title: "\u05D8\u05D9\u05D5\u05DC\u05D9 \u05D2\u05F3\u05D9\u05E4\u05D9\u05DD \u05E4\u05E8\u05D8\u05D9\u05D9\u05DD",
+    emphasis: "\u05DE\u05E6\u05F3\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9.",
+    intro: "\u05D2\u05DC\u05D5 \u05D0\u05EA \u05E6\u05E4\u05D5\u05DF \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3 \u05D1\u05D2\u05F3\u05D9\u05E4, \u05E2\u05DD \u05DE\u05E1\u05DC\u05D5\u05DC, \u05D0\u05D9\u05E1\u05D5\u05E3 \u05D5\u05E7\u05E6\u05D1 \u05E9\u05DE\u05EA\u05D5\u05DB\u05E0\u05E0\u05D9\u05DD \u05E1\u05D1\u05D9\u05D1 \u05D4\u05E7\u05D1\u05D5\u05E6\u05D4 \u05E9\u05DC\u05DB\u05DD.",
+    planning: "\u05E9\u05DC\u05D7\u05D5 \u05EA\u05D0\u05E8\u05D9\u05DB\u05D9\u05DD, \u05DE\u05E1\u05E4\u05E8 \u05DE\u05D8\u05D9\u05D9\u05DC\u05D9\u05DD \u05D5\u05D0\u05D6\u05D5\u05E8 \u05D0\u05D9\u05E1\u05D5\u05E3, \u05D5\u05E6\u05D9\u05D9\u05E0\u05D5 \u05E6\u05E8\u05DB\u05D9 \u05DB\u05E9\u05E8\u05D5\u05EA, \u05E9\u05D1\u05EA \u05D0\u05D5 \u05DE\u05D3\u05E8\u05D9\u05DA \u05D3\u05D5\u05D1\u05E8 \u05E2\u05D1\u05E8\u05D9\u05EA. \u05D0\u05E9\u05E8\u05D5 \u05D6\u05DE\u05D9\u05E0\u05D5\u05EA \u05D5\u05E1\u05D9\u05D3\u05D5\u05E8\u05D9\u05DD \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4."
+  }
+};
+
 // server/seoMiddleware.ts
 import fs3 from "node:fs";
 import path from "node:path";
@@ -15785,169 +16063,11 @@ For a custom route, [contact WIRO 4x4](/contact) and ask which Chiang Mai tour f
 function getHardcodedPosts(t2) {
   return {
     "kosher-dining-guide": {
-      title: t2(
-        "Kosher Dining Guide for Northern Thailand",
-        "\u05D0\u05D9\u05DA \u05E9\u05D5\u05DE\u05E8\u05D9\u05DD \u05DB\u05E9\u05E8\u05D5\u05EA \u05D1\u05E6\u05E4\u05D5\u05DF \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3 -- \u05D4\u05DE\u05D3\u05E8\u05D9\u05DA \u05D4\u05DE\u05DC\u05D0"
-      ),
+      title: t2(KOSHER_DINING_GUIDE.title, KOSHER_DINING_GUIDE.titleHe),
       date: t2("December 7, 2024", "7 \u05D3\u05E6\u05DE\u05D1\u05E8 2024"),
-      readTime: t2("8 min read", "8 \u05D3\u05E7\u05D5\u05EA \u05E7\u05E8\u05D9\u05D0\u05D4"),
+      readTime: t2("4 min read", "4 \u05D3\u05E7\u05D5\u05EA \u05E7\u05E8\u05D9\u05D0\u05D4"),
       image: "/images/optimized/village_hamlet_rice_fields.jpg",
-      content: t2(
-        `# Finding Kosher Food in Chiang Mai
-
-Traveling to Northern Thailand while maintaining kashrut doesn't have to be challenging. Here's your comprehensive guide to kosher dining options in Chiang Mai and surrounding areas.
-
-## Chabad House Chiang Mai
-
-The Chabad House is your primary resource for kosher meals in Chiang Mai. Located in the heart of the city, they offer:
-
-- **Shabbat Meals**: Weekly Shabbat dinners with the community
-- **Holiday Services**: Special meals during Jewish holidays
-- **Meal Packages**: Pre-ordered kosher meals for tours and excursions
-- **Grocery Items**: Limited selection of kosher packaged foods
-
-**Important**: Always call ahead to confirm availability and make reservations.
-
-## WIRO 4x4 Kosher Meal Service
-
-All our tours include kosher meal options:
-
-- **Packed Lunches**: Fresh salads, fruits, nuts, and kosher-certified snacks
-- **Restaurant Coordination**: We work with select restaurants that can prepare kosher-style meals under supervision
-- **Vegetarian Options**: Strictly vegetarian meals prepared with kosher guidelines
-- **Special Requests**: Notify us of any dietary restrictions or preferences
-
-## Self-Catering Options
-
-### Supermarkets with Kosher-Friendly Items
-
-1. **Rimping Supermarket**: Large selection of fruits, vegetables, and packaged goods
-2. **Tops Market**: International section with some kosher-certified products
-3. **Makro**: Bulk items and fresh produce
-
-### What to Look For
-
-- Fresh fruits and vegetables (always kosher)
-- Packaged items with kosher certification symbols
-- Plain rice, quinoa, and grains
-- Canned vegetables and legumes (check ingredients)
-- Nuts and dried fruits (unsalted, unflavored)
-
-## Dining Out: Vegetarian Restaurants
-
-While not kosher-certified, these vegetarian restaurants offer meals that align with kosher dietary laws:
-
-1. **Pun Pun Organic Restaurant**: Organic vegetarian Thai cuisine
-2. **Goodsouls Kitchen**: Healthy vegetarian and vegan options
-3. **Anchan Vegetarian Restaurant**: Traditional Thai vegetarian dishes
-
-**Note**: Always inform staff about your dietary requirements and ask about ingredients.
-
-## Travel Tips
-
-### Before Your Trip
-
-- Contact Chabad House Chiang Mai in advance
-- Pack kosher snacks from home (energy bars, nuts, dried fruit)
-- Bring disposable utensils and plates
-- Download kosher certification apps
-
-### During Your Tour
-
-- Communicate dietary needs clearly to your guide
-- Carry emergency kosher snacks
-- Stay hydrated with bottled water
-- Be flexible and patient
-
-## Emergency Contacts
-
-- **Chabad Chiang Mai**: [Contact via WhatsApp]
-- **WIRO 4x4 Kosher Coordinator**: +66 81 640 1397
-- **Bangkok Kosher Restaurants**: For longer trips
-
-## Conclusion
-
-With proper planning and the right resources, maintaining kashrut in Northern Thailand is entirely manageable. WIRO 4x4 is committed to ensuring all our guests can enjoy their adventure while observing their dietary requirements.
-
-**Questions?** Contact us on WhatsApp for personalized kosher meal planning for your tour.`,
-        `# \u05D0\u05D9\u05DA \u05E9\u05D5\u05DE\u05E8\u05D9\u05DD \u05E2\u05DC \u05DB\u05E9\u05E8\u05D5\u05EA \u05D1\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9 -- \u05D4\u05DE\u05D3\u05E8\u05D9\u05DA \u05D4\u05DE\u05DC\u05D0
-
-\u05D8\u05E1\u05D9\u05DD \u05DC\u05E6\u05E4\u05D5\u05DF \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3 \u05D5\u05E8\u05D5\u05E6\u05D9\u05DD \u05DC\u05E9\u05DE\u05D5\u05E8 \u05DB\u05E9\u05E8\u05D5\u05EA? \u05D0\u05DC \u05EA\u05D9\u05DC\u05D7\u05E6\u05D5. \u05E2\u05DD \u05E7\u05E6\u05EA \u05EA\u05DB\u05E0\u05D5\u05DF \u05DE\u05E8\u05D0\u05E9, \u05D0\u05E4\u05E9\u05E8 \u05DC\u05D0\u05DB\u05D5\u05DC \u05DB\u05E9\u05E8 \u05D1\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9 \u05D1\u05DC\u05D9 \u05E9\u05D5\u05DD \u05D1\u05E2\u05D9\u05D4. \u05D4\u05E0\u05D4 \u05DB\u05DC \u05DE\u05D4 \u05E9\u05E6\u05E8\u05D9\u05DA \u05DC\u05D3\u05E2\u05EA.
-
-## \u05D1\u05D9\u05EA \u05D7\u05D1"\u05D3 \u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9 -- \u05D4\u05D1\u05D9\u05EA \u05E9\u05DC \u05D4\u05D9\u05E9\u05E8\u05D0\u05DC\u05D9\u05DD
-
-\u05DE\u05D9 \u05E9\u05D4\u05D9\u05D4 \u05E4\u05E2\u05DD \u05D1\u05EA\u05D0\u05D9\u05DC\u05E0\u05D3 \u05D9\u05D5\u05D3\u05E2 \u05E9\u05D1\u05D9\u05EA \u05D7\u05D1"\u05D3 \u05D4\u05D5\u05D0 \u05D4\u05EA\u05D7\u05E0\u05D4 \u05D4\u05E8\u05D0\u05E9\u05D5\u05E0\u05D4. \u05D4\u05E1\u05E0\u05D9\u05E3 \u05D1\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9 \u05E0\u05DE\u05E6\u05D0 \u05D1\u05DE\u05E8\u05DB\u05D6 \u05D4\u05E2\u05D9\u05E8 \u05D5\u05DE\u05E6\u05D9\u05E2:
-
-- **\u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05E9\u05D1\u05EA**: \u05D0\u05E8\u05D5\u05D7\u05D4 \u05E9\u05D1\u05EA\u05D9\u05EA \u05E7\u05D4\u05D9\u05DC\u05EA\u05D9\u05EA \u05DB\u05DC \u05E9\u05D1\u05D5\u05E2 -- \u05D0\u05D5\u05D5\u05D9\u05E8\u05D4 \u05D9\u05E9\u05E8\u05D0\u05DC\u05D9\u05EA \u05DE\u05D5\u05D1\u05D8\u05D7\u05EA
-- **\u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05D7\u05D2\u05D9\u05DD**: \u05E1\u05D3\u05E8 \u05E4\u05E1\u05D7, \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05D7\u05D2 \u05DE\u05D9\u05D5\u05D7\u05D3\u05D5\u05EA \u05D5\u05D0\u05D9\u05E8\u05D5\u05E2\u05D9\u05DD \u05E7\u05D4\u05D9\u05DC\u05EA\u05D9\u05D9\u05DD
-- **\u05D7\u05D1\u05D9\u05DC\u05D5\u05EA \u05D0\u05D5\u05DB\u05DC \u05DC\u05D8\u05D9\u05D5\u05DC\u05D9\u05DD**: \u05D0\u05E4\u05E9\u05E8 \u05DC\u05D4\u05D6\u05DE\u05D9\u05DF \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA \u05D0\u05E8\u05D5\u05D6\u05D5\u05EA \u05DE\u05E8\u05D0\u05E9
-- **\u05DE\u05DB\u05D5\u05DC\u05EA \u05DB\u05E9\u05E8\u05D4**: \u05DE\u05D1\u05D7\u05E8 \u05D1\u05E1\u05D9\u05E1\u05D9 \u05E9\u05DC \u05DE\u05D5\u05E6\u05E8\u05D9\u05DD \u05D0\u05E8\u05D5\u05D6\u05D9\u05DD \u05E2\u05DD \u05D4\u05DB\u05E9\u05E8
-
-**\u05D8\u05D9\u05E4 \u05D7\u05E9\u05D5\u05D1**: \u05EA\u05DE\u05D9\u05D3 \u05EA\u05EA\u05D0\u05DE\u05D5 \u05DE\u05E8\u05D0\u05E9 -- \u05EA\u05EA\u05E7\u05E9\u05E8\u05D5 \u05D0\u05D5 \u05EA\u05E9\u05DC\u05D7\u05D5 \u05D4\u05D5\u05D3\u05E2\u05D4 \u05DC\u05E4\u05E0\u05D9 \u05E9\u05DE\u05D2\u05D9\u05E2\u05D9\u05DD, \u05D1\u05DE\u05D9\u05D5\u05D7\u05D3 \u05D1\u05E9\u05D1\u05EA\u05D5\u05EA \u05D5\u05D7\u05D2\u05D9\u05DD.
-
-## \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA \u05D1\u05D8\u05D9\u05D5\u05DC\u05D9\u05DD \u05E9\u05DC WIRO 4x4
-
-\u05DB\u05E9\u05D9\u05D5\u05E6\u05D0\u05D9\u05DD \u05DC\u05D8\u05D9\u05D5\u05DC \u05E9\u05D8\u05D7 \u05D0\u05D9\u05EA\u05E0\u05D5, \u05E0\u05D5\u05E9\u05D0 \u05D4\u05D0\u05D5\u05DB\u05DC \u05DE\u05E1\u05D5\u05D3\u05E8:
-
-- **\u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05D0\u05E8\u05D5\u05D6\u05D5\u05EA**: \u05E1\u05DC\u05D8\u05D9\u05DD, \u05E4\u05D9\u05E8\u05D5\u05EA \u05D8\u05E8\u05D9\u05D9\u05DD, \u05D0\u05D2\u05D5\u05D6\u05D9\u05DD \u05D5\u05D7\u05D8\u05D9\u05E4\u05D9\u05DD \u05DB\u05E9\u05E8\u05D9\u05DD -- \u05D4\u05DB\u05DC \u05DE\u05D5\u05DB\u05DF \u05D5\u05DE\u05D7\u05DB\u05D4
-- **\u05DE\u05E1\u05E2\u05D3\u05D5\u05EA \u05D1\u05E4\u05D9\u05E7\u05D5\u05D7**: \u05D9\u05E9 \u05DC\u05E0\u05D5 \u05E7\u05E9\u05E8\u05D9\u05DD \u05E2\u05DD \u05DE\u05E1\u05E2\u05D3\u05D5\u05EA \u05E9\u05DE\u05DB\u05D9\u05E0\u05D5\u05EA \u05D0\u05D5\u05DB\u05DC \u05D1\u05D4\u05EA\u05D0\u05DD \u05DC\u05D3\u05E8\u05D9\u05E9\u05D5\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA
-- **\u05D0\u05D5\u05E4\u05E6\u05D9\u05D4 \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9\u05EA**: \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9\u05D5\u05EA \u05DE\u05DC\u05D0\u05D5\u05EA, \u05DE\u05D5\u05DB\u05E0\u05D5\u05EA \u05DC\u05E4\u05D9 \u05D4\u05DB\u05DC\u05DC\u05D9\u05DD
-- **\u05D4\u05EA\u05D0\u05DE\u05D5\u05EA \u05D0\u05D9\u05E9\u05D9\u05D5\u05EA**: \u05E6\u05DC\u05D9\u05D0\u05E7\u05D9\u05DD? \u05D0\u05DC\u05E8\u05D2\u05D9\u05D5\u05EA? \u05E1\u05E4\u05E8\u05D5 \u05DC\u05E0\u05D5 \u05D1\u05D4\u05D6\u05DE\u05E0\u05D4 \u05D5\u05E0\u05E1\u05D3\u05E8 \u05D4\u05DB\u05DC
-
-## \u05E7\u05E0\u05D9\u05D5\u05EA -- \u05D0\u05D9\u05E4\u05D4 \u05E7\u05D5\u05E0\u05D9\u05DD \u05D0\u05D5\u05DB\u05DC \u05DB\u05E9\u05E8
-
-### \u05E1\u05D5\u05E4\u05E8\u05D9\u05DD \u05E9\u05DB\u05D3\u05D0\u05D9 \u05DC\u05D4\u05DB\u05D9\u05E8
-
-1. **Rimping Supermarket**: \u05D4\u05E1\u05D5\u05E4\u05E8 \u05D4\u05DB\u05D9 \u05D8\u05D5\u05D1 \u05D1\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9 -- \u05DE\u05D1\u05D7\u05E8 \u05E2\u05E0\u05E7 \u05E9\u05DC \u05E4\u05D9\u05E8\u05D5\u05EA, \u05D9\u05E8\u05E7\u05D5\u05EA \u05D5\u05DE\u05D5\u05E6\u05E8\u05D9\u05DD \u05DE\u05D9\u05D5\u05D1\u05D0\u05D9\u05DD
-2. **Tops Market**: \u05D9\u05E9 \u05DE\u05D3\u05E3 \u05D1\u05D9\u05E0\u05DC\u05D0\u05D5\u05DE\u05D9 \u05E2\u05DD \u05DB\u05DE\u05D4 \u05DE\u05D5\u05E6\u05E8\u05D9\u05DD \u05E2\u05DD \u05E1\u05D9\u05DE\u05DF \u05D4\u05DB\u05E9\u05E8
-3. **Makro**: \u05E1\u05D9\u05D8\u05D5\u05E0\u05D0\u05D9 -- \u05DE\u05E2\u05D5\u05DC\u05D4 \u05DC\u05E7\u05E0\u05D9\u05D5\u05EA \u05D1\u05DB\u05DE\u05D5\u05D9\u05D5\u05EA \u05E9\u05DC \u05E4\u05D9\u05E8\u05D5\u05EA, \u05D9\u05E8\u05E7\u05D5\u05EA \u05D5\u05DE\u05D5\u05E6\u05E8\u05D9\u05DD \u05D1\u05E1\u05D9\u05E1\u05D9\u05D9\u05DD
-
-### \u05DE\u05D4 \u05DC\u05D7\u05E4\u05E9 \u05E2\u05DC \u05D4\u05DE\u05D3\u05E4\u05D9\u05DD
-
-- \u05E4\u05D9\u05E8\u05D5\u05EA \u05D5\u05D9\u05E8\u05E7\u05D5\u05EA \u05D8\u05E8\u05D9\u05D9\u05DD -- \u05EA\u05DE\u05D9\u05D3 \u05DB\u05E9\u05E8\u05D9\u05DD, \u05D5\u05D4\u05DE\u05D1\u05D7\u05E8 \u05D1\u05EA\u05D0\u05D9\u05DC\u05E0\u05D3 \u05DE\u05D8\u05D5\u05E8\u05E3
-- \u05DE\u05D5\u05E6\u05E8\u05D9\u05DD \u05D0\u05E8\u05D5\u05D6\u05D9\u05DD \u05E2\u05DD \u05E1\u05DE\u05DC\u05D9 \u05DB\u05E9\u05E8\u05D5\u05EA \u05DE\u05D5\u05DB\u05E8\u05D9\u05DD (OU, OK \u05D5\u05DB\u05D3')
-- \u05D0\u05D5\u05E8\u05D6, \u05E7\u05D9\u05E0\u05D5\u05D0\u05D4, \u05D3\u05D2\u05E0\u05D9\u05DD -- \u05D4\u05DE\u05D6\u05D5\u05DF \u05D4\u05D1\u05E1\u05D9\u05E1\u05D9 \u05E4\u05D4 \u05D6\u05D5\u05DC \u05D5\u05E0\u05D2\u05D9\u05E9
-- \u05E9\u05D9\u05DE\u05D5\u05E8\u05D9 \u05D9\u05E8\u05E7\u05D5\u05EA \u05D5\u05E7\u05D8\u05E0\u05D9\u05D5\u05EA (\u05EA\u05D1\u05D3\u05E7\u05D5 \u05E9\u05D0\u05D9\u05DF \u05EA\u05D5\u05E1\u05E4\u05D5\u05EA \u05D1\u05E2\u05D9\u05D9\u05EA\u05D9\u05D5\u05EA)
-- \u05D0\u05D2\u05D5\u05D6\u05D9\u05DD \u05D5\u05E4\u05D9\u05E8\u05D5\u05EA \u05D9\u05D1\u05E9\u05D9\u05DD \u05D8\u05D1\u05E2\u05D9\u05D9\u05DD, \u05D1\u05DC\u05D9 \u05EA\u05D5\u05E1\u05E4\u05D5\u05EA
-
-## \u05DE\u05E1\u05E2\u05D3\u05D5\u05EA \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9\u05D5\u05EA -- \u05D0\u05D5\u05E4\u05E6\u05D9\u05D4 \u05D8\u05D5\u05D1\u05D4 \u05DC\u05E9\u05D5\u05DE\u05E8\u05D9 \u05DB\u05E9\u05E8\u05D5\u05EA
-
-\u05D0\u05D9\u05DF \u05DC\u05D4\u05DF \u05D4\u05DB\u05E9\u05E8 \u05E8\u05E9\u05DE\u05D9, \u05D0\u05D1\u05DC \u05D4\u05DE\u05E1\u05E2\u05D3\u05D5\u05EA \u05D4\u05E6\u05DE\u05D7\u05D5\u05E0\u05D9\u05D5\u05EA \u05D4\u05D0\u05DC\u05D4 \u05DE\u05D2\u05D9\u05E9\u05D5\u05EA \u05D0\u05D5\u05DB\u05DC \u05E9\u05DE\u05EA\u05D0\u05D9\u05DD \u05DC\u05E8\u05D5\u05D1 \u05E9\u05D5\u05DE\u05E8\u05D9 \u05D4\u05DB\u05E9\u05E8\u05D5\u05EA:
-
-1. **Pun Pun Organic**: \u05DE\u05E1\u05E2\u05D3\u05D4 \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9\u05EA \u05D0\u05D5\u05E8\u05D2\u05E0\u05D9\u05EA \u05E2\u05DD \u05D0\u05D5\u05DB\u05DC \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3\u05D9 \u05D0\u05D5\u05EA\u05E0\u05D8\u05D9 -- \u05DE\u05E7\u05D5\u05DD \u05DE\u05E7\u05E1\u05D9\u05DD
-2. **Goodsouls Kitchen**: \u05D0\u05D5\u05E4\u05E6\u05D9\u05D5\u05EA \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9\u05D5\u05EA \u05D5\u05D8\u05D1\u05E2\u05D5\u05E0\u05D9\u05D5\u05EA, \u05DE\u05E0\u05D5\u05EA \u05D1\u05E8\u05D9\u05D0\u05D5\u05EA \u05D5\u05DE\u05D6\u05D9\u05E0\u05D5\u05EA
-3. **Anchan Vegetarian**: \u05DE\u05E0\u05D5\u05EA \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3\u05D9\u05D5\u05EA \u05DE\u05E1\u05D5\u05E8\u05EA\u05D9\u05D5\u05EA \u05D1\u05D2\u05E8\u05E1\u05D4 \u05E6\u05DE\u05D7\u05D5\u05E0\u05D9\u05EA
-
-**\u05E9\u05D9\u05DE\u05D5 \u05DC\u05D1**: \u05EA\u05DE\u05D9\u05D3 \u05E6\u05D9\u05D9\u05E0\u05D5 \u05D1\u05E4\u05E0\u05D9 \u05D4\u05E6\u05D5\u05D5\u05EA \u05E9\u05D9\u05E9 \u05DC\u05DB\u05DD \u05D3\u05E8\u05D9\u05E9\u05D5\u05EA \u05DE\u05D9\u05D5\u05D7\u05D3\u05D5\u05EA, \u05D5\u05EA\u05E9\u05D0\u05DC\u05D5 \u05E2\u05DC \u05D4\u05DE\u05E8\u05DB\u05D9\u05D1\u05D9\u05DD -- \u05D1\u05DE\u05D9\u05D5\u05D7\u05D3 \u05DC\u05D2\u05D1\u05D9 \u05E8\u05D8\u05D1\u05D9\u05DD \u05D5\u05EA\u05D1\u05DC\u05D9\u05E0\u05D9\u05DD.
-
-## \u05D8\u05D9\u05E4\u05D9\u05DD \u05DE\u05D4\u05E9\u05D8\u05D7
-
-### \u05DC\u05E4\u05E0\u05D9 \u05E9\u05D8\u05E1\u05D9\u05DD
-
-- \u05EA\u05EA\u05D0\u05DE\u05D5 \u05E2\u05DD \u05D1\u05D9\u05EA \u05D7\u05D1"\u05D3 \u05DE\u05E8\u05D0\u05E9, \u05D1\u05DE\u05D9\u05D5\u05D7\u05D3 \u05D0\u05DD \u05D0\u05EA\u05DD \u05DE\u05D2\u05D9\u05E2\u05D9\u05DD \u05DC\u05E9\u05D1\u05EA \u05D0\u05D5 \u05D7\u05D2
-- \u05D0\u05E8\u05D6\u05D5 \u05DE\u05D4\u05D0\u05E8\u05E5 \u05D7\u05D8\u05D9\u05E4\u05D9\u05DD \u05DB\u05E9\u05E8\u05D9\u05DD -- \u05D1\u05DE\u05D1\u05D4, \u05D7\u05D8\u05D9\u05E4\u05D9 \u05D0\u05E0\u05E8\u05D2\u05D9\u05D4, \u05D0\u05D2\u05D5\u05D6\u05D9\u05DD, \u05E4\u05D9\u05E8\u05D5\u05EA \u05DE\u05D9\u05D5\u05D1\u05E9\u05D9\u05DD
-- \u05E7\u05D7\u05D5 \u05E1\u05D8 \u05DB\u05DC\u05D9\u05DD \u05D7\u05D3-\u05E4\u05E2\u05DE\u05D9\u05D9\u05DD -- \u05D9\u05DB\u05D5\u05DC \u05DC\u05D4\u05E6\u05D9\u05DC \u05DE\u05E6\u05D1\u05D9\u05DD
-- \u05D4\u05D5\u05E8\u05D9\u05D3\u05D5 \u05D0\u05EA \u05D0\u05E4\u05DC\u05D9\u05E7\u05E6\u05D9\u05D9\u05EA "Is It Kosher" \u05D0\u05D5 \u05D0\u05E4\u05DC\u05D9\u05E7\u05E6\u05D9\u05D5\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA \u05D3\u05D5\u05DE\u05D5\u05EA
-
-### \u05D1\u05D6\u05DE\u05DF \u05D4\u05D8\u05D9\u05D5\u05DC
-
-- \u05EA\u05E2\u05D3\u05DB\u05E0\u05D5 \u05D0\u05EA \u05D4\u05DE\u05D3\u05E8\u05D9\u05DA \u05E9\u05DC\u05DB\u05DD \u05DE\u05D4 \u05D0\u05EA\u05DD \u05D0\u05D5\u05DB\u05DC\u05D9\u05DD \u05D5\u05DE\u05D4 \u05DC\u05D0 -- \u05D1\u05DC\u05D9 \u05D1\u05D5\u05E9\u05D4
-- \u05EA\u05DE\u05D9\u05D3 \u05E9\u05D9\u05DE\u05D5 \u05D1\u05EA\u05D9\u05E7 \u05DB\u05DE\u05D4 \u05D7\u05D8\u05D9\u05E4\u05D9\u05DD \u05DB\u05E9\u05E8\u05D9\u05DD \u05DC\u05DE\u05E7\u05E8\u05D4 \u05D7\u05D9\u05E8\u05D5\u05DD
-- \u05E8\u05E7 \u05DE\u05D9\u05DD \u05D1\u05D1\u05E7\u05D1\u05D5\u05E7\u05D9\u05DD \u05E1\u05D2\u05D5\u05E8\u05D9\u05DD -- \u05D4\u05DB\u05DC\u05DC \u05D4\u05D6\u05D4 \u05E8\u05DC\u05D5\u05D5\u05E0\u05D8\u05D9 \u05DC\u05DB\u05D5\u05DC\u05DD \u05D1\u05EA\u05D0\u05D9\u05DC\u05E0\u05D3
-- \u05EA\u05D4\u05D9\u05D5 \u05E4\u05EA\u05D5\u05D7\u05D9\u05DD \u05D5\u05D0\u05D5\u05E4\u05D8\u05D9\u05DE\u05D9\u05D9\u05DD -- \u05EA\u05DE\u05D9\u05D3 \u05D9\u05E9 \u05E4\u05EA\u05E8\u05D5\u05DF
-
-## \u05D0\u05E0\u05E9\u05D9 \u05E7\u05E9\u05E8 \u05D7\u05E9\u05D5\u05D1\u05D9\u05DD
-
-- **\u05D7\u05D1"\u05D3 \u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9**: [\u05E9\u05DC\u05D7\u05D5 \u05D4\u05D5\u05D3\u05E2\u05D4 \u05D1\u05D5\u05D5\u05D0\u05D8\u05E1\u05D0\u05E4]
-- **\u05D0\u05D7\u05E8\u05D0\u05D9 \u05DB\u05E9\u05E8\u05D5\u05EA WIRO 4x4**: \u200E+66-81-640-1397
-- **\u05DE\u05E1\u05E2\u05D3\u05D5\u05EA \u05DB\u05E9\u05E8\u05D5\u05EA \u05D1\u05D1\u05E0\u05D2\u05E7\u05D5\u05E7**: \u05DC\u05DE\u05D9 \u05E9\u05DE\u05D2\u05D9\u05E2 \u05D3\u05E8\u05DA \u05D1\u05E0\u05D2\u05E7\u05D5\u05E7 \u05D0\u05D5 \u05DE\u05EA\u05DB\u05E0\u05DF \u05E2\u05E6\u05D9\u05E8\u05D4
-
-## \u05DC\u05E1\u05D9\u05DB\u05D5\u05DD
-
-\u05E9\u05DE\u05D9\u05E8\u05D4 \u05E2\u05DC \u05DB\u05E9\u05E8\u05D5\u05EA \u05D1\u05E6\u05E4\u05D5\u05DF \u05EA\u05D0\u05D9\u05DC\u05E0\u05D3? \u05D1\u05D4\u05D7\u05DC\u05D8 \u05D0\u05E4\u05E9\u05E8\u05D9, \u05D5\u05D0\u05E4\u05D9\u05DC\u05D5 \u05D9\u05D5\u05EA\u05E8 \u05E7\u05DC \u05DE\u05DE\u05D4 \u05E9\u05E0\u05E9\u05DE\u05E2. \u05D1-WIRO 4x4 \u05D0\u05E0\u05D7\u05E0\u05D5 \u05DE\u05DB\u05D9\u05E8\u05D9\u05DD \u05D0\u05EA \u05D4\u05D0\u05D6\u05D5\u05E8 \u05DC\u05E2\u05D5\u05DE\u05E7 \u05D5\u05D3\u05D5\u05D0\u05D2\u05D9\u05DD \u05E9\u05EA\u05D0\u05DB\u05DC\u05D5 \u05DB\u05E9\u05E8 \u05D5\u05EA\u05D9\u05D4\u05E0\u05D5 \u05DE\u05DB\u05DC \u05E8\u05D2\u05E2.
-
-**\u05E8\u05D5\u05E6\u05D9\u05DD \u05DC\u05D3\u05E2\u05EA \u05E2\u05D5\u05D3?** \u05E9\u05DC\u05D7\u05D5 \u05DC\u05E0\u05D5 \u05D4\u05D5\u05D3\u05E2\u05D4 \u05D1\u05D5\u05D5\u05D0\u05D8\u05E1\u05D0\u05E4 \u05D5\u05E0\u05D1\u05E0\u05D4 \u05DC\u05DB\u05DD \u05EA\u05E4\u05E8\u05D9\u05D8 \u05DB\u05E9\u05E8 \u05DE\u05D5\u05EA\u05D0\u05DD \u05D0\u05D9\u05E9\u05D9\u05EA \u05DC\u05D8\u05D9\u05D5\u05DC.`
-      )
+      content: t2(KOSHER_DINING_GUIDE.content, KOSHER_DINING_GUIDE.contentHe)
     },
     "israeli-traveler-tips": {
       title: t2(
@@ -16804,12 +16924,28 @@ var TOUR_SEO_OVERRIDES = {
   },
   "mae-wang-jungle-wilderness": {
     title: "Mae Wang Jungle 4x4 Adventure \u2014 Private Tour from Chiang Mai",
-    description: "Private Mae Wang 4x4 adventure with Pha Chor canyon, river crossings, a no-riding elephant walk, and bamboo rafting from Chiang Mai."
+    description: "Plan a private Mae Wang 4x4 day from Chiang Mai with jungle tracks, river scenery and Pha Chor. Confirm access and optional activities before booking."
   }
 };
 function resolveTourSeoMeta(slug, fallback) {
   return TOUR_SEO_OVERRIDES[slug] ?? fallback;
 }
+
+// shared/aboutContent.ts
+var ABOUT_CONTENT = {
+  bio: {
+    en: "Wiro founded WIRO 4x4 and serves as the primary guide for most tours. He speaks fluent Hebrew and has extensive experience guiding Israeli travelers, helping Hebrew-speaking guests understand the places and practical details along the route.",
+    he: "\u05D5\u05D9\u05E8\u05D5 \u05D9\u05D9\u05E1\u05D3 \u05D0\u05EA WIRO 4x4 \u05D5\u05DE\u05E9\u05DE\u05E9 \u05DB\u05DE\u05D3\u05E8\u05D9\u05DA \u05D4\u05E8\u05D0\u05E9\u05D9 \u05D1\u05E8\u05D5\u05D1 \u05D4\u05D8\u05D9\u05D5\u05DC\u05D9\u05DD. \u05D4\u05D5\u05D0 \u05D3\u05D5\u05D1\u05E8 \u05E2\u05D1\u05E8\u05D9\u05EA \u05E9\u05D5\u05D8\u05E4\u05EA \u05D5\u05D1\u05E2\u05DC \u05E0\u05D9\u05E1\u05D9\u05D5\u05DF \u05E8\u05D1 \u05D1\u05D4\u05D3\u05E8\u05DB\u05EA \u05DE\u05D8\u05D9\u05D9\u05DC\u05D9\u05DD \u05D9\u05E9\u05E8\u05D0\u05DC\u05D9\u05DD, \u05D5\u05DE\u05E1\u05D9\u05D9\u05E2 \u05DC\u05D0\u05D5\u05E8\u05D7\u05D9\u05DD \u05D3\u05D5\u05D1\u05E8\u05D9 \u05E2\u05D1\u05E8\u05D9\u05EA \u05DC\u05D4\u05D1\u05D9\u05DF \u05D0\u05EA \u05D4\u05DE\u05E7\u05D5\u05DE\u05D5\u05EA \u05D5\u05D0\u05EA \u05D4\u05E4\u05E8\u05D8\u05D9\u05DD \u05D4\u05DE\u05E2\u05E9\u05D9\u05D9\u05DD \u05DC\u05D0\u05D5\u05E8\u05DA \u05D4\u05DE\u05E1\u05DC\u05D5\u05DC."
+  },
+  planning: {
+    en: "WIRO focuses on private tours, Hebrew-first support when requested, and WhatsApp-first planning. Share your dates, pickup area, group size and any Shabbat or meal requirements so arrangements can be confirmed before booking.",
+    he: "WIRO \u05DE\u05EA\u05DE\u05E7\u05D3\u05EA \u05D1\u05D8\u05D9\u05D5\u05DC\u05D9\u05DD \u05E4\u05E8\u05D8\u05D9\u05D9\u05DD, \u05D1\u05EA\u05DE\u05D9\u05DB\u05D4 \u05D1\u05E2\u05D1\u05E8\u05D9\u05EA \u05DC\u05E4\u05D9 \u05D1\u05E7\u05E9\u05D4 \u05D5\u05D1\u05EA\u05DB\u05E0\u05D5\u05DF \u05E9\u05DE\u05EA\u05D7\u05D9\u05DC \u05D1\u05D5\u05D5\u05D0\u05D8\u05E1\u05D0\u05E4. \u05E9\u05DC\u05D7\u05D5 \u05EA\u05D0\u05E8\u05D9\u05DB\u05D9\u05DD, \u05D0\u05D6\u05D5\u05E8 \u05D0\u05D9\u05E1\u05D5\u05E3, \u05DE\u05E1\u05E4\u05E8 \u05DE\u05D8\u05D9\u05D9\u05DC\u05D9\u05DD \u05D5\u05E6\u05E8\u05DB\u05D9 \u05E9\u05D1\u05EA \u05D0\u05D5 \u05D0\u05D5\u05DB\u05DC \u05DB\u05D3\u05D9 \u05DC\u05D0\u05E9\u05E8 \u05D0\u05EA \u05D4\u05E1\u05D9\u05D3\u05D5\u05E8\u05D9\u05DD \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4."
+  },
+  tours: {
+    en: "Compare the complete Chiang Mai 4x4 tour collection, including the private Doi Inthanon and Mae Wang routes.",
+    he: "\u05D4\u05E9\u05D5\u05D5 \u05D1\u05D9\u05DF \u05DB\u05DC \u05D8\u05D9\u05D5\u05DC\u05D9 \u05D4-4x4 \u05D1\u05E6'\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9, \u05DB\u05D5\u05DC\u05DC \u05D4\u05DE\u05E1\u05DC\u05D5\u05DC\u05D9\u05DD \u05D4\u05E4\u05E8\u05D8\u05D9\u05D9\u05DD \u05DC\u05D3\u05D5\u05D9 \u05D0\u05D9\u05E0\u05EA\u05E0\u05D5\u05DF \u05D5\u05DC\u05DE\u05D0\u05D4 \u05D5\u05D5\u05D0\u05E0\u05D2."
+  }
+};
 
 // shared/commercialLandingContent.ts
 var sharedIncluded = [
@@ -17315,7 +17451,7 @@ var FAQ_ITEMS = [
 var TRIPADVISOR_REVIEW_SNAPSHOT = {
   rating: "5.0",
   reviewCount: 8,
-  checkedOn: "2026-09-27"
+  checkedOn: "2026-12-08"
 };
 var TRIPADVISOR_REVIEWS = [
   {
@@ -17982,10 +18118,13 @@ var SAMOENG_ATTRACTIONS = [
 // server/seoPageBody.ts
 var pick = (lang, pair) => lang === "he" ? pair[1] : pair[0];
 function inline(text2) {
-  return escapeHtml(text2).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(
-    /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)/g,
-    (_m, label, href) => `<a href="${href}">${label}</a>`
-  ).replace(/[*_`]/g, "");
+  const format = (value) => value.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/[*_`]/g, "");
+  return escapeHtml(text2).split(/(\[[^\]]+\]\((?:https?:\/\/|\/)[^\s)]*\))/g).map((segment) => {
+    const link = segment.match(
+      /^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]*)\)$/
+    );
+    return link ? `<a href="${link[2]}">${format(link[1])}</a>` : format(segment);
+  }).join("");
 }
 function markdownToHtml(markdown, title) {
   const out = [];
@@ -18035,7 +18174,8 @@ function markdownToHtml(markdown, title) {
   return out.join("");
 }
 function blogBody(slug, dbContent, title, lang) {
-  const content = dbContent?.trim() || getHardcodedPosts((en, he) => lang === "he" ? he : en)[slug]?.content;
+  const reviewed = getReviewedBlogPost(slug);
+  const content = (lang === "he" ? reviewed?.contentHe : reviewed?.content) || dbContent?.trim() || getHardcodedPosts((en, he) => lang === "he" ? he : en)[slug]?.content;
   return content ? `<article>${markdownToHtml(content, title)}</article>` : "";
 }
 function tourBody(slug, facts, lang) {
@@ -18043,6 +18183,7 @@ function tourBody(slug, facts, lang) {
   const catalog = WIRO_TOUR_CATALOG.find((t2) => t2.slug === slug);
   if (!story && !catalog) return "";
   const he = lang === "he";
+  const planning = TOUR_PLANNING[slug];
   const duration = facts.duration || catalog?.duration;
   const difficulty = facts.difficulty || catalog?.difficulty;
   const rows = [
@@ -18059,21 +18200,30 @@ function tourBody(slug, facts, lang) {
       he ? "\u05DE\u05D7\u05D9\u05E8" : "Price",
       he ? "\u05DC\u05E4\u05D9 \u05D1\u05E7\u05E9\u05D4, \u05DC\u05E7\u05D1\u05D5\u05E6\u05D4 \u05E4\u05E8\u05D8\u05D9\u05EA \u05D1\u05E8\u05DB\u05D1 \u05DE\u05E9\u05DC\u05DB\u05DD" : "On request, private group in your own vehicle"
     ],
-    [
-      he ? "\u05DB\u05D5\u05DC\u05DC" : "Includes",
-      he ? "\u05E8\u05DB\u05D1 4x4 \u05E4\u05E8\u05D8\u05D9 \u05D5\u05E0\u05D4\u05D2-\u05DE\u05D3\u05E8\u05D9\u05DA, \u05D0\u05D9\u05E1\u05D5\u05E3 \u05DE\u05DE\u05E8\u05DB\u05D6 \u05E6\u05F3\u05D9\u05D0\u05E0\u05D2 \u05DE\u05D0\u05D9 \u05D0\u05D5 \u05DE\u05E8\u05D5\u05D1 \u05D4\u05D0\u05D6\u05D5\u05E8\u05D9\u05DD \u05D4\u05E7\u05E8\u05D5\u05D1\u05D9\u05DD, \u05EA\u05DB\u05E0\u05D5\u05DF \u05D0\u05E8\u05D5\u05D7\u05D5\u05EA \u05D9\u05D3\u05D9\u05D3\u05D5\u05EA\u05D9 \u05DC\u05DB\u05E9\u05E8\u05D5\u05EA" : "Private 4x4 vehicle and driver-guide, pickup from Chiang Mai city centre or most nearby areas, kosher-friendly meal planning"
-    ]
+    ...planning ? [
+      [he ? "\u05D0\u05D5\u05E4\u05D9 \u05D4\u05D8\u05D9\u05D5\u05DC" : "Experience", pick(lang, planning.suitability)],
+      [he ? "\u05D4\u05DC\u05D9\u05DB\u05D4" : "Walking", pick(lang, planning.walking)],
+      [he ? "\u05D0\u05D9\u05E1\u05D5\u05E3" : "Pickup", pick(lang, TOUR_PICKUP)],
+      [
+        he ? "\u05D4\u05E6\u05E2\u05EA \u05D4\u05DE\u05D7\u05D9\u05E8 \u05E9\u05DC\u05DB\u05DD" : "Your quote",
+        pick(lang, TOUR_QUOTE_INPUTS)
+      ]
+    ] : []
   ].filter(Boolean);
   const parts = [];
   if (story) parts.push(`<p>${escapeHtml(pick(lang, story.desc))}</p>`);
   parts.push(
     `<dl>${rows.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join("")}</dl>`
   );
-  const longDescription = facts.description?.trim();
+  const longDescription = planning ? pick(lang, planning.description) : facts.description?.trim();
   if (longDescription) parts.push(markdownToHtml(longDescription));
+  if (planning)
+    parts.push(
+      `<p>${escapeHtml(pick(lang, TOUR_ACCESS_NOTE))}</p><h2>${he ? "\u05DE\u05D4 \u05D7\u05E9\u05D5\u05D1 \u05DC\u05D0\u05E9\u05E8 \u05D1\u05D4\u05E6\u05E2\u05EA \u05D4\u05DE\u05D7\u05D9\u05E8" : "Confirm in your quote"}</h2><ul>${TOUR_QUOTE_CHECKLIST.map((item) => `<li>${escapeHtml(pick(lang, item))}</li>`).join("")}</ul><p>${he ? "\u05D0\u05E9\u05E8\u05D5 \u05DE\u05D4 \u05DB\u05DC\u05D5\u05DC \u05D5\u05D0\u05EA \u05D4\u05DE\u05D7\u05D9\u05E8 \u05D4\u05DB\u05D5\u05DC\u05DC \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4." : "Confirm the final inclusions and total price before booking."}</p>`
+    );
   if (story?.itinerary.length) {
     parts.push(
-      `<h2>${he ? "\u05D4\u05D9\u05D5\u05DD, \u05E9\u05E2\u05D4 \u05D0\u05D7\u05E8 \u05E9\u05E2\u05D4" : "The day, hour by hour"}</h2><ol>${story.itinerary.map(
+      `<h2>${he ? "\u05D9\u05D5\u05DD \u05DC\u05D3\u05D5\u05D2\u05DE\u05D4, \u05DC\u05EA\u05D9\u05D0\u05D5\u05DD \u05DC\u05E4\u05E0\u05D9 \u05D4\u05D4\u05D6\u05DE\u05E0\u05D4" : "Example day, confirmed before booking"}</h2><ol>${story.itinerary.map(
         ([time, en, heText]) => `<li>${escapeHtml(time)}: ${escapeHtml(he ? heText : en)}</li>`
       ).join("")}</ol>`
     );
@@ -18083,6 +18233,10 @@ function tourBody(slug, facts, lang) {
     `<p><a href="/book?tour=${escapeHtml(slug)}">${he ? "\u05D4\u05D6\u05DE\u05D9\u05E0\u05D5 \u05D0\u05EA \u05D4\u05D9\u05D5\u05DD \u05D4\u05D6\u05D4" : "Book this day"}</a></p>`
   );
   return `<section>${parts.join("")}</section>`;
+}
+function homeBody(lang) {
+  const copy = HOME_HERO[lang];
+  return `<section><p>${escapeHtml(copy.intro)}</p><h2>${lang === "he" ? "\u05EA\u05DB\u05E0\u05D5\u05DF \u05D4\u05D9\u05D5\u05DD \u05D4\u05E4\u05E8\u05D8\u05D9 \u05E9\u05DC\u05DB\u05DD" : "Plan your private day"}</h2><p>${escapeHtml(copy.planning)}</p><p><a href="/contact">${lang === "he" ? "\u05D1\u05D3\u05E7\u05D5 \u05D6\u05DE\u05D9\u05E0\u05D5\u05EA \u05D5\u05EA\u05DB\u05E0\u05E0\u05D5 \u05D0\u05EA \u05D4\u05D8\u05D9\u05D5\u05DC" : "Check availability and plan your trip"}</a></p></section>${toursListBody(lang)}`;
 }
 function toursListBody(lang) {
   const he = lang === "he";
@@ -18181,10 +18335,24 @@ function reviewsBody(lang) {
   ).join("");
   return `<section><p>${escapeHtml(intro)} <a href="${escapeHtml(COMPANY_TRIPADVISOR_URL)}">${he ? "\u05DC\u05DB\u05DC \u05D4\u05D1\u05D9\u05E7\u05D5\u05E8\u05D5\u05EA \u05D1-Tripadvisor" : "Read every review on Tripadvisor"}</a></p><ul>${items}</ul></section>`;
 }
+function aboutBody(lang) {
+  const content = [
+    ABOUT_CONTENT.bio,
+    ABOUT_CONTENT.planning,
+    ABOUT_CONTENT.tours
+  ];
+  return `<section><h2>${lang === "he" ? "\u05D4\u05DB\u05D9\u05E8\u05D5 \u05D0\u05EA \u05D5\u05D9\u05E8\u05D5" : "Meet Wiro"}</h2>${content.map((copy) => `<p>${escapeHtml(copy[lang])}</p>`).join("")}<p><a href="/tours">${lang === "he" ? "\u05DC\u05DB\u05DC \u05D4\u05D8\u05D9\u05D5\u05DC\u05D9\u05DD" : "Compare the day tours"}</a></p><p><a href="/contact">${lang === "he" ? "\u05EA\u05DB\u05E0\u05D5\u05DF \u05D4\u05D8\u05D9\u05D5\u05DC" : "Plan your trip"}</a></p></section>`;
+}
+function rentalBody(lang) {
+  const index2 = lang === "he" ? 1 : 0;
+  return `<section><p>${escapeHtml(RENTAL_CONTENT.intro[lang])}</p><p>${escapeHtml(RENTAL_CONTENT.confirmation[lang])}</p><h2>${lang === "he" ? "\u05DE\u05D4 \u05DC\u05D0\u05E9\u05E8 \u05DC\u05E4\u05E0\u05D9 \u05D4\u05E9\u05DB\u05E8\u05EA \u05E8\u05DB\u05D1" : "What to Confirm Before Renting"}</h2><ul>${RENTAL_CONTENT.questions.map((question) => `<li><h3>${escapeHtml(question.title[index2])}</h3><p>${escapeHtml(question.desc[index2])}</p></li>`).join("")}</ul><p><a href="/car-rental#rental-inquiry">${lang === "he" ? "\u05E9\u05DC\u05D7\u05D5 \u05E4\u05E0\u05D9\u05D9\u05EA \u05D4\u05E9\u05DB\u05E8\u05D4" : "Send a rental inquiry"}</a></p></section>`;
+}
 
 // server/seoPageContent.ts
 var STATIC_BODIES = {
-  "/": toursListBody,
+  "/": homeBody,
+  "/about": aboutBody,
+  "/car-rental": rentalBody,
   "/tours": toursListBody,
   "/book": toursListBody,
   "/faq": faqBody,
@@ -18209,7 +18377,8 @@ function escapeHtml2(value) {
 }
 function injectPageContent(html, page) {
   const he = page.lang === "he";
-  const heading = page.title.replace(/\s*\|\s*WIRO 4x4.*$/, "");
+  const home = HOME_HERO[he ? "he" : "en"];
+  const heading = page.canonicalPath === "/" ? `${home.title} ${home.emphasis}` : page.title.replace(/\s*\|\s*WIRO 4x4.*$/, "");
   const links = [
     {
       path: "/tours",
@@ -18433,8 +18602,7 @@ function localBusinessJsonLd() {
 }
 var STATIC_ROUTES = {
   "/": {
-    title: "Chiang Mai 4x4 Tours & Private Off-Road Adventures | WIRO 4x4",
-    description: "Explore Northern Thailand with WIRO 4x4. Private off-road tours, customized Jeep adventures and multi-day expeditions from Chiang Mai.",
+    ...HOME_META,
     canonicalPath: "/"
   },
   "/tours": {
@@ -18566,15 +18734,18 @@ var STATIC_ROUTES = {
     })
   },
   "/car-rental": {
-    title: "Car Rental Chiang Mai \u2014 Self-Drive Cars & 4x4",
-    description: "Rent a car in Chiang Mai. No credit card needed, first-class insurance, unlimited mileage, free hotel & airport delivery. Hebrew/English booking support.",
+    ...RENTAL_META,
     canonicalPath: "/car-rental",
-    jsonLd: serviceJsonLd({
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "Service",
       name: "Car Rental in Chiang Mai",
-      description: "Self-drive car rental in Chiang Mai with first-class insurance, unlimited mileage, free hotel and airport delivery, and Hebrew/English booking support.",
-      path: "/car-rental",
-      audienceType: "Tourists, Israeli travelers, families, self-drive travelers"
-    })
+      description: RENTAL_META.description,
+      serviceType: "Car rental inquiry",
+      areaServed: { "@type": "City", name: "Chiang Mai" },
+      provider: { "@id": `${SITE_URL3}/#organization` },
+      url: `${SITE_URL3}/car-rental`
+    }
   },
   "/faq": {
     title: "FAQ \u2014 Kosher Tours & Off-Road Adventures Chiang Mai",
@@ -18868,7 +19039,7 @@ async function resolveDynamicMeta(urlPath, options) {
     const catalog = getFallbackTourBySlug(slug);
     const englishName = tour?.name || fallback?.name;
     const name = he ? tour?.nameHe || catalog?.nameHe || englishName : englishName;
-    const englishDescription = tour?.description || fallback?.description;
+    const englishDescription = TOUR_PLANNING[slug]?.description[0] || tour?.description || fallback?.description;
     const coverImage = tour?.imageUrl || fallback?.coverImage;
     const hebrewMeta = he ? hebrewTourSeoMeta(slug) : null;
     if (name && (!he || hebrewMeta)) {
@@ -18982,9 +19153,10 @@ async function resolveDynamicMeta(urlPath, options) {
       dbPost = void 0;
     }
     const fallback = getFallbackBlogPost(slug);
-    const title = dbPost?.title || fallback?.title;
-    const excerpt = dbPost?.excerpt || fallback?.excerpt;
-    const content = dbPost?.content || "";
+    const reviewed = getReviewedBlogPost(slug);
+    const title = reviewed?.title || dbPost?.title || fallback?.title;
+    const excerpt = reviewed?.excerpt || dbPost?.excerpt || fallback?.excerpt;
+    const content = reviewed?.content || dbPost?.content || "";
     const coverImage = dbPost?.coverImage || fallback?.coverImage;
     const publishedAt = dbPost?.publishedAt || fallback?.publishedAt;
     if (title && (dbPost || fallback)) {
@@ -19021,7 +19193,7 @@ async function resolveDynamicMeta(urlPath, options) {
               }
             },
             datePublished: publishedIso,
-            dateModified: publishedIso,
+            dateModified: reviewed?.reviewedAt || publishedIso,
             url: `${SITE_URL3}/blog/${slug}`
           },
           breadcrumbJsonLd([
@@ -19215,7 +19387,7 @@ var public_default = `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <title>
-      Chiang Mai 4x4 Tours &amp; Private Off-Road Adventures | WIRO 4x4
+      Private Chiang Mai 4x4 Tours | WIRO 4x4
     </title>
     <meta
       name="viewport"
@@ -19237,7 +19409,7 @@ var public_default = `<!doctype html>
     <!-- SEO Meta Tags -->
     <meta
       name="description"
-      content="Explore Northern Thailand with WIRO 4x4. Private off-road tours, customized Jeep adventures and multi-day expeditions from Chiang Mai."
+      content="Plan a private 4x4 tour from Chiang Mai with WIRO. Explore Northern Thailand with Hebrew or English planning and kosher-friendly meal options to confirm."
     />
     <meta name="author" content="WIRO 4x4" />
     <meta
@@ -19249,11 +19421,11 @@ var public_default = `<!doctype html>
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Chiang Mai 4x4 Tours &amp; Private Off-Road Adventures | WIRO 4x4"
+      content="Private Chiang Mai 4x4 Tours | WIRO 4x4"
     />
     <meta
       property="og:description"
-      content="Explore Northern Thailand with WIRO 4x4. Private off-road tours, customized Jeep adventures and multi-day expeditions from Chiang Mai."
+      content="Plan a private 4x4 tour from Chiang Mai with WIRO. Explore Northern Thailand with Hebrew or English planning and kosher-friendly meal options to confirm."
     />
     <meta
       property="og:image"
@@ -19269,11 +19441,11 @@ var public_default = `<!doctype html>
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Chiang Mai 4x4 Tours &amp; Private Off-Road Adventures | WIRO 4x4"
+      content="Private Chiang Mai 4x4 Tours | WIRO 4x4"
     />
     <meta
       name="twitter:description"
-      content="Explore Northern Thailand with WIRO 4x4. Private off-road tours, customized Jeep adventures and multi-day expeditions from Chiang Mai."
+      content="Plan a private 4x4 tour from Chiang Mai with WIRO. Explore Northern Thailand with Hebrew or English planning and kosher-friendly meal options to confirm."
     />
     <meta
       name="twitter:image"
@@ -19448,6 +19620,14 @@ var public_default = `<!doctype html>
     />
     <!-- Hebrew fonts (Rubik + Heebo) loaded conditionally by LanguageContext when lang=he -->
 
+    <!-- Existing cookieless provider; queue early events until its script loads. -->
+    <script>
+      window.plausible =
+        window.plausible ||
+        function () {
+          (window.plausible.q = window.plausible.q || []).push(arguments);
+        };
+    </script>
     <!-- Analytics (Plausible - privacy-friendly, no cookies) -->
     <script
       defer
@@ -19474,12 +19654,12 @@ var public_default = `<!doctype html>
         font-weight: 600;
       }
     </style>
-    <script type="module" crossorigin src="/assets/js/index-DfvqVWh-.js"></script>
+    <script type="module" crossorigin src="/assets/js/index-MEn88AGp.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/js/react-vendor-5wom38gs.js">
     <link rel="modulepreload" crossorigin href="/assets/js/router-BPRbBu-F.js">
     <link rel="modulepreload" crossorigin href="/assets/js/ui-vendor-RQhyK8y2.js">
     <link rel="modulepreload" crossorigin href="/assets/js/utils-BNe0Xlio.js">
-    <link rel="stylesheet" crossorigin href="/assets/css/index-BlMmzPCN.css">
+    <link rel="stylesheet" crossorigin href="/assets/css/index-CYmsd1kv.css">
   </head>
 
   <body>

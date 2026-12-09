@@ -144,7 +144,7 @@ describe("initial HTML available without JavaScript", () => {
       },
     });
     const html = injectMeta(shell, meta!);
-    expect(html).toContain("The day, hour by hour");
+    expect(html).toContain("Example day, confirmed before booking");
     expect(html).toContain("On request, private group");
     expect(html).toContain('href="/book?tour=mae-kampong-hidden-village"');
     // Public prices are hidden, so neither the body nor JSON-LD may state one.
@@ -164,7 +164,8 @@ describe("initial HTML available without JavaScript", () => {
     const html = injectMeta(shell, meta!);
     expect(html).not.toContain("3,900");
     expect(html).not.toContain('"price":3900');
-    expect(html).toContain("<strong>story</strong>");
+    expect(html).not.toContain("DB <strong>story</strong> line");
+    expect(html).toContain("Agree the stops, walking distance and pace");
   });
 
   it("renders a hardcoded blog article body for crawlers", async () => {
@@ -213,7 +214,7 @@ describe("initial HTML available without JavaScript", () => {
     );
     expect(he).toContain('lang="he" dir="rtl"');
     expect(he).toMatch(/<h1>[^<]*מאה קמפונג/);
-    expect(he).toContain("היום, שעה אחר שעה");
+    expect(he).toContain("יום לדוגמה, לתיאום לפני ההזמנה");
     expect(he).toContain(
       'rel="canonical" href="https://www.wiro4x4indochina.com/he/tours/mae-kampong-hidden-village"'
     );

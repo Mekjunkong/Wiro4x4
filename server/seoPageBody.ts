@@ -1,3 +1,10 @@
+import {
+  TOUR_PLANNING,
+  TOUR_PICKUP,
+  TOUR_QUOTE_INPUTS,
+  TOUR_QUOTE_CHECKLIST,
+  TOUR_ACCESS_NOTE,
+} from "../shared/tourPlanning";
 import { getReviewedBlogPost } from "../shared/blog/kosherDiningGuide";
 import { ABOUT_CONTENT } from "../shared/aboutContent";
 import { RENTAL_CONTENT } from "../shared/rentalContent";
@@ -149,6 +156,7 @@ export function tourBody(slug: string, facts: TourFacts, lang: Lang): string {
   const catalog = WIRO_TOUR_CATALOG.find(t => t.slug === slug);
   if (!story && !catalog) return "";
   const he = lang === "he";
+  const planning = TOUR_PLANNING[slug];
   const duration = facts.duration || catalog?.duration;
   const difficulty = (facts.difficulty ||
     catalog?.difficulty) as keyof typeof DIFFICULTY_LABEL;
@@ -168,23 +176,34 @@ export function tourBody(slug: string, facts: TourFacts, lang: Lang): string {
         ? "לפי בקשה, לקבוצה פרטית ברכב משלכם"
         : "On request, private group in your own vehicle",
     ],
-    [
-      he ? "כולל" : "Includes",
-      he
-        ? "רכב 4x4 פרטי ונהג-מדריך, איסוף ממרכז צ׳יאנג מאי או מרוב האזורים הקרובים, תכנון ארוחות ידידותי לכשרות"
-        : "Private 4x4 vehicle and driver-guide, pickup from Chiang Mai city centre or most nearby areas, kosher-friendly meal planning",
-    ],
+    ...(planning
+      ? [
+          [he ? "אופי הטיול" : "Experience", pick(lang, planning.suitability)],
+          [he ? "הליכה" : "Walking", pick(lang, planning.walking)],
+          [he ? "איסוף" : "Pickup", pick(lang, TOUR_PICKUP)],
+          [
+            he ? "הצעת המחיר שלכם" : "Your quote",
+            pick(lang, TOUR_QUOTE_INPUTS),
+          ],
+        ]
+      : []),
   ].filter(Boolean) as [string, string][];
   const parts: string[] = [];
   if (story) parts.push(`<p>${escapeHtml(pick(lang, story.desc))}</p>`);
   parts.push(
     `<dl>${rows.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join("")}</dl>`
   );
-  const longDescription = facts.description?.trim();
+  const longDescription = planning
+    ? pick(lang, planning.description)
+    : facts.description?.trim();
   if (longDescription) parts.push(markdownToHtml(longDescription));
+  if (planning)
+    parts.push(
+      `<p>${escapeHtml(pick(lang, TOUR_ACCESS_NOTE))}</p><h2>${he ? "מה חשוב לאשר בהצעת המחיר" : "Confirm in your quote"}</h2><ul>${TOUR_QUOTE_CHECKLIST.map(item => `<li>${escapeHtml(pick(lang, item))}</li>`).join("")}</ul><p>${he ? "אשרו מה כלול ואת המחיר הכולל לפני ההזמנה." : "Confirm the final inclusions and total price before booking."}</p>`
+    );
   if (story?.itinerary.length) {
     parts.push(
-      `<h2>${he ? "היום, שעה אחר שעה" : "The day, hour by hour"}</h2><ol>${story.itinerary
+      `<h2>${he ? "יום לדוגמה, לתיאום לפני ההזמנה" : "Example day, confirmed before booking"}</h2><ol>${story.itinerary
         .map(
           ([time, en, heText]) =>
             `<li>${escapeHtml(time)}: ${escapeHtml(he ? heText : en)}</li>`

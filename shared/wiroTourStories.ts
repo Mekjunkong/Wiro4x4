@@ -1,3 +1,4 @@
+import { TOUR_MEAL_NOTE } from "./tourPlanning";
 import type { WiroTourCatalogEntry } from "./wiroTourCatalog";
 
 /**
@@ -57,15 +58,12 @@ export const WIRO_TOUR_STORIES: readonly WiroTourStory[] = [
     places: ["inthanon"],
     shortName: ["Doi Inthanon", "דוי אינתנון"],
     tag: ["Roof of Thailand", "גג תאילנד"],
-    badge: ["Most Popular", "הכי פופולרי"],
+    badge: ["Mountain & Forest", "הרים ויער"],
     desc: [
       "Thailand's highest peak, cloud forest trails, and a Karen village coffee farm.",
       "הפסגה הגבוהה בתאילנד, שבילי יער ענן וחוות קפה בכפר קארן.",
     ],
-    meal: [
-      "Kosher-friendly lunch at a Karen village coffee farm, with the valley below you.",
-      "ארוחת צהריים בתכנון כשר בחוות קפה בכפר קארן, עם העמק מתחתיכם.",
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["07:30", "Hotel pickup in Chiang Mai", "איסוף מהמלון בצ'יאנג מאי"],
       [
@@ -85,8 +83,8 @@ export const WIRO_TOUR_STORIES: readonly WiroTourStory[] = [
       ],
       [
         "13:00",
-        "Lunch at a Karen coffee farm",
-        "ארוחת צהריים בחוות קפה של הקארן",
+        "Lunch stop, arrangements confirmed in advance",
+        "עצירת צהריים, בתיאום מראש",
       ],
       ["16:00", "Back at your hotel", "חזרה למלון"],
     ],
@@ -104,16 +102,17 @@ export const WIRO_TOUR_STORIES: readonly WiroTourStory[] = [
       "An old mountain eco-village, forest tracks, local tea and coffee, and a panoramic viewpoint walk.",
       "כפר הרים אקולוגי ותיק, דרכי יער, תה וקפה מקומיים והליכה לתצפית פנורמית.",
     ],
-    meal: [
-      "Kosher-friendly lunch by the stream, with coffee grown on the slope above.",
-      "ארוחה בתכנון כשר ליד הנחל, עם קפה שגדל במדרון מעליכם.",
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["08:00", "Hotel pickup", "איסוף מהמלון"],
       ["09:15", "Forest track up into the mountains", "דרך יער אל תוך ההרים"],
       ["10:00", "Walk the village, then tea", "סיור בכפר, ואז תה"],
       ["11:30", "Viewpoint walk", "הליכה לנקודת התצפית"],
-      ["12:30", "Lunch by the stream", "ארוחת צהריים ליד הנחל"],
+      [
+        "12:30",
+        "Lunch stop, arrangements confirmed in advance",
+        "עצירת צהריים, בתיאום מראש",
+      ],
       ["14:30", "Back in Chiang Mai", "חזרה לצ'יאנג מאי"],
     ],
   },
@@ -125,28 +124,29 @@ export const WIRO_TOUR_STORIES: readonly WiroTourStory[] = [
     places: ["sticky"],
     shortName: ["Sticky Waterfalls", "המפלים הדביקים"],
     tag: ["Maerim & Bua Tong", "מאה רים ובואה טונג"],
-    badge: ["Family Favorite", "מועדף למשפחות"],
+    badge: ["Waterfall Adventure", "הרפתקה במפלים"],
     desc: [
-      "Climb UP a waterfall barefoot, walk a canopy walkway, and explore the quieter upper tiers.",
-      "טפסו למעלה על מפל יחפים, הלכו על גשר צמרות וגלו את הקומות העליונות והשקטות של המפל.",
+      "Bua Tong waterfalls, climbing and a canopy walkway, with activities agreed for your group.",
+      "מפלי בואה טונג, טיפוס וגשר צמרות, עם פעילויות בתיאום לקבוצה שלכם.",
     ],
-    meal: [
-      "Kosher-friendly lunch in the shade between the climb and the canopy walk.",
-      "ארוחה בתכנון כשר בצל, בין הטיפוס לגשר הצמרות.",
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["08:00", "Hotel pickup", "איסוף מהמלון"],
       [
         "09:00",
-        "Bua Tong — climb the sticky limestone, barefoot",
-        "בואה טונג — טיפוס יחפים על אבן הגיר הדביקה",
+        "Bua Tong waterfall; discuss climbing with your guide",
+        "מפלי בואה טונג; תאמו את הטיפוס עם המדריך",
       ],
       [
         "11:00",
-        "Upper tiers most visitors never reach",
-        "הקומות העליונות שרוב המבקרים לא מגיעים אליהן",
+        "Waterfall exploration, subject to access",
+        "ביקור במפלים, בהתאם לתנאי הגישה",
       ],
-      ["12:30", "Lunch in the shade", "ארוחת צהריים בצל"],
+      [
+        "12:30",
+        "Lunch stop, arrangements confirmed in advance",
+        "עצירת צהריים, בתיאום מראש",
+      ],
       ["14:00", "Canopy walkway", "גשר הצמרות"],
       ["16:00", "Back at your hotel", "חזרה למלון"],
     ],
@@ -161,23 +161,20 @@ export const WIRO_TOUR_STORIES: readonly WiroTourStory[] = [
     tag: ["Beyond the Temple", "מעבר למקדש"],
     badge: ["Temple & Trails", "מקדש ושבילים"],
     desc: [
-      "The Monk's Trail, then onward where most tours turn back — a Hmong village, a coffee farm, a quiet waterfall.",
-      "שביל הנזירים, ואז המשך לאן שרוב הטיולים חוזרים — כפר המונג, חוות קפה ומפל שקט.",
+      "The temple area, forest trails, a Hmong village and coffee stops, planned around your group.",
+      "אזור המקדש, שבילי יער, כפר המונג ועצירות קפה, בתכנון לקבוצה שלכם.",
     ],
-    meal: [
-      "Kosher-friendly lunch at a coffee farm on the far side of the mountain.",
-      "ארוחה בתכנון כשר בחוות קפה בצד השני של ההר.",
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["07:30", "Hotel pickup", "איסוף מהמלון"],
       ["08:00", "Monk's Trail up to Wat Pha Lat", "שביל הנזירים אל ואט פה לאט"],
-      [
-        "10:00",
-        "Doi Suthep temple, before the crowds",
-        "מקדש דוי סוטפ, לפני ההמונים",
-      ],
+      ["10:00", "Doi Suthep temple", "מקדש דוי סוטפ"],
       ["11:30", "Hmong village on the far side", "כפר המונג בצד השני של ההר"],
-      ["12:30", "Lunch at a coffee farm", "ארוחת צהריים בחוות קפה"],
+      [
+        "12:30",
+        "Lunch stop, arrangements confirmed in advance",
+        "עצירת צהריים, בתיאום מראש",
+      ],
       ["15:00", "Back in Chiang Mai", "חזרה לצ'יאנג מאי"],
     ],
   },
@@ -194,23 +191,24 @@ export const WIRO_TOUR_STORIES: readonly WiroTourStory[] = [
       "Real 4x4 off-road through jungle, Pha Chor canyon, river scenery and optional activities by request.",
       "שטח אמיתי ברכב 4x4 דרך ג'ונגל, קניון פה-צ'ור, נופי נהר ופעילויות נוספות לפי בקשה.",
     ],
-    meal: [
-      "Kosher-friendly lunch on the riverbank, planned before your day.",
-      "ארוחה בתכנון כשר על גדת הנהר, מתואמת לפני היום.",
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["07:30", "Hotel pickup", "איסוף מהמלון"],
       [
         "09:00",
-        "Proper off-road: jungle tracks, river crossings",
+        "Jungle tracks, subject to current access",
         "שטח אמיתי: דרכי ג'ונגל וחציית נהרות",
       ],
       [
         "10:30",
-        "Elephant sanctuary visit (optional, no riding)",
-        "ביקור במקלט פילים (לבחירה, בלי רכיבה)",
+        "Optional activity, operator and terms to confirm",
+        "פעילות לבחירה, המפעיל והתנאים לתיאום",
       ],
-      ["12:30", "Lunch on the riverbank", "ארוחת צהריים על גדת הנהר"],
+      [
+        "12:30",
+        "Lunch stop, arrangements confirmed in advance",
+        "עצירת צהריים, בתיאום מראש",
+      ],
       ["13:30", "River time on the Mae Wang", "זמן על הנהר במאה וואנג"],
       ["15:00", "Pha Chor canyon walls", "קירות קניון פה צ'ור"],
       ["17:00", "Back at your hotel", "חזרה למלון"],
@@ -229,10 +227,7 @@ export const WIRO_TOUR_STORIES: readonly WiroTourStory[] = [
       "A mountain loop of viewpoints, rural villages, a hilltop farm and market stops.",
       "לולאת הרים של תצפיות, כפרים כפריים, חווה על פסגה ועצירות בשווקים.",
     ],
-    meal: [
-      "Kosher-friendly lunch at a hilltop farm, often above the clouds.",
-      "ארוחה בתכנון כשר בחווה על פסגת הר, לעיתים מעל העננים.",
-    ],
+    meal: TOUR_MEAL_NOTE,
     itinerary: [
       ["08:00", "Hotel pickup", "איסוף מהמלון"],
       [
@@ -241,7 +236,11 @@ export const WIRO_TOUR_STORIES: readonly WiroTourStory[] = [
         "עולים ללולאה — תצפיות ראשונות",
       ],
       ["10:30", "Village and temple stop", "עצירה בכפר ובמקדש"],
-      ["12:00", "Lunch at a hilltop farm", "ארוחת צהריים בחווה על פסגת הר"],
+      [
+        "12:00",
+        "Lunch stop, arrangements confirmed in advance",
+        "עצירת צהריים, בתיאום מראש",
+      ],
       ["14:00", "Hmong village and market", "כפר המונג ושוק"],
       ["16:30", "Lakeside stop, then home", "עצירה על שפת האגם, ואז הביתה"],
     ],

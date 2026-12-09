@@ -1,3 +1,4 @@
+import { sourceChannel as attributionChannel } from "./funnelContext";
 import { COMPANY_WHATSAPP_URL } from "@shared/const";
 import {
   buildAttributionCapsule,
@@ -68,20 +69,6 @@ function resolveAttribution(
   return captureFirstTouch(environment, input.storage ?? browserStorage());
 }
 
-function attributionChannel(
-  attribution: FirstTouchAttribution,
-  fallback: string
-): string {
-  if (attribution.hasGoogleClickId) return "paid";
-  if (attribution.utmMedium) return attribution.utmMedium.slice(0, 24);
-  if (attribution.referrerHost) {
-    return /(^|\.)google\./.test(attribution.referrerHost)
-      ? "organic"
-      : "referral";
-  }
-  return fallback;
-}
-
 export function buildTrackedWhatsAppLink(
   input: BuildTrackedWhatsAppUrlInput
 ): TrackedWhatsAppLink {
@@ -89,7 +76,7 @@ export function buildTrackedWhatsAppLink(
   if (!source)
     throw new Error(`Unknown WhatsApp source code: ${input.sourceCode}`);
   const attribution = resolveAttribution(input);
-  const sourceChannel = attributionChannel(attribution, source.channelFallback);
+  const sourceChannel = attributionChannel(attribution);
   const capsule = buildAttributionCapsule({
     sourceCode: source.code,
     channel: sourceChannel,

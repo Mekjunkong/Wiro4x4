@@ -2,6 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <title>
+      Private Chiang Mai 4x4 Tours | WIRO 4x4
+    </title>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=5"
@@ -9,7 +12,10 @@
     <link
       rel="preload"
       as="image"
-      href="/media/hero/wiro-seedance-poster.jpg"
+      href="/media/hero/wiro-seedance-poster.webp"
+      imagesrcset="/media/hero/wiro-seedance-poster-sm.webp 828w, /media/hero/wiro-seedance-poster.webp 1536w"
+      imagesizes="100vw"
+      type="image/webp"
       fetchpriority="high"
     />
 
@@ -19,7 +25,7 @@
     <!-- SEO Meta Tags -->
     <meta
       name="description"
-      content="WIRO 4x4 - Premium kosher off-road tours in Chiang Mai, Northern Thailand. Hebrew-speaking guides, Shabbat-friendly scheduling, and authentic 4x4 adventures."
+      content="Plan a private 4x4 tour from Chiang Mai with WIRO. Explore Northern Thailand with Hebrew or English planning and kosher-friendly meal options to confirm."
     />
     <meta name="author" content="WIRO 4x4" />
     <meta
@@ -31,11 +37,11 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="WIRO 4x4 – Kosher Off-Road Tours Chiang Mai"
+      content="Private Chiang Mai 4x4 Tours | WIRO 4x4"
     />
     <meta
       property="og:description"
-      content="Premium kosher off-road tours in Chiang Mai with Hebrew-speaking guides and Shabbat-friendly scheduling."
+      content="Plan a private 4x4 tour from Chiang Mai with WIRO. Explore Northern Thailand with Hebrew or English planning and kosher-friendly meal options to confirm."
     />
     <meta
       property="og:image"
@@ -51,11 +57,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="WIRO 4x4 – Kosher Off-Road Tours Chiang Mai"
+      content="Private Chiang Mai 4x4 Tours | WIRO 4x4"
     />
     <meta
       name="twitter:description"
-      content="Premium kosher off-road tours in Chiang Mai with Hebrew-speaking guides and Shabbat-friendly scheduling."
+      content="Plan a private 4x4 tour from Chiang Mai with WIRO. Explore Northern Thailand with Hebrew or English planning and kosher-friendly meal options to confirm."
     />
     <meta
       name="twitter:image"
@@ -118,7 +124,7 @@
             "email": "wiro.adventures@gmail.com",
             "contactPoint": {
               "@type": "ContactPoint",
-              "telephone": "+66816401397",
+              "telephone": "+66 81 640 1397",
               "contactType": "reservations",
               "availableLanguage": ["English", "Hebrew", "Thai"]
             },
@@ -156,7 +162,6 @@
               "Indochina"
             ],
             "availableLanguage": ["English", "Hebrew", "Thai"],
-            "priceRange": "$$-$$$",
             "potentialAction": [
               {
                 "@type": "ReserveAction",
@@ -169,7 +174,7 @@
                 "name": "Ask WIRO 4x4 on WhatsApp"
               }
             ],
-            "sameAs": ["https://wa.me/66816401397"]
+            "sameAs": ["https://wa.me/66816401397", "https://www.tripadvisor.com/Attraction_Review-g293917-d8610288-Reviews-Wiro_4x4_Indochina_Adventure_Day_Tours-Chiang_Mai.html"]
           },
           {
             "@type": "Service",
@@ -207,22 +212,12 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="WIRO 4x4" />
-    <title>WIRO 4x4 | Kosher Off-Road Adventures in Chiang Mai</title>
 
     <!-- Prevent flash of wrong theme by applying dark class before paint.
          External file (not inline) so the strict CSP (script-src 'self')
          served by the SEO function doesn't block it. -->
     <script src="/theme-init.js"></script>
 
-    <!-- Preload critical hero image (LCP optimization) -->
-    <link
-      rel="preload"
-      as="image"
-      href="/images/optimized/banner.webp"
-      type="image/webp"
-      imagesrcset="/images/optimized/banner-sm.webp 400w, /images/optimized/banner-md.webp 800w, /images/optimized/banner-lg.webp 1600w"
-      imagesizes="100vw"
-    />
 
     <!-- Critical English fonts are local to avoid a render-blocking third-party request. -->
     <link
@@ -241,22 +236,55 @@
     />
     <!-- Hebrew fonts (Rubik + Heebo) loaded conditionally by LanguageContext when lang=he -->
 
+    <!-- Existing cookieless provider; queue early events until its script loads. -->
+    <script>
+      window.plausible =
+        window.plausible ||
+        function () {
+          (window.plausible.q = window.plausible.q || []).push(arguments);
+        };
+    </script>
     <!-- Analytics (Plausible - privacy-friendly, no cookies) -->
     <script
       defer
       data-domain="www.wiro4x4indochina.com"
       src="https://plausible.io/js/script.js"
     ></script>
-    <script type="module" crossorigin src="/assets/js/index-BlDNTKzF.js"></script>
+    <style>
+      /* Server-rendered first paint (server/seoPageContent.ts), replaced when
+         React mounts. Keep it readable rather than a raw text dump. */
+      #root > main#main-content {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 96px 20px 48px;
+        font: 17px/1.6 "Source Sans 3", system-ui, sans-serif;
+        color: #2c2c2c;
+      }
+      #root > main#main-content h1 {
+        font: 400 clamp(34px, 6vw, 56px) / 1.05 "DM Serif Display", Georgia, serif;
+      }
+      #root > main#main-content a {
+        color: #7a6208;
+      }
+      #root > main#main-content dt {
+        font-weight: 600;
+      }
+    </style>
+    <script type="module" crossorigin src="/assets/js/index-MEn88AGp.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/js/react-vendor-5wom38gs.js">
     <link rel="modulepreload" crossorigin href="/assets/js/router-BPRbBu-F.js">
-    <link rel="modulepreload" crossorigin href="/assets/js/ui-vendor-Bslgp3KO.js">
+    <link rel="modulepreload" crossorigin href="/assets/js/ui-vendor-RQhyK8y2.js">
     <link rel="modulepreload" crossorigin href="/assets/js/utils-BNe0Xlio.js">
-    <link rel="stylesheet" crossorigin href="/assets/css/index-D_luDeXi.css">
+    <link rel="stylesheet" crossorigin href="/assets/css/index-CYmsd1kv.css">
   </head>
 
   <body>
-    <div id="root"></div>
+    <!-- Crawlable fallback is replaced when the React app mounts. -->
+    <div id="root">
+      <h1 class="sr-only">
+        Private Chiang Mai 4x4 Tours into Northern Thailand
+      </h1>
+    </div>
     <!-- Analytics: loaded from React app when env vars are configured -->
   </body>
 </html>

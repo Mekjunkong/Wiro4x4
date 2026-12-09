@@ -148,6 +148,9 @@ export default function Book() {
       page: "/book",
       placement: "booking-stepper",
       language,
+      ...(requested && tours.some(x => x.slug === requested)
+        ? { tour: requested }
+        : {}),
     });
     // Fire once per visit.
   }, []);
@@ -301,7 +304,7 @@ export default function Book() {
       setSentRef(ref);
       setReferral(null);
       clearReferralCode();
-      trackEvent("booking_complete", {
+      trackEvent("request_saved", {
         page: "/book",
         placement: "booking-stepper",
         language,

@@ -37,6 +37,7 @@ describe("analytics event contract", () => {
       "whatsapp_click",
       "booking_start",
       "booking_complete",
+      "request_saved",
       "chat_open",
       "chat_message_sent",
       "chat_reply_received",

@@ -29,8 +29,11 @@ export const TrackedWhatsAppLink = forwardRef<
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
+    if (event.defaultPrevented) return;
     trackEvent("whatsapp_click", {
       ...tracked.eventProperties,
+      page: window.location.pathname,
+      language: document.documentElement.lang,
       ...(tour ? { tour } : {}),
     });
   };
